@@ -66,7 +66,11 @@ impl Receive for ArchiveFileReceiver {
         let archive = self.archive.read().await;
         let is_empty = archive.is_empty();
         if tracing::enabled!(tracing::Level::TRACE) {
-            let file_names: Vec<String> = archive.file_names().map(|name| name.to_string()).collect();
+            let file_names: Vec<String> = archive
+                .file_names()
+                .filter_map(Result::ok)
+                .map(|name| name.into_owned())
+                .collect();
             tracing::trace!("Files in archive: {:?}", file_names);
         }
         tracing::debug!("Archive {} is valid: {}", &self.filename, !is_empty);
@@ -218,7 +222,7 @@ impl ArchiveFileReceiver {
     /// the `syscalls` folder.
     pub async fn has_bundle_dir(&self, dir: &str) -> bool {
         let archive = self.archive.read().await;
-        super::archive_has_dir(archive.file_names(), self.subdir.as_ref(), dir)
+        super::archive_has_dir(archive.file_names().filter_map(Result::ok), self.subdir.as_ref(), dir)
     }
 
     pub fn set_source_product(&self, product: &'static str) -> Result<()> {

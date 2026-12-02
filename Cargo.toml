@@ -1,6 +1,6 @@
 [package]
 name = "esdiag"
-version = "0.17.2"
+version = "0.17.3"
 description = "Elastic Stack diagnostic collector and processor"
 repository = "https://github.com/elastic/esdiag"
 homepage = "https://github.com/elastic/esdiag"
@@ -72,7 +72,7 @@ tokio = { version = "1.53", features = [
 url = { version = "2.5.8", features = ["serde"] }
 urlencoding = "2.1.3"
 uuid = { version = "1.28", features = ["v4", "fast-rng"] }
-zip = { version = "8.6.0", default-features = false, features = [
+zip = { version = "9.9.0", default-features = false, features = [
     "deflate-flate2",
 ] }
 yaml_serde = "0.10.7"
@@ -101,4 +101,4 @@ tempfile = "3.27.0"
 flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
 tar = { version = "0.4.46", default-features = false }
 tauri-build = { version = "2.6.3", features = ["codegen"], optional = true }
-zip = { version = "8.6.0", default-features = false, features = ["deflate-flate2"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2"] }

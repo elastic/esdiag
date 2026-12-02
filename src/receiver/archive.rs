@@ -100,8 +100,8 @@ pub fn trim_to_working_directory(path: &mut PathBuf) {
 /// Whether the archive contains `dir` as a directory component, scoped to the
 /// receiver's working subdirectory when one is set. Used for platform
 /// indicators such as the `syscalls` folder.
-pub(crate) fn archive_has_dir<'a>(
-    mut file_names: impl Iterator<Item = &'a str>,
+pub(crate) fn archive_has_dir<S: AsRef<str>>(
+    mut file_names: impl Iterator<Item = S>,
     subdir: Option<&PathBuf>,
     dir: &str,
 ) -> bool {
@@ -118,6 +118,7 @@ pub(crate) fn archive_has_dir<'a>(
         .unwrap_or_default();
 
     file_names.any(|name| {
+        let name = name.as_ref();
         let explicit_dir_entry = name.ends_with('/') || name.ends_with('\\');
         let components: Vec<&str> = name.split(['/', '\\']).filter(|c| !c.is_empty()).collect();
         // The directory must appear after the subdir components when scoped.
@@ -157,7 +158,7 @@ pub fn resolve_archive_path<A: Read + Seek>(
     }
 
     let path = if let Some(dir) = subdir {
-        let mut workdir = PathBuf::from(archive.by_index(0)?.name().to_string());
+        let mut workdir = PathBuf::from(archive.by_index(0)?.name()?.into_owned());
         trim_to_working_directory(&mut workdir);
         let path = normalize_archive_separators(workdir.join(dir).join(filename).to_string_lossy().as_ref());
         if archive.by_name(&path).is_ok() {
@@ -168,7 +169,7 @@ pub fn resolve_archive_path<A: Read + Seek>(
             format!("{base}//{filename}")
         }
     } else {
-        let mut path = PathBuf::from(archive.by_index(0)?.name().to_string());
+        let mut path = PathBuf::from(archive.by_index(0)?.name()?.into_owned());
         trim_to_working_directory(&mut path);
         normalize_archive_separators(path.join(filename).to_string_lossy().as_ref())
     };

@@ -5,8 +5,8 @@ Copyright 2012-2025 Elasticsearch B.V.
 This document lists the licenses of the projects used in esdiag.
 
 ## Overview of licenses
-- [Apache License 2.0](#Apache-2.0) (230)
-- [MIT License](#MIT) (72)
+- [Apache License 2.0](#Apache-2.0) (237)
+- [MIT License](#MIT) (74)
 - [Unicode License v3](#Unicode-3.0) (19)
 - [BSD 3-Clause "New" or "Revised" License](#BSD-3-Clause) (5)
 - [zlib License](#Zlib) (2)
@@ -45,6 +45,7 @@ Apache License 2.0
 - [include-flate]( https://github.com/SOF3/include-flate.git ) 0.3.4
 - [utf8_iter]( https://github.com/hsivonen/utf8_iter ) 1.0.4
 - [zeroize]( https://github.com/RustCrypto/utils ) 1.9.0
+- [zeroize_derive]( https://github.com/RustCrypto/utils ) 1.5.0
 
 #### License
 ```
@@ -264,6 +265,7 @@ Apache License 2.0
 - [windows-result]( https://github.com/microsoft/windows-rs ) 0.4.1
 - [windows-strings]( https://github.com/microsoft/windows-rs ) 0.5.1
 - [windows-sys]( https://github.com/microsoft/windows-rs ) 0.52.0
+- [windows-sys]( https://github.com/microsoft/windows-rs ) 0.59.0
 - [windows-sys]( https://github.com/microsoft/windows-rs ) 0.61.2
 - [windows-targets]( https://github.com/microsoft/windows-rs ) 0.52.6
 - [windows_aarch64_gnullvm]( https://github.com/microsoft/windows-rs ) 0.52.6
@@ -3761,12 +3763,14 @@ Apache License 2.0
 - [uuid]( https://github.com/uuid-rs/uuid ) 1.28.0
 - [version_check]( https://github.com/SergioBenitez/version_check ) 0.9.5
 - [wasi]( https://github.com/bytecodealliance/wasi ) 0.11.1+wasi-snapshot-preview1
+- [wasip2]( https://github.com/bytecodealliance/wasi-rs ) 1.0.4+wasi-0.2.12
 - [wasm-bindgen-futures]( https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/futures ) 0.4.79
 - [wasm-bindgen-macro-support]( https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support ) 0.2.129
 - [wasm-bindgen-macro]( https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro ) 0.2.129
 - [wasm-bindgen-shared]( https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared ) 0.2.129
 - [wasm-bindgen]( https://github.com/wasm-bindgen/wasm-bindgen ) 0.2.129
 - [web-sys]( https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/web-sys ) 0.3.106
+- [wit-bindgen]( https://github.com/bytecodealliance/wit-bindgen ) 0.57.1
 
 #### License
 ```
@@ -4621,6 +4625,7 @@ Apache License 2.0
 
 #### Used by
 - [getrandom]( https://github.com/rust-random/getrandom ) 0.2.17
+- [getrandom]( https://github.com/rust-random/getrandom ) 0.3.4
 - [getrandom]( https://github.com/rust-random/getrandom ) 0.4.3
 - [rand_chacha]( https://github.com/rust-random/rand ) 0.3.1
 
@@ -5681,6 +5686,7 @@ Apache License 2.0
 #### Used by
 - [allocator-api2]( https://github.com/zakarumych/allocator-api2 ) 0.2.21
 - [android_system_properties]( https://github.com/nical/android_system_properties ) 0.1.6
+- [constant_time_eq]( https://codeberg.org/cesarb/constant_time_eq ) 0.6.2
 - [dary_heap]( https://github.com/hanmertens/dary_heap ) 0.3.9
 - [dyn-clone]( https://github.com/dtolnay/dyn-clone ) 1.0.20
 - [elasticsearch]( https://github.com/elastic/elasticsearch-rs ) 9.1.0-alpha.1
@@ -5694,6 +5700,7 @@ Apache License 2.0
 - [pin-project-lite]( https://github.com/taiki-e/pin-project-lite ) 0.2.17
 - [proc-macro2]( https://github.com/dtolnay/proc-macro2 ) 1.0.107
 - [quote]( https://github.com/dtolnay/quote ) 1.0.47
+- [r-efi]( https://github.com/r-efi/r-efi ) 5.3.0
 - [r-efi]( https://github.com/r-efi/r-efi ) 6.0.0
 - [rand]( https://github.com/rust-random/rand ) 0.10.3
 - [rand]( https://github.com/rust-random/rand ) 0.8.8
@@ -5717,7 +5724,7 @@ Apache License 2.0
 - [sync_wrapper]( https://github.com/Actyx/sync_wrapper ) 1.0.2
 - [thiserror-impl]( https://github.com/dtolnay/thiserror ) 2.0.21
 - [thiserror]( https://github.com/dtolnay/thiserror ) 2.0.21
-- [typed-path]( https://github.com/chipsenkbeil/typed-path ) 0.12.3
+- [typed-path]( https://github.com/chipsenkbeil/typed-path ) 0.13.0
 - [unicode-ident]( https://github.com/dtolnay/unicode-ident ) 1.0.26
 - [utf8parse]( https://github.com/alacritty/vte ) 0.2.2
 - [wasm-streams]( https://github.com/MattiasBuelens/wasm-streams/ ) 0.4.2
@@ -6207,7 +6214,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 Elastic License 2.0
 
 #### Used by
-- [esdiag]( https://github.com/elastic/esdiag ) 0.17.2
+- [esdiag]( https://github.com/elastic/esdiag ) 0.17.3
 
 #### License
 ```
@@ -7133,6 +7140,25 @@ DEALINGS IN THE SOFTWARE.
 MIT License
 
 #### Used by
+- [cfg_aliases]( https://github.com/katharostech/cfg_aliases ) 0.2.2
+
+#### License
+```
+MIT License
+
+Copyright (c) 2020 Katharos Technology
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
+### MIT
+MIT License
+
+#### Used by
 - [multer]( https://github.com/rwf2/multer ) 3.1.0
 
 #### License
@@ -7477,7 +7503,7 @@ SOFTWARE.
 MIT License
 
 #### Used by
-- [zip]( https://github.com/zip-rs/zip2 ) 8.6.0
+- [zip]( https://github.com/zip-rs/zip2 ) 9.9.0
 
 #### License
 ```
@@ -7518,6 +7544,37 @@ MIT License
 The MIT License (MIT)
 
 Copyright (c) 2015 Andrew Gallant
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+```
+### MIT
+MIT License
+
+#### Used by
+- [nix]( https://github.com/nix-rust/nix ) 0.32.0
+
+#### License
+```
+The MIT License (MIT)
+
+Copyright (c) 2015 Carl Lerche + nix-rust Authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

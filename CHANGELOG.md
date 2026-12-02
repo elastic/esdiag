@@ -10,10 +10,16 @@ published release notes, maintenance branches, and tagged history.
 
 ## [Unreleased]
 
+## [0.17.3] - 2026-12-02
+
 ### Fixed
 
 - Fixed `shard.indexing.avg_docs_sec` reporting `0` after shard relocations or node restarts by calculating it from the persistent `shard.docs.count` instead of the in-memory `shard.indexing.index_total` counter.
 - Fixed alias-based write indices emitting `index.is_write_index: false` on `metrics-shard-esdiag` documents, aligning shard documents with `metrics-index-esdiag` so write-index doc-rate aggregations include alias rollovers.
+
+### Security
+
+- Updated `zip` to `9.9.0` and `cookie` to `0.18.3` to remediate Dependabot security advisories (CVE-2026-115905, CVE-2026-115906, CVE-2026-115907, CVE-2026-115908, CVE-2026-115909, CVE-2026-140014).
 
 ## [0.17.2] - 2026-11-11
 
@@ -440,7 +446,8 @@ published release notes, maintenance branches, and tagged history.
   fail on invalid zip paths (#177).
 - Fixed ECK diagnostic path handling for correctly structured archives (#179).
 
-[Unreleased]: https://github.com/elastic/esdiag/compare/0.17.2...0.17
+[Unreleased]: https://github.com/elastic/esdiag/compare/0.17.3...0.17
+[0.17.3]: https://github.com/elastic/esdiag/compare/0.17.2...0.17.3
 [0.17.2]: https://github.com/elastic/esdiag/compare/0.17.1...0.17.2
 [0.17.1]: https://github.com/elastic/esdiag/compare/0.17.0...0.17.1
 [0.17.0]: https://github.com/elastic/esdiag/compare/0.16.5...0.17.0
