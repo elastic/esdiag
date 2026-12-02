@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elastic Stack Diagnostics (ESDiag) — Understand Any Cluster</title>
+<meta name="description" content="Elastic Stack Diagnostics (ESDiag) is an open-source toolkit to collect, process, and analyze Elasticsearch and Elastic Stack diagnostics across Elastic Cloud, self-managed, and air-gapped deployments.">
+<link rel="canonical" href="https://elastic.github.io/esdiag/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elastic.github.io/esdiag/">
+<meta property="og:title" content="Elastic Stack Diagnostics (ESDiag)">
+<meta property="og:description" content="Understand any Elastic cluster, anywhere it runs. Collect, process, and analyze diagnostics with dashboards and the Diagnostic Agent.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: navy constellation hero, then white slide-like sections with two-tone headlines and hairline diagrams, broken by a blue ticker and one navy band. */
+:root {
+  --bg: #FFFFFF;
+  --fg: #1C1E23;
+  --muted: #56607A;
+  --soft: #98A2B8;
+  --rule: #D5DAE3;
+  --panel: #F5F7FA;
+  --accent: #0B64DD;
+  --on-accent: #FFFFFF;
+  --pink: #F04E98;
+  --teal: #48EFCF;
+  --band: #101C3F;
+  --band-fg: #FFFFFF;
+  --band-muted: #C3CCE6;
+  --band-rule: #2C3B70;
+  --ticker-bg: #0B64DD;
+  --ticker-fg: #FFFFFF;
+  --font: "Inter", Arial, sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1128; --fg: #E9EDF6; --muted: #A6B0C8; --soft: #7C88A8; --rule: #27345E; --panel: #111A3A;
+    --accent: #6FB6FF; --on-accent: #0A1128; --band: #153385; --band-rule: #3450A8; --band-muted: #D0D8F0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1128; --fg: #E9EDF6; --muted: #A6B0C8; --soft: #7C88A8; --rule: #27345E; --panel: #111A3A;
+  --accent: #6FB6FF; --on-accent: #0A1128; --band: #153385; --band-rule: #3450A8; --band-muted: #D0D8F0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 88px; }
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 7.2vw, 5rem); }
+h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+h3 { font-size: 1.15rem; letter-spacing: -0.015em; line-height: 1.2; }
+h1 span, h2 span { display: block; }
+p { margin: 0; }
+.blue { color: var(--accent); }
+.pink { color: var(--pink); }
+.grey { color: var(--soft); }
+.tealc { color: var(--teal); }
+.eyebrow { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--accent); flex: none; }
+.lede { max-width: 58ch; color: var(--muted); margin-top: 20px; font-size: 1.08rem; }
+code { font-family: var(--mono); font-size: 0.85em; background: var(--panel); padding: 2px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; padding: 13px 22px; border-radius: 4px; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn::after { content: " \2197"; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; background: var(--band); color: var(--band-fg); padding-block: 88px 96px; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,.18) 30%, #000 75%); mask-image: linear-gradient(100deg, rgba(0,0,0,.18) 30%, #000 75%); }
+.hero .wrap { position: relative; }
+.hero .eyebrow { color: var(--band-muted); }
+.hero .eyebrow::before { background: var(--teal); }
+.hero h1 span { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+.hero h1 span + span { animation-delay: .18s; }
+.hero .lede { color: var(--band-muted); animation: rise .8s .36s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 36px; }
+.hero .btn { background: var(--teal); color: #101C3F; }
+.cmd { display: flex; align-items: center; gap: 12px; min-width: 0; max-width: 100%; border: 1px solid var(--band-rule); background: color-mix(in srgb, var(--band) 80%, transparent); border-radius: 4px; padding: 8px 8px 8px 14px; font-family: var(--mono); font-size: 0.8rem; }
+.cmd span { min-width: 0; overflow-wrap: anywhere; }
+.cmd span::before { content: "$ "; color: var(--teal); }
+.cmd button { font: inherit; font-size: 0.72rem; background: transparent; color: var(--band-fg); border: 1px solid var(--band-rule); border-radius: 3px; padding: 5px 10px; cursor: pointer; flex: none; }
+.cmd button:hover { border-color: var(--teal); color: var(--teal); }
+
+/* ticker */
+.ticker { background: var(--ticker-bg); color: var(--ticker-fg); overflow: hidden; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; padding-block: 13px; }
+.track { display: flex; width: max-content; animation: marquee 36s linear infinite; }
+.track span { padding-inline: 22px; white-space: nowrap; }
+.track span::after { content: "\25A0"; margin-left: 44px; font-size: 0.5rem; vertical-align: middle; opacity: .7; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* pipeline */
+.pipe { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px; counter-reset: s; }
+.pipe li { counter-increment: s; position: relative; min-width: 0; border: 1px solid var(--rule); border-radius: 4px; padding: 20px 20px 22px; background: var(--bg); animation: lit 8s linear infinite; }
+.pipe li:nth-child(2) { animation-delay: 2s; }
+.pipe li:nth-child(3) { animation-delay: 4s; }
+.pipe li:nth-child(4) { animation-delay: 6s; }
+.pipe li::before { content: "0" counter(s); display: block; font-family: var(--mono); font-size: 0.76rem; color: var(--accent); margin-bottom: 26px; }
+.pipe li:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 1px); top: 50%; width: 44px; height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 12px); animation: dash-x .5s linear infinite; }
+.pipe p { color: var(--muted); font-size: 0.94rem; margin-top: 8px; }
+@keyframes lit {
+  0%, 22% { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); transform: translateY(-4px); }
+  28%, 100% { border-color: var(--rule); box-shadow: 0 0 0 0 transparent; transform: none; }
+}
+@keyframes dash-x { to { background-position: 12px 0; } }
+@keyframes dash-y { to { background-position: 0 12px; } }
+
+/* raw to insight */
+.raw { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr); align-items: stretch; }
+.raw .box { border: 1px solid var(--rule); border-radius: 4px; padding: 18px 20px; min-width: 0; }
+.raw .lab { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.scroll { height: 150px; overflow: hidden; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.scroll ul { list-style: none; margin: 0; padding: 0; animation: up 14s linear infinite; }
+.scroll li { height: 30px; line-height: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scroll li b { color: var(--accent); font-weight: 400; }
+@keyframes up { to { transform: translateY(-50%); } }
+.arrow { align-self: center; height: 2px; background: repeating-linear-gradient(90deg, var(--pink) 0 6px, transparent 6px 12px); animation: dash-x .5s linear infinite; position: relative; margin-inline: 8px; }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border-left: 9px solid var(--pink); border-block: 6px solid transparent; }
+.insight { background: var(--panel); display: flex; flex-direction: column; justify-content: center; }
+.insight h3 { display: flex; align-items: center; gap: 10px; }
+.insight h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); flex: none; animation: ping 2s ease-out infinite; }
+.insight p { color: var(--muted); font-size: 0.94rem; margin-top: 8px; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pink) 60%, transparent); } 80%, 100% { box-shadow: 0 0 0 12px transparent; } }
+
+/* columns */
+.rule-top { border-top: 1px solid var(--rule); }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 52px; border-top: 1px solid var(--fg); }
+.cols > div { min-width: 0; padding: 24px 28px 0 0; }
+.cols > div + div { padding-left: 28px; border-left: 1px solid var(--rule); }
+.cols .k { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 36px; }
+.cols p { color: var(--muted); margin-top: 10px; }
+
+/* deploy */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+.chips li { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; padding: 5px 12px; }
+.opts { margin: 44px 0 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.opts dt, .opts dd { margin: 0; padding: 17px 0; border-top: 1px solid var(--rule); min-width: 0; transition: background .2s ease; }
+.opts dt { font-weight: 600; padding-right: 20px; }
+.opts dd { color: var(--muted); }
+
+/* coming next */
+.next { position: relative; background: var(--band); color: var(--band-fg); }
+.next .eyebrow { color: var(--band-muted); }
+.next .eyebrow::before { background: var(--pink); }
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; border-top: 1px solid var(--band-rule); border-left: 1px solid var(--band-rule); }
+.grid6 > div { min-width: 0; padding: 26px 24px 30px; border-right: 1px solid var(--band-rule); border-bottom: 1px solid var(--band-rule); transition: background .25s ease; }
+.grid6 > div:hover { background: color-mix(in srgb, var(--teal) 10%, transparent); }
+.grid6 .tag { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; color: var(--pink); margin-bottom: 30px; }
+.grid6 p:not(.tag) { color: var(--band-muted); font-size: 0.94rem; margin-top: 8px; }
+.note { color: var(--band-muted); font-size: 0.86rem; margin-top: 24px; }
+
+.small { color: var(--muted); font-size: 0.95rem; margin-top: 28px; }
+
+.reveal.in { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+
+@media (max-width: 800px) {
+  section { padding-block: 60px; }
+  .hero { padding-block: 60px 68px; }
+  .pipe { grid-template-columns: 1fr; gap: 26px; }
+  .pipe li::before { margin-bottom: 10px; }
+  .pipe li:not(:last-child)::after { left: 28px; top: calc(100% + 1px); width: 2px; height: 26px; background: repeating-linear-gradient(180deg, var(--accent) 0 6px, transparent 6px 12px); animation-name: dash-y; }
+  .raw { grid-template-columns: 1fr; }
+  .arrow { width: 2px; height: 36px; margin: 8px 0 12px 28px; background: repeating-linear-gradient(180deg, var(--pink) 0 6px, transparent 6px 12px); animation-name: dash-y; }
+  .arrow::after { right: auto; left: -5px; top: auto; bottom: -4px; border-top: 9px solid var(--pink); border-inline: 6px solid transparent; border-bottom: 0; }
+  .cols { grid-template-columns: 1fr; }
+  .cols > div, .cols > div + div { padding: 22px 0 26px; border-left: 0; }
+  .cols > div + div { border-top: 1px solid var(--rule); }
+  .cols .k { margin-bottom: 12px; }
+  .opts { grid-template-columns: 1fr; }
+  .opts dd { border-top: 0; padding-top: 0; }
+  .opts dt { padding-bottom: 4px; }
+  .grid6 { grid-template-columns: 1fr; }
+  .grid6 .tag { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">Elastic Stack Diagnostics · ESDiag</p>
+    <h1><span>Understand any cluster.</span><span class="tealc">Anywhere it runs.</span></h1>
+    <p class="lede">Elastic Stack Diagnostics (ESDiag) is a set of tools for understanding any Elastic cluster, wherever it runs.</p>
+    <div class="hero-row">
+      <a class="btn" href="https://github.com/elastic/esdiag">Get ESDiag on GitHub</a>
+      <div class="cmd"><span id="cmd-text">docker pull docker.elastic.co/esdiag/esdiag</span><button type="button" id="copy-cmd">Copy</button></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Collect</span><span>Share</span><span>Process</span><span>Analyze</span><span>Elastic Cloud</span><span>Self-managed</span><span>Air-gapped</span><span>Agent skill</span><span>Command line</span><span>Web interface</span>
+    <span>Collect</span><span>Share</span><span>Process</span><span>Analyze</span><span>Elastic Cloud</span><span>Self-managed</span><span>Air-gapped</span><span>Agent skill</span><span>Command line</span><span>Web interface</span>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2><span>From raw diagnostics</span><span class="blue">to clear answers.</span></h2>
+    <p class="lede">ESDiag covers the full diagnostic workflow in four steps.</p>
+    <ol class="pipe">
+      <li><h3>Collect</h3><p>Gather diagnostic data from the cluster.</p></li>
+      <li><h3>Share</h3><p>Move the bundle between environments.</p></li>
+      <li><h3>Process</h3><p>Turn it into Elasticsearch documents.</p></li>
+      <li><h3>Analyze</h3><p>Explore it with dashboards and the Diagnostic Agent.</p></li>
+    </ol>
+    <div class="raw">
+      <div class="box">
+        <p class="lab">Raw API output</p>
+        <div class="scroll" aria-hidden="true">
+          <ul>
+            <li><b>GET</b> _cluster/health</li><li><b>GET</b> _cluster/settings</li><li><b>GET</b> _nodes/stats</li><li><b>GET</b> _cat/shards</li><li><b>GET</b> _cat/indices</li><li><b>GET</b> _ilm/policy</li><li><b>GET</b> _data_stream</li>
+            <li><b>GET</b> _cluster/health</li><li><b>GET</b> _cluster/settings</li><li><b>GET</b> _nodes/stats</li><li><b>GET</b> _cat/shards</li><li><b>GET</b> _cat/indices</li><li><b>GET</b> _ilm/policy</li><li><b>GET</b> _data_stream</li>
+          </ul>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="box insight">
+        <p class="lab">Illustrative example</p>
+        <h3>A finding you can act on</h3>
+        <p>The Diagnostic Agent summarizes what stands out and points you to the dashboard where you can dig in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rule-top">
+  <div class="wrap">
+    <p class="eyebrow">Why use it</p>
+    <h2><span>More than</span><span class="pink">a support tool.</span></h2>
+    <p class="lede">Diagnostics aren't just for troubleshooting. They help you run a healthier deployment in three ways.</p>
+    <div class="cols">
+      <div><p class="k">Understand</p><h3>Know your deployment</h3><p>See how your Elastic Stack is configured and used, in more depth than everyday monitoring shows.</p></div>
+      <div><p class="k">Protect</p><h3>Reduce risk</h3><p>Find misconfigured or poorly sized clusters before they cause outages or wasted spend.</p></div>
+      <div><p class="k">Plan</p><h3>Plan capacity</h3><p>Estimate resource needs from current utilization.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rule-top">
+  <div class="wrap">
+    <p class="eyebrow">Where it runs</p>
+    <h2><span>Deploy anywhere.</span><span class="grey">Work the way you like.</span></h2>
+    <p class="lede">ESDiag works with every kind of deployment. Use it from an AI agent, the command line or a web interface.</p>
+    <ul class="chips" aria-label="Supported deployments">
+      <li>Elastic Cloud</li><li>Self-managed</li><li>Air-gapped</li>
+    </ul>
+    <dl class="opts">
+      <dt>Native binaries</dt><dd>Install with Cargo, Homebrew or GitHub releases.</dd>
+      <dt>Container image</dt><dd><code>docker.elastic.co/esdiag/esdiag</code></dd>
+      <dt><code>esdiag-local</code></dt><dd>A script that deploys a local stack.</dd>
+      <dt><code>esdiag-lite.sh</code> / <code>esdiag-lite.ps1</code></dt><dd>Collection scripts for Linux, macOS and Windows.</dd>
+      <dt>Elasticsearch and Kibana assets</dt><dd>Ready-made assets for analysis.</dd>
+      <dt>Diagnostic Agent</dt><dd>AI-assisted analysis of a diagnostic.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="next">
+  <div class="wrap">
+    <p class="eyebrow">On the way</p>
+    <h2><span>What's</span><span class="tealc">coming next.</span></h2>
+    <div class="grid6">
+      <div><p class="tag">SOON</p><h3>AutoOps Insights</h3><p>Bring AutoOps insights into diagnostic analysis through the AutoOps MCP server.</p></div>
+      <div><p class="tag">SOON</p><h3>Evaluations</h3><p>Deterministic checks against diagnostics that give feedback without an LLM.</p></div>
+      <div><p class="tag">SOON</p><h3>MCP server</h3><p>Let your own agent use ESDiag remotely or when it runs in a container.</p></div>
+      <div><p class="tag">SOON</p><h3>Dashboards</h3><p>Kibana's new custom HTML panels open up new ways to visualize diagnostics.</p></div>
+      <div><p class="tag">SOON</p><h3>Context Engine</h3><p>With Elastic's new Context Engine, every diagnostic analyzed improves the next analysis.</p></div>
+      <div><p class="tag">SOON</p><h3>Desktop app</h3><p>A native app for Windows, macOS and Linux, with no CLI or container needed.</p></div>
+    </div>
+    <p class="note">This isn't a formal roadmap. Plans and timing may change.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Try it yourself</p>
+    <h2><span>Get</span><span class="blue">started.</span></h2>
+    <p class="lede">ESDiag is open source. Download it, try it on your own cluster, and share your ideas by opening an issue or pull request.</p>
+    <div class="hero-row"><a class="btn" href="https://github.com/elastic/esdiag">github.com/elastic/esdiag</a></div>
+    <p class="small">Questions about using ESDiag with your deployment? Reach out to your Elastic account team.</p>
+  </div>
+</section>
+
+<script>
+document.getElementById('copy-cmd').addEventListener('click', function () {
+  var btn = this, el = document.getElementById('cmd-text');
+  var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+  var select = function () { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  try { navigator.clipboard.writeText(el.textContent).then(done, select); } catch (e) { select(); }
+});
+
+/* blocks rise in as they scroll into view (visible by default) */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('section h2 span, .cols > div, .grid6 > div, .chips li, .raw .box').forEach(function (el) {
+    el.classList.add('reveal');
+    el.style.setProperty('--i', Array.prototype.indexOf.call(el.parentNode.children, el));
+    io.observe(el);
+  });
+})();
+
+/* hero: drifting constellation of connected nodes */
+(function () {
+  var c = document.getElementById('net');
+  if (!c || !c.getContext) return;
+  var x = c.getContext('2d'), W, H, N = [], last = 0;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var cols = ['255,255,255', '72,239,207', '240,78,152', '69,168,255'];
+  function size() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    N = [];
+    for (var i = 0, n = Math.max(18, Math.round(W * H / 15000)); i < n; i++) {
+      var a = Math.random() * 6.28, s = 6 + Math.random() * 14;
+      N.push({ x: Math.random() * W, y: Math.random() * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, c: cols[i % 7 < 4 ? 0 : (i % 3) + 1], sq: i % 5 === 0, r: 1.5 + Math.random() * 2 });
+    }
+  }
+  function draw(ts) {
+    var dt = Math.min((ts - last) / 1000 || 0, 0.05); last = ts;
+    x.clearRect(0, 0, W, H);
+    var i, j, a, b, d, R = 150;
+    for (i = 0; i < N.length; i++) {
+      a = N[i]; a.x += a.vx * dt; a.y += a.vy * dt;
+      if (a.x < 0 || a.x > W) a.vx *= -1;
+      if (a.y < 0 || a.y > H) a.vy *= -1;
+    }
+    x.lineWidth = 1;
+    for (i = 0; i < N.length; i++) for (j = i + 1; j < N.length; j++) {
+      a = N[i]; b = N[j]; d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < R) { x.strokeStyle = 'rgba(' + (a.c === cols[0] ? b.c : a.c) + ',' + (0.5 * (1 - d / R)).toFixed(3) + ')'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    }
+    for (i = 0; i < N.length; i++) {
+      a = N[i];
+      if (a.sq) { x.strokeStyle = 'rgba(' + a.c + ',.9)'; x.strokeRect(a.x - 5, a.y - 5, 10, 10); }
+      x.fillStyle = 'rgba(' + a.c + ',.95)'; x.beginPath(); x.arc(a.x, a.y, a.r, 0, 6.3); x.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); requestAnimationFrame(draw);
+  window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
+})();
+</script>
+</body>
+</html>
