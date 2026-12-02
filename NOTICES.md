@@ -5,9 +5,9 @@ Copyright 2012-2025 Elasticsearch B.V.
 This document lists the licenses of the projects used in esdiag.
 
 ## Overview of licenses
-- [Apache License 2.0](#Apache-2.0) (272)
-- [MIT License](#MIT) (86)
-- [Unicode License v3](#Unicode-3.0) (19)
+- [Apache License 2.0](#Apache-2.0) (283)
+- [MIT License](#MIT) (90)
+- [Unicode License v3](#Unicode-3.0) (20)
 - [BSD 3-Clause "New" or "Revised" License](#BSD-3-Clause) (5)
 - [Elastic License 2.0](#Elastic-2.0) (3)
 - [zlib License](#Zlib) (3)
@@ -46,8 +46,10 @@ Apache License 2.0
 - [ctutils]( https://github.com/RustCrypto/utils ) 0.4.2
 - [encoding_rs]( https://github.com/hsivonen/encoding_rs ) 0.8.35
 - [include-flate]( https://github.com/SOF3/include-flate.git ) 0.3.4
+- [tinyvec]( https://github.com/Lokathor/tinyvec ) 1.13.3
 - [utf8_iter]( https://github.com/hsivonen/utf8_iter ) 1.0.4
 - [zeroize]( https://github.com/RustCrypto/utils ) 1.9.0
+- [zeroize_derive]( https://github.com/RustCrypto/utils ) 1.5.0
 
 #### License
 ```
@@ -1323,6 +1325,7 @@ Apache License 2.0
 
 #### Used by
 - [json-patch]( https://github.com/idubrov/json-patch ) 4.2.0
+- [unicode-general-category]( https://github.com/yeslogic/unicode-general-category ) 1.1.0
 
 #### License
 ```
@@ -4611,6 +4614,7 @@ Apache License 2.0
 - [thread_local]( https://github.com/Amanieu/thread_local-rs ) 1.1.10
 - [ucd-trie]( https://github.com/BurntSushi/ucd-generate ) 0.1.7
 - [unicase]( https://github.com/seanmonstar/unicase ) 2.10.0
+- [unicode-normalization]( https://github.com/unicode-rs/unicode-normalization ) 0.1.26
 - [unicode-width]( https://github.com/unicode-rs/unicode-width ) 0.2.2
 - [url]( https://github.com/servo/rust-url ) 2.5.8
 - [uuid]( https://github.com/uuid-rs/uuid ) 1.28.0
@@ -7332,6 +7336,7 @@ Apache License 2.0
 - [allocator-api2]( https://github.com/zakarumych/allocator-api2 ) 0.2.21
 - [android_system_properties]( https://github.com/nical/android_system_properties ) 0.1.6
 - [async-trait]( https://github.com/dtolnay/async-trait ) 0.1.92
+- [constant_time_eq]( https://codeberg.org/cesarb/constant_time_eq ) 0.6.2
 - [dary_heap]( https://github.com/hanmertens/dary_heap ) 0.3.9
 - [dirs-sys]( https://github.com/dirs-dev/dirs-sys-rs ) 0.5.0
 - [dirs]( https://github.com/soc/dirs-rs ) 6.0.0
@@ -7344,6 +7349,7 @@ Apache License 2.0
 - [itoa]( https://github.com/dtolnay/itoa ) 1.0.18
 - [libc]( https://github.com/rust-lang/libc ) 0.2.190
 - [miniz_oxide]( https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide ) 0.9.1
+- [pastey]( https://github.com/as1100k/pastey ) 0.2.3
 - [pin-project-lite]( https://github.com/taiki-e/pin-project-lite ) 0.2.17
 - [proc-macro2]( https://github.com/dtolnay/proc-macro2 ) 1.0.107
 - [quote]( https://github.com/dtolnay/quote ) 1.0.47
@@ -7351,7 +7357,11 @@ Apache License 2.0
 - [rand]( https://github.com/rust-random/rand ) 0.10.3
 - [rand]( https://github.com/rust-random/rand ) 0.8.8
 - [redact]( https://github.com/eopb/redact ) 0.1.11
+- [ref-cast-impl]( https://github.com/dtolnay/ref-cast ) 1.0.27
+- [ref-cast]( https://github.com/dtolnay/ref-cast ) 1.0.27
 - [rle-decode-fast]( https://github.com/WanzenBug/rle-decode-helper ) 1.0.3
+- [rmcp-macros]( https://github.com/modelcontextprotocol/rust-sdk/ ) 3.11.0
+- [rmcp]( https://github.com/modelcontextprotocol/rust-sdk/ ) 3.11.0
 - [rpassword]( https://github.com/conradkleinespel/rpassword ) 7.5.4
 - [rtoolbox]( https://github.com/conradkleinespel/rtoolbox ) 0.0.6
 - [rustc-hash]( https://github.com/rust-lang/rustc-hash ) 2.1.3
@@ -7361,6 +7371,7 @@ Apache License 2.0
 - [serde]( https://github.com/serde-rs/serde ) 1.0.229
 - [serde_core]( https://github.com/serde-rs/serde ) 1.0.229
 - [serde_derive]( https://github.com/serde-rs/serde ) 1.0.229
+- [serde_derive_internals]( https://github.com/serde-rs/serde ) 0.30.0
 - [serde_json]( https://github.com/serde-rs/json ) 1.0.154
 - [serde_path_to_error]( https://github.com/dtolnay/path-to-error ) 0.1.20
 - [serde_repr]( https://github.com/dtolnay/serde-repr ) 0.1.21
@@ -7371,7 +7382,7 @@ Apache License 2.0
 - [sync_wrapper]( https://github.com/Actyx/sync_wrapper ) 1.0.2
 - [thiserror-impl]( https://github.com/dtolnay/thiserror ) 2.0.21
 - [thiserror]( https://github.com/dtolnay/thiserror ) 2.0.21
-- [typed-path]( https://github.com/chipsenkbeil/typed-path ) 0.12.3
+- [typed-path]( https://github.com/chipsenkbeil/typed-path ) 0.13.0
 - [unicode-ident]( https://github.com/dtolnay/unicode-ident ) 1.0.26
 - [utf8parse]( https://github.com/alacritty/vte ) 0.2.2
 - [wasm-streams]( https://github.com/MattiasBuelens/wasm-streams/ ) 0.4.2
@@ -8986,6 +8997,38 @@ SOFTWARE.
 MIT License
 
 #### Used by
+- [schemars]( https://github.com/GREsau/schemars ) 1.2.2
+- [schemars_derive]( https://github.com/GREsau/schemars ) 1.2.2
+
+#### License
+```
+MIT License
+
+Copyright (c) 2019 Graham Esau
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+### MIT
+MIT License
+
+#### Used by
 - [tokio-macros]( https://github.com/tokio-rs/tokio ) 2.7.2
 
 #### License
@@ -9049,6 +9092,25 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+```
+### MIT
+MIT License
+
+#### Used by
+- [cfg_aliases]( https://github.com/katharostech/cfg_aliases ) 0.2.2
+
+#### License
+```
+MIT License
+
+Copyright (c) 2020 Katharos Technology
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
 ```
 ### MIT
 MIT License
@@ -9431,7 +9493,7 @@ SOFTWARE.
 MIT License
 
 #### Used by
-- [zip]( https://github.com/zip-rs/zip2 ) 8.6.0
+- [zip]( https://github.com/zip-rs/zip2 ) 9.9.0
 
 #### License
 ```
@@ -9473,6 +9535,37 @@ MIT License
 The MIT License (MIT)
 
 Copyright (c) 2015 Andrew Gallant
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+```
+### MIT
+MIT License
+
+#### Used by
+- [nix]( https://github.com/nix-rust/nix ) 0.32.0
+
+#### License
+```
+The MIT License (MIT)
+
+Copyright (c) 2015 Carl Lerche + nix-rust Authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -10154,6 +10247,7 @@ Unicode License v3
 
 #### Used by
 - [unicode-ident]( https://github.com/dtolnay/unicode-ident ) 1.0.26
+- [unicode-normalization]( https://github.com/unicode-rs/unicode-normalization ) 0.1.26
 
 #### License
 ```

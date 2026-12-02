@@ -83,6 +83,7 @@ published release notes, maintenance branches, and tagged history.
 - Limited upload scrub-checkbox metadata to 64 bytes and rejected oversized or unreadable (invalid UTF-8) values without retaining staged files.
 - Escaped uploaded filenames in HTML responses to prevent markup and script injection.
 - Limited scrub normalization to 128 nested JSON objects or arrays, rejecting deeper input before further traversal-context allocation; raw syntax validation retains its stricter `Value` recursion limit, and disabled normalization and excluded files retain existing consumer limits.
+- Updated `zip` to `9.9.0` and `cookie` to `0.18.3` to remediate Dependabot security advisories (CVE-2026-115905, CVE-2026-115906, CVE-2026-115907, CVE-2026-115908, CVE-2026-115909, CVE-2026-140014).
 
 ## [0.17.0] - 2026-10-13
 

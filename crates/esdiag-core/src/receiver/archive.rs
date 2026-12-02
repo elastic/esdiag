@@ -66,9 +66,10 @@ where
     let mut filenames: Vec<(String, String)> = archive
         .file_names()
         .filter_map(|filename| {
+            let filename = filename.ok()?;
             let normalized = filename.replace('\\', "/");
             let relative = strip_archive_root(&normalized, root)?.to_string();
-            is_source_instance_path(&relative, &candidates).then(|| (relative, filename.to_string()))
+            is_source_instance_path(&relative, &candidates).then(|| (relative, filename.into_owned()))
         })
         .collect();
     filenames.sort();
@@ -136,10 +137,11 @@ impl ArchiveIndex {
     pub(crate) fn from_zip<R: Read + Seek>(zip: &mut ZipArchive<R>) -> Self {
         let irregular = zip
             .file_names()
+            .filter_map(Result::ok)
             .filter(|name| !name.ends_with(['/', '\\']))
             .filter_map(|name| {
-                let normalized = path_components(name).join("/");
-                (normalized != name).then(|| (normalized, name.to_string()))
+                let normalized = path_components(&name).join("/");
+                (normalized != name).then(|| (normalized, name.into_owned()))
             })
             .collect();
         let root = compute_archive_root(zip).ok();
@@ -392,6 +394,7 @@ fn compute_archive_root<A: Read + Seek>(archive: &mut ZipArchive<A>) -> Result<P
     let manifest_root = archive
         .file_names()
         .filter_map(|name| {
+            let name = name.ok()?;
             let components: Vec<&str> = name.split(['/', '\\']).filter(|c| !c.is_empty()).collect();
             let (file, parents) = components.split_last()?;
             let is_manifest = *file == Manifest::FILENAME || *file == DiagnosticManifest::FILENAME;
@@ -401,7 +404,8 @@ fn compute_archive_root<A: Read + Seek>(archive: &mut ZipArchive<A>) -> Result<P
     if let Some((_, root)) = manifest_root {
         return Ok(PathBuf::from(root));
     }
-    let mut root = PathBuf::from(archive.by_index(0)?.name());
+    let first = archive.by_index(0)?;
+    let mut root = PathBuf::from(first.name()?.into_owned());
     trim_to_working_directory(&mut root);
     Ok(root)
 }
@@ -460,8 +464,9 @@ pub fn list_archive_dirs<A: Read + Seek>(
     let mut found_prefix = false;
     let mut dirs = std::collections::BTreeSet::new();
     for name in archive.file_names() {
+        let name = name?;
         let explicit_dir_entry = name.ends_with('/') || name.ends_with('\\');
-        let components = path_components(name);
+        let components = path_components(&name);
         if components.len() <= prefix.len() || components[..prefix.len()] != prefix[..] {
             continue;
         }
@@ -497,8 +502,8 @@ pub fn trim_to_working_directory(path: &mut PathBuf) {
 /// Whether the archive contains `dir` as a directory component, scoped to the
 /// receiver's working subdirectory when one is set. Used for platform
 /// indicators such as the `syscalls` folder.
-pub(crate) fn archive_has_dir<'a>(
-    mut file_names: impl Iterator<Item = &'a str>,
+pub(crate) fn archive_has_dir<S: AsRef<str>>(
+    mut file_names: impl Iterator<Item = S>,
     subdir: Option<&PathBuf>,
     dir: &str,
 ) -> bool {
@@ -515,6 +520,7 @@ pub(crate) fn archive_has_dir<'a>(
         .unwrap_or_default();
 
     file_names.any(|name| {
+        let name = name.as_ref();
         let explicit_dir_entry = name.ends_with('/') || name.ends_with('\\');
         let components: Vec<&str> = name.split(['/', '\\']).filter(|c| !c.is_empty()).collect();
         // The directory must appear after the subdir components when scoped.

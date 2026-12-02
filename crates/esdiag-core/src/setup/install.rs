@@ -82,13 +82,16 @@ pub(super) fn get_kibana_bundle_dir_files(prefix: &str) -> Vec<(PathBuf, std::bo
         let Ok(mut file) = archive.by_index(i) else {
             continue;
         };
-        if !file.is_file() || !file.name().starts_with(prefix) {
+        let Ok(name) = file.name().map(|name| name.into_owned()) else {
+            continue;
+        };
+        if !file.is_file() || !name.starts_with(prefix) {
             continue;
         }
 
         let mut contents = Vec::with_capacity(file.size() as usize);
         if file.read_to_end(&mut contents).is_ok() {
-            files.push((PathBuf::from(file.name()), std::borrow::Cow::Owned(contents)));
+            files.push((PathBuf::from(name), std::borrow::Cow::Owned(contents)));
         }
     }
 

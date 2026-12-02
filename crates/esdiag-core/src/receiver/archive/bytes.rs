@@ -239,7 +239,9 @@ impl ArchiveBytesReceiver {
     /// the `syscalls` folder.
     pub async fn has_bundle_dir(&self, dir: &str) -> bool {
         match self.open_archive() {
-            Ok(archive) => super::archive_has_dir(archive.file_names(), self.subdir.as_ref(), dir),
+            Ok(archive) => {
+                super::archive_has_dir(archive.file_names().filter_map(Result::ok), self.subdir.as_ref(), dir)
+            }
             Err(e) => {
                 tracing::debug!("Failed to open archive for has_bundle_dir: {}", e);
                 false
