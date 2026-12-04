@@ -3,4 +3,13 @@
   <url>
     <loc>https://elastic.github.io/esdiag/</loc>
   </url>
+  <url>
+    <loc>https://elastic.github.io/esdiag/releases/</loc>
+  </url>
+  <url>
+    <loc>https://elastic.github.io/esdiag/releases/0.17/</loc>
+  </url>
+  <url>
+    <loc>https://elastic.github.io/esdiag/releases/0.12/</loc>
+  </url>
 </urlset>
