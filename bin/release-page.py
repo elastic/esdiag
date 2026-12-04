@@ -458,7 +458,7 @@ def cmd_prompt(args):
         "## Example\n\nThis is the content file for ESDiag 0.17. Match its structure and voice, not its topics.\n\n"
         "```json\n" + args.example.read_text(encoding="utf-8").strip() + "\n```",
         f"## The release to write\n\n- Tag: {args.tag}\n- Series: {series}\n"
-        f"- Release page: {REPO}/releases/tag/{args.tag}\n- Changelog: {REPO}/blob/{args.tag}/CHANGELOG.md\n"
+        f"- Release page: {REPO}/releases/tag/{args.tag}\n- Changelog: {REPO}/blob/main/CHANGELOG.md\n"
         f"- Overview: {SITE}/",
         "## Release notes\n\n" + notes,
     ]
