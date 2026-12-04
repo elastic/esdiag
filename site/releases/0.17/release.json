@@ -1,0 +1,128 @@
+{
+  "version": "0.17.0",
+  "series": "0.17",
+  "title": "What's New in ESDiag 0.17 — Elastic Stack Diagnostics",
+  "description": "ESDiag 0.17 adds guided setup, a one-command local stack, Agent Skills for Claude Code, Codex and OpenCode, Elasticsearch Serverless support, and detail dashboards.",
+  "hero": {
+    "eyebrow": "ESDiag 0.17 · Release notes",
+    "title": ["What's new", "in ESDiag 0.17."],
+    "lede": "Guided setup, a one-command local stack, and skills that let your coding agent run ESDiag for you.",
+    "cta": { "label": "See 0.17.0 on GitHub", "href": "https://github.com/elastic/esdiag/releases/tag/0.17.0" },
+    "command": "brew install elastic/tools/esdiag"
+  },
+  "ticker": ["Guided setup", "Local stack", "Ask Agent Builder", "Agent Skills", "Serverless", "Detail dashboards", "Lite collection", "Native Windows", "Clearer results"],
+  "sections": [
+    {
+      "eyebrow": "Guided setup",
+      "title": ["Set up", "in one command."],
+      "tone": "blue",
+      "lede": "`esdiag init` walks you through your diagnostic user, output cluster, hosts and default job. Prefer a browser? Continue at `/welcome`.",
+      "blocks": [
+        { "type": "pipe", "items": [
+          { "title": "Diagnostic user", "text": "Who is running diagnostics. Asked first and saved straight away." },
+          { "title": "Output cluster", "text": "A local or remote output, with its linked Kibana." },
+          { "title": "Hosts", "text": "The clusters you collect diagnostics from." },
+          { "title": "Default job", "text": "A saved collect-and-process job you can re-run." }
+        ] },
+        { "type": "commands", "items": ["esdiag init"] },
+        { "type": "note", "label": "Why it matters", "text": "One guided flow takes you from a fresh install to a saved collect-and-process job. If you stop partway, you can pick it up again in the browser." },
+        { "type": "refs", "items": [377, 411, 412] }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Local stack",
+      "title": ["A local stack.", "No extra container."],
+      "tone": "pink",
+      "lede": "`esdiag local` starts and manages a local Elasticsearch and Kibana for analysis. ESDiag itself runs natively, without its own container.",
+      "blocks": [
+        { "type": "opts", "items": [
+          { "term": "`esdiag local up`", "text": "Start Elasticsearch and Kibana, plus the native ESDiag web interface." },
+          { "term": "`esdiag local status`", "text": "Check the state of the stack." },
+          { "term": "`esdiag local auth`", "text": "Check the saved credentials." },
+          { "term": "`esdiag local logs`", "text": "Inspect a startup that failed." },
+          { "term": "`esdiag local upgrade`", "text": "Move the stack to the image versions your binary ships." },
+          { "term": "`esdiag local down`", "text": "Stop the stack." }
+        ] },
+        { "type": "note", "label": "Why it matters", "text": "You can process and analyze a diagnostic on your own machine, with no remote cluster to set up first." }
+      ]
+    },
+    {
+      "band": true,
+      "eyebrow": "Agents",
+      "title": ["Agent skills,", "out of the box."],
+      "tone": "tealc",
+      "lede": "Install the binary, run one command, and Claude Code, Codex or OpenCode can run ESDiag for you.",
+      "blocks": [
+        { "type": "commands", "items": ["brew install elastic/tools/esdiag", "esdiag agent skills"] },
+        { "type": "grid", "items": [
+          { "tag": "esdiag agent skills", "title": "Agent Skills", "text": "Installs a version-matched ESDiag skill for Claude Code, Codex and OpenCode. The skill is embedded in the binary, so no network access is needed." },
+          { "tag": "esdiag agent ask", "title": "Ask Agent Builder", "text": "Send a question to Kibana Agent Builder and get back an answer, a conversation ID and a Kibana link." },
+          { "tag": "esdiag process --ask", "title": "Process, then ask", "text": "Process a diagnostic and open an Agent Builder conversation with it already in context." }
+        ] },
+        { "type": "note", "label": "Why it matters", "text": "You ask in plain language, such as \"collect a diagnostic from my prod cluster\", and the agent runs the matching command with your saved hosts. The skill never asks for credentials." },
+        { "type": "refs", "items": [379] }
+      ]
+    },
+    {
+      "eyebrow": "More places to run",
+      "title": ["Serverless, Windows", "and no-install collection."],
+      "tone": "grey",
+      "blocks": [
+        { "type": "cols", "items": [
+          { "k": "Serverless", "title": "Elasticsearch Serverless", "text": "Use a Serverless project as your diagnostic cluster. Asset setup detects Serverless automatically." },
+          { "k": "Windows", "title": "Native Windows download", "text": "A standalone `esdiag.exe` that runs without the Visual C++ Redistributable." },
+          { "k": "Lite", "title": "Lightweight collection", "text": "Download `esdiag-lite.sh` or `esdiag-lite.ps1` from this release to collect diagnostics without installing ESDiag, and forward them to Elastic Upload Service." }
+        ] },
+        { "type": "refs", "items": [390, 405] }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Dashboards and results",
+      "title": ["Drill down.", "Know what succeeded."],
+      "tone": "blue",
+      "lede": "Detail dashboards let you drill down from the overview dashboards into a single index, data stream, alias, node or ingest pipeline.",
+      "blocks": [
+        { "type": "chips", "label": "Detail dashboards", "items": ["Index", "Data stream", "Alias", "Node", "Ingest pipeline"] },
+        { "type": "raw",
+          "left": { "label": "Overview dashboards", "items": ["Daily Indexing Overview", "Index Operations Overview", "Datastream Operations Overview", "Ingest Nodes Overview", "Search Nodes Overview", "Index Settings Overview"] },
+          "right": { "label": "Detail dashboard", "title": "One index, node or pipeline", "text": "Click through from an overview chart to a detail view of just that item, in the same diagnostic." } },
+        { "type": "note", "label": "Clearer results", "text": "Every command now reports a structured outcome, including rejected documents and affected indices, so you know exactly what succeeded." },
+        { "type": "refs", "items": [385, 406, 350] }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Before you upgrade",
+      "title": ["Six changes", "to check first."],
+      "tone": "pink",
+      "blocks": [
+        { "type": "opts", "items": [
+          { "term": "CLI output", "text": "Commands print YAML outcomes by default. Use `--format json` in scripts. `process` exits nonzero when a diagnostic fails." },
+          { "term": "Saved jobs", "text": "Saved `jobs.yml` files migrate automatically on first read, so back them up first." },
+          { "term": "`esdiag serve`", "text": "Listens on `127.0.0.1` by default. Set `--bind` or `ESDIAG_BIND` to expose it." },
+          { "term": "API key inputs", "text": "Direct Elasticsearch API key inputs are only available in user mode. In shared service mode, `/api/api_key`, `/api_key` and `/api_key/{id}` return 404." },
+          { "term": "Mappings", "text": "Run `esdiag setup` against existing diagnostic clusters to apply updated mappings." },
+          { "term": "`esdiag-local`", "text": "`esdiag-local up --upgrade` is now `esdiag-local upgrade`." }
+        ] },
+        { "type": "refs", "items": [350, 353, 347, 354] }
+      ]
+    },
+    {
+      "eyebrow": "Get this release",
+      "title": ["Upgrade", "to 0.17."],
+      "tone": "blue",
+      "lede": "Install with Homebrew or Cargo, or download a native archive from the release page.",
+      "blocks": [
+        { "type": "buttons", "items": [
+          { "label": "ESDiag 0.17.0 on GitHub", "href": "https://github.com/elastic/esdiag/releases/tag/0.17.0" }
+        ] },
+        { "type": "links", "items": [
+          { "label": "Full changelog", "href": "https://github.com/elastic/esdiag/blob/0.17/CHANGELOG.md" },
+          { "label": "ESDiag overview", "href": "https://elastic.github.io/esdiag/" }
+        ] }
+      ]
+    }
+  ]
+}

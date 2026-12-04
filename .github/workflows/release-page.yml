@@ -1,0 +1,191 @@
+name: Release Notes Page
+
+# Drafts a visual release-notes page under site/releases/ when a release is
+# published, and opens a pull request for review. Merging that pull request to
+# main publishes the page through deploy-pages.yml.
+#
+# A model writes only the page content (release.json). bin/release-page.py
+# checks that content and builds the HTML from the landing page's own styles.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to build a page for, such as 0.17.0"
+        required: true
+        type: string
+      source_repo:
+        description: "Repository to read the release from (default: this repository)"
+        required: false
+        type: string
+      force:
+        description: "Rewrite the page if this release series already has one"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  copilot-requests: write
+
+concurrency:
+  group: release-page-${{ inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    name: Draft release page
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      SOURCE_REPO: ${{ inputs.source_repo || github.repository }}
+      FORCE: ${{ inputs.force || 'false' }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # A release is tagged on its release branch, so check out the default
+      # branch explicitly: that is where site/ lives and where the page goes.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Decide whether a page is needed
+        id: plan
+        run: |
+          set -euo pipefail
+          if ! [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::notice::Skipping $TAG: not a numbered release tag."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          series="${TAG%.*}"
+          echo "series=$series" >> "$GITHUB_OUTPUT"
+          # One page per release series: 0.17.0 creates it, 0.17.1 leaves it alone.
+          if [ -f "site/releases/$series/release.json" ] && [ "$FORCE" != "true" ]; then
+            echo "::notice::Skipping $TAG: site/releases/$series/ already exists. Run this workflow manually with force to rewrite it."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Collect release notes and reference docs
+        if: steps.plan.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/release-page"
+          mkdir -p "$src"
+          gh release view "$TAG" --repo "$SOURCE_REPO" --json body --jq .body > "$src/notes.md"
+          gh release view "$TAG" --repo "$SOURCE_REPO" --json url --jq .url > "$src/url.txt"
+
+          # Docs as they were at the tag, so the model and the checks see the
+          # commands that this release actually shipped.
+          remote=origin
+          if [ "$SOURCE_REPO" != "$GITHUB_REPOSITORY" ]; then
+            remote="https://github.com/$SOURCE_REPO.git"
+          fi
+          git fetch --quiet --depth 1 "$remote" "refs/tags/$TAG:refs/release-page/source"
+          for file in CHANGELOG.md docs/command-line.md docs/setup/installation.md readme.md; do
+            git show "refs/release-page/source:$file" > "$src/$(basename "$file")" 2>/dev/null \
+              || rm -f "$src/$(basename "$file")"
+          done
+          # Older tags have no changelog of their own; main's covers every release.
+          if [ ! -f "$src/CHANGELOG.md" ] && [ -f CHANGELOG.md ]; then
+            cp CHANGELOG.md "$src/CHANGELOG.md"
+          fi
+          ls -l "$src"
+
+      - name: Install Copilot CLI
+        if: steps.plan.outputs.skip == 'false'
+        run: npm install -g @github/copilot
+
+      - name: Draft the page content
+        if: steps.plan.outputs.skip == 'false'
+        env:
+          # Organization repositories can use the workflow token (needs the
+          # "Allow use of Copilot CLI billed to the organization" policy).
+          # Elsewhere, add a COPILOT_GITHUB_TOKEN secret: a fine-grained
+          # personal access token with the "Copilot Requests" permission.
+          GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_PAT: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          COPILOT_MODEL: ${{ vars.RELEASE_PAGE_MODEL }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/release-page"
+          if [ -n "${COPILOT_PAT:-}" ]; then
+            export COPILOT_GITHUB_TOKEN="$COPILOT_PAT"
+          fi
+          sources=(--tag "$TAG" --notes "$src/notes.md" --changelog "$src/CHANGELOG.md")
+          for file in command-line.md installation.md readme.md; do
+            if [ -f "$src/$file" ]; then
+              sources+=(--context "$src/$file")
+            fi
+          done
+
+          python3 bin/release-page.py prompt "${sources[@]}" > "$src/prompt.md"
+
+          # No tools are allowed, so the model can only reply with text.
+          if [ -n "${COPILOT_MODEL:-}" ]; then
+            copilot -s --no-ask-user --model "$COPILOT_MODEL" < "$src/prompt.md" > "$src/reply.txt"
+          else
+            copilot -s --no-ask-user < "$src/prompt.md" > "$src/reply.txt"
+          fi
+
+          python3 bin/release-page.py accept "${sources[@]}" --report "$src/report.md" < "$src/reply.txt"
+
+      - name: Build the pages
+        if: steps.plan.outputs.skip == 'false'
+        run: python3 bin/release-page.py render --all
+
+      - name: Open a pull request
+        if: steps.plan.outputs.skip == 'false'
+        env:
+          SERIES: ${{ steps.plan.outputs.series }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/release-page"
+          branch="release-page/$SERIES"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add site/releases site/sitemap.xml
+          if git diff --cached --quiet; then
+            echo "::notice::The page for $SERIES is already up to date."
+            exit 0
+          fi
+          git commit --quiet -m "Add release notes page for ESDiag $SERIES"
+          git push --force origin "$branch"
+
+          {
+            echo "Release notes page for ESDiag $SERIES, drafted from the [$TAG release notes]($(cat "$src/url.txt"))."
+            echo
+            echo "After merging, the page is published at https://elastic.github.io/esdiag/releases/$SERIES/"
+            echo
+            echo "### Before merging"
+            echo
+            echo "- [ ] Read the page against the release notes. A model wrote the headlines and the \"Why it matters\" lines."
+            echo "- [ ] To change the wording, edit \`site/releases/$SERIES/release.json\`, then run \`python3 bin/release-page.py render --all\` and commit the result."
+            echo "- [ ] Optional: add a terminal recording or screenshot under \`site/releases/$SERIES/media/\` and reference it with a \`media\` block."
+            echo
+            cat "$src/report.md"
+          } > "$src/body.md"
+
+          if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            echo "::notice::Updated the open pull request for $branch."
+          else
+            gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
+              --title "Release notes page for ESDiag $SERIES" --body-file "$src/body.md"
+          fi
+
+      - name: Keep the prompt and reply for debugging
+        if: always() && steps.plan.outputs.skip == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-page-${{ steps.plan.outputs.series }}
+          path: ${{ runner.temp }}/release-page/
+          if-no-files-found: ignore
+          retention-days: 14
