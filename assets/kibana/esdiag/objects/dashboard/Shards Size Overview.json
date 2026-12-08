@@ -612,7 +612,7 @@ a:link { text-decoration: none; }""",
                           "dataType": "number",
                           "filter": {
                             "language": "kuery",
-                            "query": "shard.store.size_in_bytes < 1073741824"
+                            "query": "shard.store.total_data_set_size_in_bytes < 1073741824"
                           },
                           "isBucketed": false,
                           "label": "Small Shards",
@@ -628,7 +628,7 @@ a:link { text-decoration: none; }""",
                             }
                           },
                           "scale": "ratio",
-                          "sourceField": "shard.store.size_in_bytes"
+                          "sourceField": "shard.store.total_data_set_size_in_bytes"
                         }
                       },
                       "incompleteColumns": {},
@@ -699,7 +699,7 @@ a:link { text-decoration: none; }""",
                           "dataType": "number",
                           "filter": {
                             "language": "kuery",
-                            "query": "shard.store.size_in_bytes > 64424509440"
+                            "query": "shard.store.total_data_set_size_in_bytes > 64424509440"
                           },
                           "isBucketed": false,
                           "label": "Large Shards",
@@ -708,7 +708,7 @@ a:link { text-decoration: none; }""",
                             "emptyAsNull": true
                           },
                           "scale": "ratio",
-                          "sourceField": "shard.store.size_in_bytes"
+                          "sourceField": "shard.store.total_data_set_size_in_bytes"
                         }
                       },
                       "incompleteColumns": {},
