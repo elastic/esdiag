@@ -10,6 +10,10 @@ published release notes, maintenance branches, and tagged history.
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed calculation of small and large shard size counts on Shards Size Overview by using `shard.store.total_data_set_size_in_bytes` instead of `shard.store.size_in_bytes` (#487).
+
 ## [0.17.3] - 2026-12-02
 
 ### Fixed
