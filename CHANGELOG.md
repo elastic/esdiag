@@ -12,6 +12,7 @@ published release notes, maintenance branches, and tagged history.
 
 ### Added
 
+- Added a public ESDiag overview page at https://elastic.github.io/esdiag/.
 - Added a native Elasticsearch logs exporter (`ESDIAG_LOGS_URL`, `ESDIAG_LOGS_APIKEY`, `ESDIAG_LOGS_USERNAME`, `ESDIAG_LOGS_PASSWORD`, `ESDIAG_LOGS_INSECURE`, `ESDIAG_LOGS_HOST`, `ESDIAG_LOGS_DATA_STREAM`, and `esdiag.yml` `logs.host`) that ships structured tracing logs asynchronously via `_bulk` `create` to `logs-esdiag-default` (#475).
 - Added opt-in daily-rotating file logging (`ESDIAG_LOGS_PATH`, `ESDIAG_LOGS_RETENTION_DAYS`, and `esdiag.yml` `logs.path` / `logs.retention_days`) writing `esdiag-YYYY-MM-DD.log` files with 30-day default retention and gzip compression of prior days' logs on rollover in `serve` mode and on exit for one-shot commands (#475).
 - Added `esdiag mcp`, a local stdio MCP server that offers host, output, keystore status, collect, process, send, job, Agent Builder, and setup commands as tools with structured results, progress notifications, and safety annotations, and registered it in the Claude Code and Codex plugins (#307).

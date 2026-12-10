@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://elastic.github.io/esdiag/sitemap.xml
