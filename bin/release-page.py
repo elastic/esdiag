@@ -435,7 +435,14 @@ def strings(node):
 
 
 def ungrounded(data, sources):
-    """Commands and `code` strings in the content that the sources never mention."""
+    """Commands and `code` strings in the content that the sources never mention.
+
+    This is a prompt for the reviewer, not proof of accuracy. It covers only
+    text shown as code (backticked strings, command blocks, the hero command
+    and command-like grid tags), and it looks for that exact text anywhere in
+    the sources. It does not check prose claims, feature names or numbers, and
+    a short string such as `process` can match by coincidence.
+    """
     wanted = set()
     for value in strings(data):
         wanted.update(re.findall(r"`([^`]+)`", value))
@@ -531,10 +538,13 @@ def cmd_accept(args):
 
     missing = ungrounded(data, "\n".join([notes] + [body for _, body in extra]))
     if missing:
-        report = ("### Commands to double-check\n\nThese commands or names are on the page but not in the "
-                  "release notes or reference docs:\n\n" + "\n".join(f"- `{m}`" for m in missing) + "\n")
+        report = ("### Commands to double-check\n\nThese are shown as code on the page, but their exact text is not in "
+                  "the release notes or reference docs:\n\n" + "\n".join(f"- `{m}`" for m in missing) + "\n")
     else:
-        report = "Every command and name on the page appears in the release notes or reference docs.\n"
+        report = ("### Commands to double-check\n\nNone: everything shown as code on the page appears, as exact text, "
+                  "in the release notes or reference docs.\n")
+    report += ("\nThis check covers only text shown as code. It does not check feature names, numbers or other "
+               "claims in the prose, so the page still needs reading against the release notes.\n")
     print(report)
     if args.report:
         args.report.write_text(report, encoding="utf-8")
