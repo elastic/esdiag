@@ -1,0 +1,89 @@
+{
+  "version": "0.12.0",
+  "series": "0.12",
+  "title": "What's New in ESDiag 0.12 — Elastic Stack Diagnostics",
+  "description": "ESDiag 0.12 is mostly backend changes: a refactored processor, real-time processing statistics, and a new default web server port, 2501.",
+  "hero": {
+    "eyebrow": "ESDiag 0.12 · Release notes",
+    "title": ["What's new", "in ESDiag 0.12."],
+    "lede": "A mostly backend release: a refactored processor, real-time statistics, and one change you'll notice, the new default port.",
+    "cta": { "label": "See 0.12.0 on GitHub", "href": "https://github.com/elastic/esdiag/releases/tag/0.12.0" }
+  },
+  "ticker": ["New default port", "2501", "Type state processor", "Real-time statistics", "Feature flags", "Bug fixes"],
+  "sections": [
+    {
+      "eyebrow": "The change you'll notice",
+      "title": ["New default port.", "Now 2501."],
+      "tone": "pink",
+      "lede": "The web server's default port moved from `3000` to `2501`. Update any bookmarks and scripts that point at the old port.",
+      "blocks": [
+        { "type": "opts", "items": [
+          { "term": "Before", "text": "`http://localhost:3000`" },
+          { "term": "From 0.12", "text": "`http://localhost:2501`" },
+          { "term": "Another port", "text": "Pass `--port` to `esdiag serve`." }
+        ] },
+        { "type": "commands", "items": ["esdiag serve --port 8080 localhost"] },
+        { "type": "refs", "items": [207] }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Under the hood",
+      "title": ["A refactored", "processor."],
+      "tone": "blue",
+      "lede": "The processor now follows a type state pattern, so every processing job moves through explicit states.",
+      "blocks": [
+        { "type": "pipe", "items": [
+          { "title": "Ready", "text": "A new processing job." },
+          { "title": "Processing", "text": "An active processing job." },
+          { "title": "Completed or Failed", "text": "The job ends as a success or a failure, with its runtime recorded." }
+        ] },
+        { "type": "note", "label": "Also refactored", "text": "Jobs, exporters and the async batch and summary channels, to simplify the processing pipeline." },
+        { "type": "refs", "items": [170] }
+      ]
+    },
+    {
+      "band": true,
+      "eyebrow": "Also new",
+      "title": ["Statistics", "as it happens."],
+      "tone": "tealc",
+      "blocks": [
+        { "type": "grid", "items": [
+          { "tag": "/stats", "title": "Real-time statistics", "text": "Processing statistics are tracked in real time and streamed over server-sent events from a new `/stats` endpoint." },
+          { "tag": "setup · server", "title": "Crate feature flags", "text": "New `setup` and `server` feature flags for the crate." },
+          { "tag": "Kibana", "title": "Safer Kibana links", "text": "Diagnostic identifiers in Kibana links are now URL-encoded." }
+        ] },
+        { "type": "refs", "items": [207, 104] }
+      ]
+    },
+    {
+      "eyebrow": "Fixes",
+      "title": ["Four fixes", "in this release."],
+      "tone": "grey",
+      "blocks": [
+        { "type": "opts", "items": [
+          { "term": "Root execution", "text": "Local environment startup now rejects running as root and detects Linux resources better." },
+          { "term": "Image naming", "text": "Simpler local image names for container-based development." },
+          { "term": "Root warnings", "text": "Fixed missing warnings when local startup runs as the `root` user." },
+          { "term": "Kibana filters", "text": "Kibana filter values now use URL encoding." }
+        ] },
+        { "type": "refs", "items": [203, 204, 205, 206] }
+      ]
+    },
+    {
+      "rule": true,
+      "eyebrow": "Get this release",
+      "title": ["See", "the details."],
+      "tone": "blue",
+      "blocks": [
+        { "type": "buttons", "items": [
+          { "label": "ESDiag 0.12.0 on GitHub", "href": "https://github.com/elastic/esdiag/releases/tag/0.12.0" }
+        ] },
+        { "type": "links", "items": [
+          { "label": "Full changelog", "href": "https://github.com/elastic/esdiag/compare/0.11.1...0.12.0" },
+          { "label": "ESDiag overview", "href": "https://elastic.github.io/esdiag/" }
+        ] }
+      ]
+    }
+  ]
+}
