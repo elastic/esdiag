@@ -20,6 +20,7 @@ import json
 import pathlib
 import re
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RELEASES = ROOT / "site" / "releases"
@@ -270,7 +271,25 @@ def allowed_link(href):
     """
     if not isinstance(href, str):
         return False
-    return any(href == base or href.startswith((base + "/", base + "#", base + "?")) for base in ALLOWED_LINKS)
+    # Browsers read a backslash as a slash and drop whitespace and control
+    # characters, so none of those may appear anywhere in a link.
+    if "\\" in href or any(c.isspace() or ord(c) < 32 for c in href):
+        return False
+    for base in ALLOWED_LINKS:
+        if href == base:
+            return True
+        if href.startswith((base + "/", base + "#", base + "?")):
+            # A "." or ".." path segment, plain or percent-encoded, would let
+            # the browser climb out of the repository or site after it
+            # normalizes the address.
+            path = re.split(r"[?#]", href[len(base):], maxsplit=1)[0]
+            decoded = None
+            while decoded != path:
+                decoded, path = path, urllib.parse.unquote(path)
+            if "\\" in path:
+                return False
+            return not any(segment in (".", "..") for segment in path.split("/"))
+    return False
 
 
 def validate(data, folder=None):
