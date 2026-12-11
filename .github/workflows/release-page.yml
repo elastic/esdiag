@@ -6,6 +6,11 @@ name: Release Notes Page
 #
 # A model writes only the page content (release.json). bin/release-page.py
 # checks that content and builds the HTML from the landing page's own styles.
+#
+# The work is split into two jobs so the model never runs next to a token that
+# can write to the repository:
+#   draft    read-only token, runs Copilot CLI with every tool denied
+#   publish  write token, no model; re-checks the draft and opens the pull request
 
 on:
   release:
@@ -16,60 +21,76 @@ on:
         description: "Release tag to build a page for, such as 0.17.0"
         required: true
         type: string
-      source_repo:
-        description: "Repository to read the release from (default: this repository)"
-        required: false
-        type: string
       force:
-        description: "Rewrite the page if this release series already has one"
+        description: "Redraft the page even if this series already has a page or an open draft (replaces the draft)"
         required: false
         type: boolean
         default: false
 
-permissions:
-  contents: write
-  pull-requests: write
-  copilot-requests: write
+permissions: {}
 
+# One run at a time, so two releases in the same series cannot race on the
+# same branch. If several runs queue up, GitHub keeps only the newest waiting
+# one; rerun the workflow by hand for any release that was skipped that way.
 concurrency:
-  group: release-page-${{ inputs.tag || github.event.release.tag_name }}
+  group: release-page
   cancel-in-progress: false
 
 jobs:
   draft:
-    name: Draft release page
+    name: Draft page content
     if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      copilot-requests: write
+    outputs:
+      skip: ${{ steps.plan.outputs.skip }}
+      series: ${{ steps.plan.outputs.series }}
     env:
       TAG: ${{ inputs.tag || github.event.release.tag_name }}
-      SOURCE_REPO: ${{ inputs.source_repo || github.repository }}
       FORCE: ${{ inputs.force || 'false' }}
-      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
       GH_TOKEN: ${{ github.token }}
     steps:
       # A release is tagged on its release branch, so check out the default
-      # branch explicitly: that is where site/ lives and where the page goes.
+      # branch explicitly: that is where site/ and the page script live.
       - name: Checkout
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
 
       - name: Decide whether a page is needed
         id: plan
         run: |
           set -euo pipefail
-          if ! [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::notice::Skipping $TAG: not a numbered release tag."
+          skip() {
+            echo "::notice::Skipping $TAG: $1"
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
+          }
+          if ! [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            skip "not a numbered release tag."
           fi
           series="${TAG%.*}"
+          branch="release-page/$series"
           echo "series=$series" >> "$GITHUB_OUTPUT"
-          # One page per release series: 0.17.0 creates it, 0.17.1 leaves it alone.
-          if [ -f "site/releases/$series/release.json" ] && [ "$FORCE" != "true" ]; then
-            echo "::notice::Skipping $TAG: site/releases/$series/ already exists. Run this workflow manually with force to rewrite it."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
+
+          # One page per release series: 0.17.0 creates it, 0.17.1 leaves it
+          # alone. A draft that is still under review counts as a page, so a
+          # patch release cannot overwrite it or a reviewer's edits.
+          if [ "$FORCE" != "true" ]; then
+            if [ -f "site/releases/$series/release.json" ]; then
+              skip "site/releases/$series/ already exists. Run this workflow by hand with force to redraft it."
+            fi
+            open="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq 'length')"
+            if [ "$open" != "0" ]; then
+              skip "an open pull request from $branch is already drafting this page."
+            fi
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$branch" >/dev/null 2>&1; then
+              skip "the branch $branch already exists. Delete it, or run this workflow by hand with force."
+            fi
           fi
           echo "skip=false" >> "$GITHUB_OUTPUT"
 
@@ -79,19 +100,15 @@ jobs:
           set -euo pipefail
           src="$RUNNER_TEMP/release-page"
           mkdir -p "$src"
-          gh release view "$TAG" --repo "$SOURCE_REPO" --json body --jq .body > "$src/notes.md"
-          gh release view "$TAG" --repo "$SOURCE_REPO" --json url --jq .url > "$src/url.txt"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > "$src/notes.md"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url > "$src/url.txt"
 
           # Docs as they were at the tag, so the model and the checks see the
           # commands that this release actually shipped.
-          remote=origin
-          if [ "$SOURCE_REPO" != "$GITHUB_REPOSITORY" ]; then
-            remote="https://github.com/$SOURCE_REPO.git"
-          fi
-          git fetch --quiet --depth 1 "$remote" "refs/tags/$TAG:refs/release-page/source"
           for file in CHANGELOG.md docs/command-line.md docs/setup/installation.md readme.md; do
-            git show "refs/release-page/source:$file" > "$src/$(basename "$file")" 2>/dev/null \
-              || rm -f "$src/$(basename "$file")"
+            out="$src/$(basename "$file")"
+            gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/$GITHUB_REPOSITORY/contents/$file?ref=$TAG" > "$out" 2>/dev/null || rm -f "$out"
           done
           # Older tags have no changelog of their own; main's covers every release.
           if [ ! -f "$src/CHANGELOG.md" ] && [ -f CHANGELOG.md ]; then
@@ -112,7 +129,7 @@ jobs:
           # personal access token with the "Copilot Requests" permission.
           GITHUB_TOKEN: ${{ github.token }}
           COPILOT_PAT: ${{ secrets.COPILOT_GITHUB_TOKEN }}
-          COPILOT_MODEL: ${{ vars.RELEASE_PAGE_MODEL }}
+          PAGE_MODEL: ${{ vars.RELEASE_PAGE_MODEL }}
         run: |
           set -euo pipefail
           src="$RUNNER_TEMP/release-page"
@@ -125,26 +142,74 @@ jobs:
               sources+=(--context "$src/$file")
             fi
           done
+          root="$PWD"
 
           python3 bin/release-page.py prompt "${sources[@]}" > "$src/prompt.md"
 
-          # No tools are allowed, so the model can only reply with text.
-          if [ -n "${COPILOT_MODEL:-}" ]; then
-            copilot -s --no-ask-user --model "$COPILOT_MODEL" < "$src/prompt.md" > "$src/reply.txt"
-          else
-            copilot -s --no-ask-user < "$src/prompt.md" > "$src/reply.txt"
+          # The model may only reply with text: every kind of tool is denied,
+          # and it runs in an empty folder rather than the checkout.
+          flags=(-s --no-ask-user --no-auto-update --deny-tool='shell,write,read,url,memory,github')
+          if [ -n "${PAGE_MODEL:-}" ]; then
+            flags+=(--model "$PAGE_MODEL")
           fi
+          empty="$RUNNER_TEMP/copilot-empty"
+          mkdir -p "$empty"
+          (cd "$empty" && copilot "${flags[@]}" < "$src/prompt.md" > "$src/reply.txt")
 
-          python3 bin/release-page.py accept "${sources[@]}" --report "$src/report.md" < "$src/reply.txt"
+          python3 "$root/bin/release-page.py" accept "${sources[@]}" \
+            --out "$src/release.json" --report "$src/report.md" < "$src/reply.txt"
 
-      - name: Build the pages
-        if: steps.plan.outputs.skip == 'false'
-        run: python3 bin/release-page.py render --all
+      - name: Hand the draft to the publish job
+        if: always() && steps.plan.outputs.skip == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-page-draft
+          path: ${{ runner.temp }}/release-page/
+          if-no-files-found: ignore
+          retention-days: 14
 
-      - name: Open a pull request
-        if: steps.plan.outputs.skip == 'false'
-        env:
-          SERIES: ${{ steps.plan.outputs.series }}
+  publish:
+    name: Open pull request
+    needs: draft
+    if: needs.draft.outputs.skip == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      SERIES: ${{ needs.draft.outputs.series }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Fetch the draft
+        uses: actions/download-artifact@v4
+        with:
+          name: release-page-draft
+          path: ${{ runner.temp }}/release-page/
+
+      # Nothing from the draft job is trusted as-is: the content is checked
+      # again here, with the script from the default branch, before it is built.
+      - name: Check the draft and build the pages
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/release-page"
+          sources=(--tag "$TAG" --notes "$src/notes.md" --changelog "$src/CHANGELOG.md")
+          for file in command-line.md installation.md readme.md; do
+            if [ -f "$src/$file" ]; then
+              sources+=(--context "$src/$file")
+            fi
+          done
+          python3 bin/release-page.py accept "${sources[@]}" \
+            --out "site/releases/$SERIES/release.json" --report "$src/report.md" < "$src/release.json"
+          python3 bin/release-page.py render --all
+
+      - name: Open or update the pull request
         run: |
           set -euo pipefail
           src="$RUNNER_TEMP/release-page"
@@ -158,6 +223,7 @@ jobs:
             exit 0
           fi
           git commit --quiet -m "Add release notes page for ESDiag $SERIES"
+          # Only reached for a new draft or a forced redraft; see the draft job.
           git push --force origin "$branch"
 
           {
@@ -174,18 +240,12 @@ jobs:
             cat "$src/report.md"
           } > "$src/body.md"
 
-          if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
-            echo "::notice::Updated the open pull request for $branch."
+          number="$(gh pr list --head "$branch" --state open --json number --jq '.[].number' | head -n 1)"
+          if [ -n "$number" ]; then
+            # A redraft replaces the page, so its checklist and report must follow.
+            gh pr edit "$number" --body-file "$src/body.md"
+            echo "::notice::Updated pull request #$number for $branch."
           else
             gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
               --title "Release notes page for ESDiag $SERIES" --body-file "$src/body.md"
           fi
-
-      - name: Keep the prompt and reply for debugging
-        if: always() && steps.plan.outputs.skip == 'false'
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-page-${{ steps.plan.outputs.series }}
-          path: ${{ runner.temp }}/release-page/
-          if-no-files-found: ignore
-          retention-days: 14

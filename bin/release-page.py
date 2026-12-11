@@ -28,6 +28,8 @@ SITE = "https://elastic.github.io/esdiag"
 TONES = {"blue", "pink", "grey", "tealc"}
 ALLOWED_LINKS = (REPO, SITE)
 MEDIA = re.compile(r"^media/[\w.-]+\.(gif|png|webp|jpe?g|svg)$")
+# A grid tag that reads like a command, flag or path, such as "esdiag agent ask" or "/stats".
+COMMAND_LIKE = re.compile(r"(^|\s)(esdiag\S*|--?[A-Za-z][\w-]*|\.{0,2}/\S+)")
 CONTEXT_LIMIT = 30_000  # characters kept from each reference file in the prompt
 
 # Additions for release pages. Everything else comes from site/index.html.
@@ -259,6 +261,18 @@ def render(data, template, url):
 # Validation
 # --------------------------------------------------------------------------
 
+def allowed_link(href):
+    """True for the repository or the ESDiag site themselves, or a path under either.
+
+    A plain prefix test would also accept look-alikes such as
+    https://github.com/elastic/esdiag-other, so the next character must end the
+    host and path segment.
+    """
+    if not isinstance(href, str):
+        return False
+    return any(href == base or href.startswith((base + "/", base + "#", base + "?")) for base in ALLOWED_LINKS)
+
+
 def validate(data, folder=None):
     """Return a list of problems with a release.json document (empty when valid)."""
     errors = []
@@ -278,8 +292,8 @@ def validate(data, folder=None):
     def link(obj, where):
         text(obj, "label", where)
         href = obj.get("href") if isinstance(obj, dict) else None
-        if not (isinstance(href, str) and href.startswith(ALLOWED_LINKS)):
-            errors.append(f"{where}.href must start with {REPO} or {SITE}")
+        if not allowed_link(href):
+            errors.append(f"{where}.href must be {REPO} or {SITE}, or a page under one of them")
 
     def items(block, where, low, high, keys=None):
         value = block.get("items")
@@ -354,8 +368,8 @@ def validate(data, folder=None):
                     errors.append(f"{bw}.items must be a list of issue or pull request numbers")
             elif kind == "opts":
                 for n, item in enumerate(items(b, bw, 1, 10, ("term", "text"))):
-                    if isinstance(item, dict) and "href" in item and not str(item["href"]).startswith(ALLOWED_LINKS):
-                        errors.append(f"{bw}.items[{n}].href must start with {REPO} or {SITE}")
+                    if isinstance(item, dict) and "href" in item and not allowed_link(item["href"]):
+                        errors.append(f"{bw}.items[{n}].href must be {REPO} or {SITE}, or a page under one of them")
             elif kind == "grid":
                 if len(items(b, bw, 3, 6, ("tag", "title", "text"))) not in (3, 6):
                     errors.append(f"{bw}.items must have exactly 3 or 6 entries")
@@ -412,6 +426,10 @@ def ungrounded(data, sources):
         for b in s.get("blocks", []):
             if b.get("type") == "commands":
                 wanted.update(b["items"])
+            elif b.get("type") == "grid":
+                # Grid tags are shown as code without backticks, so check the
+                # ones that read like a command.
+                wanted.update(i["tag"] for i in b["items"] if COMMAND_LIKE.search(i["tag"]))
     flat = " ".join(sources.split())
     return sorted(w for w in wanted if " ".join(w.split()) not in flat)
 
@@ -553,6 +571,8 @@ def cmd_render(args):
     for path in paths:
         data = json.loads(path.read_text(encoding="utf-8"))
         errors = validate(data, folder=path.parent)
+        if not errors and data["series"] != path.parent.name:
+            errors.append(f"series is {data['series']!r} but the file is in the {path.parent.name!r} folder")
         if errors:
             sys.exit(f"{path} is not valid:\n- " + "\n- ".join(errors))
         out = path.with_name("index.html")
