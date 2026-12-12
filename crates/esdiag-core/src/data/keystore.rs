@@ -727,9 +727,11 @@ where
         return prompt_fn(&prompt);
     }
 
-    Err(eyre!(
-        "{ESDIAG_KEYSTORE_PASSWORD} is not set and no interactive terminal is available."
-    ))
+    Err(CategorizedError::new(
+        CliFailureCategory::KeystoreFailed,
+        format!("{ESDIAG_KEYSTORE_PASSWORD} is not set and no interactive terminal is available."),
+    )
+    .into())
 }
 
 pub fn get_password_for_secret_commands() -> Result<Secret<String>> {

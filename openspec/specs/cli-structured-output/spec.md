@@ -99,6 +99,16 @@ After a finite command begins execution, a terminal failure SHALL emit one struc
 - **AND** stdout contains one structured failure identifying a not-found category and the missing job name
 - **AND** detailed diagnostics, when enabled, remain on stderr
 
+#### Scenario: Missing process archive returns a not-found failure
+- **WHEN** the user runs `esdiag process` with a missing archive input and a non-stream output
+- **THEN** the process exits non-zero
+- **AND** the structured failure reports `not_found`
+
+#### Scenario: A host change requires an unavailable keystore password
+- **GIVEN** there is no password in `ESDIAG_KEYSTORE_PASSWORD`, no valid unlock lease, and no interactive terminal
+- **WHEN** a user runs `esdiag host add` or `esdiag host update` with an explicit `--secret`
+- **THEN** the structured failure reports `keystore_failed`
+
 #### Scenario: Successful result is not emitted after failure
 - **WHEN** processing fails after command execution begins
 - **THEN** stdout contains a failure value rather than a success outcome
