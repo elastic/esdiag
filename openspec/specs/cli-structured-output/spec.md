@@ -87,11 +87,27 @@ After a finite command begins execution, a terminal failure SHALL emit one struc
 - **AND** it includes the response `status`, `type`, and `reason` values
 - **AND** it exits non-zero
 
+#### Scenario: Category does not depend on the error message
+- **GIVEN** a command fails with a message that contains a path or name chosen by the user, such as `/data/auth/collect.zip`
+- **WHEN** the command emits its structured failure
+- **THEN** the `category` is that of the failing operation or of a typed error
+- **AND** it is the same for any path or name in the message
+
 #### Scenario: Unknown saved job returns structured failure
 - **WHEN** the user runs `esdiag job run unknown-name`
 - **THEN** the process exits non-zero
 - **AND** stdout contains one structured failure identifying a not-found category and the missing job name
 - **AND** detailed diagnostics, when enabled, remain on stderr
+
+#### Scenario: Missing process archive returns a not-found failure
+- **WHEN** the user runs `esdiag process` with a missing archive input and a non-stream output
+- **THEN** the process exits non-zero
+- **AND** the structured failure reports `not_found`
+
+#### Scenario: A host change requires an unavailable keystore password
+- **GIVEN** there is no password in `ESDIAG_KEYSTORE_PASSWORD`, no valid unlock lease, and no interactive terminal
+- **WHEN** a user runs `esdiag host add` or `esdiag host update` with an explicit `--secret`
+- **THEN** the structured failure reports `keystore_failed`
 
 #### Scenario: Successful result is not emitted after failure
 - **WHEN** processing fails after command execution begins

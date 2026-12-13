@@ -10,7 +10,7 @@ use crate::{
     processor::{DataSource, SourceContext, StreamingDataSource},
     receiver::{MissingSource, RawResponse, Receive, ReceiveMultiple, ReceiveRaw, SourceInstance},
 };
-use eyre::{Result, eyre};
+use eyre::{Result, WrapErr, eyre};
 use futures::stream::BoxStream;
 use serde::de::DeserializeOwned;
 use std::{
@@ -48,7 +48,10 @@ impl TryFrom<PathBuf> for ArchiveFileReceiver {
 
     fn try_from(path: PathBuf) -> Result<Self> {
         let filename = format!("{}", path.file_name().unwrap_or_default().display());
-        match path.is_file() {
+        let metadata = path
+            .metadata()
+            .wrap_err_with(|| format!("Archive input must be a file: {}", path.display()))?;
+        match metadata.is_file() {
             true => {
                 tracing::debug!("File is valid: {}", path.display());
                 let file = File::open(&path)?;

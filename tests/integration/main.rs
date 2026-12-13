@@ -13,6 +13,7 @@ mod common;
 
 mod agent_cli_tests;
 mod archive_lookup_enriched_processors_tests;
+mod cli_failure_category_tests;
 mod collection_tests;
 mod eck_archive_processing_tests;
 mod elastic_cli_context_e2e_tests;
