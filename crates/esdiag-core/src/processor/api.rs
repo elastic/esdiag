@@ -403,8 +403,14 @@ impl ApiResolver {
             .map(|key| legacy_key_map(product, key.trim()).to_string())
             .filter(|key| !key.is_empty())
             .collect();
+        // `ece` is an accepted alias; bundles report `elastic-cloud-enterprise` as their type key.
+        let canonical_product = if product == "ece" {
+            "elastic-cloud-enterprise"
+        } else {
+            product
+        };
         Ok(ProcessSelection {
-            product: product.to_string(),
+            product: canonical_product.to_string(),
             diagnostic_type: diagnostic_type.to_string(),
             selected,
             requested: requested.into_iter().collect(),
@@ -1143,5 +1149,11 @@ mod tests {
                 .iter()
                 .any(|option| option.key == "kibana_alerts")
         );
+    }
+
+    #[test]
+    fn process_selection_canonicalizes_the_ece_alias_to_the_bundle_type_key() {
+        let selection = ApiResolver::process_selection("ece", "standard", &[]).expect("ece selection");
+        assert_eq!(selection.product, "elastic-cloud-enterprise");
     }
 }

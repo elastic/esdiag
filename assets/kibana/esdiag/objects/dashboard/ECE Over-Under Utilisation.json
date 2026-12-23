@@ -16,7 +16,10 @@
             "fieldName": "ece.platform.id",
             "searchTechnique": "prefix",
             "selectedOptions": [],
-            "sort": { "by": "_count", "direction": "desc" },
+            "sort": {
+              "by": "_count",
+              "direction": "desc"
+            },
             "title": "ece.platform.id"
           },
           "grow": true,
@@ -31,7 +34,10 @@
             "searchTechnique": "prefix",
             "selectedOptions": [],
             "singleSelect": false,
-            "sort": { "by": "_count", "direction": "desc" },
+            "sort": {
+              "by": "_count",
+              "direction": "desc"
+            },
             "title": "diagnostic.id"
           },
           "grow": true,
@@ -45,7 +51,10 @@
             "fieldName": "utilization.status",
             "searchTechnique": "prefix",
             "selectedOptions": [],
-            "sort": { "by": "_count", "direction": "desc" },
+            "sort": {
+              "by": "_count",
+              "direction": "desc"
+            },
             "title": "utilization.status"
           },
           "grow": true,
@@ -60,7 +69,10 @@
     "kibanaSavedObjectMeta": {
       "searchSourceJSON": {
         "filter": [],
-        "query": { "language": "kuery", "query": "" }
+        "query": {
+          "language": "kuery",
+          "query": ""
+        }
       }
     },
     "optionsJSON": {
@@ -75,7 +87,13 @@
     "panelsJSON": [
       {
         "embeddableConfig": {},
-        "gridData": { "h": 3, "i": "ece-ou-links", "w": 48, "x": 0, "y": 0 },
+        "gridData": {
+          "h": 3,
+          "i": "ece-ou-links",
+          "w": 48,
+          "x": 0,
+          "y": 0
+        },
         "panelIndex": "ece-ou-links",
         "type": "links"
       },
@@ -84,7 +102,13 @@
           "savedVis": {
             "data": {
               "aggs": [],
-              "searchSource": { "filter": [], "query": { "language": "kuery", "query": "" } }
+              "searchSource": {
+                "filter": [],
+                "query": {
+                  "language": "kuery",
+                  "query": ""
+                }
+              }
             },
             "description": "",
             "id": "",
@@ -98,7 +122,13 @@
             "uiState": {}
           }
         },
-        "gridData": { "h": 5, "i": "ece-ou-intro", "w": 48, "x": 0, "y": 3 },
+        "gridData": {
+          "h": 5,
+          "i": "ece-ou-intro",
+          "w": 48,
+          "x": 0,
+          "y": 3
+        },
         "panelIndex": "ece-ou-intro",
         "type": "legacy_vis"
       },
@@ -119,16 +149,23 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-ou-over-cnt-layer": {
-                      "columnOrder": ["col-over"],
+                      "columnOrder": [
+                        "col-over"
+                      ],
                       "columns": {
                         "col-over": {
                           "customLabel": true,
                           "dataType": "number",
-                          "filter": { "language": "kuery", "query": "utilization.over_consumed : true" },
+                          "filter": {
+                            "language": "kuery",
+                            "query": "utilization.over_consumed : true"
+                          },
                           "isBucketed": false,
                           "label": "Over-Consumed Allocators",
                           "operationType": "unique_count",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "ece.allocator.id"
                         }
@@ -140,12 +177,19 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "" },
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
               "visualization": {
                 "layerId": "ece-ou-over-cnt-layer",
                 "layerType": "data",
@@ -159,7 +203,13 @@
           "hide_title": true,
           "title": "Over-Consumed Allocators"
         },
-        "gridData": { "h": 5, "i": "ece-ou-over-cnt", "w": 12, "x": 0, "y": 8 },
+        "gridData": {
+          "h": 5,
+          "i": "ece-ou-over-cnt",
+          "w": 12,
+          "x": 0,
+          "y": 8
+        },
         "panelIndex": "ece-ou-over-cnt",
         "type": "vis"
       },
@@ -180,16 +230,23 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-ou-under-cnt-layer": {
-                      "columnOrder": ["col-under"],
+                      "columnOrder": [
+                        "col-under"
+                      ],
                       "columns": {
                         "col-under": {
                           "customLabel": true,
                           "dataType": "number",
-                          "filter": { "language": "kuery", "query": "utilization.under_consumed : true" },
+                          "filter": {
+                            "language": "kuery",
+                            "query": "utilization.under_consumed : true"
+                          },
                           "isBucketed": false,
                           "label": "Under-Consumed Allocators",
                           "operationType": "unique_count",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "ece.allocator.id"
                         }
@@ -201,12 +258,19 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "" },
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
               "visualization": {
                 "layerId": "ece-ou-under-cnt-layer",
                 "layerType": "data",
@@ -220,7 +284,13 @@
           "hide_title": true,
           "title": "Under-Consumed Allocators"
         },
-        "gridData": { "h": 5, "i": "ece-ou-under-cnt", "w": 12, "x": 12, "y": 8 },
+        "gridData": {
+          "h": 5,
+          "i": "ece-ou-under-cnt",
+          "w": 12,
+          "x": 12,
+          "y": 8
+        },
         "panelIndex": "ece-ou-under-cnt",
         "type": "vis"
       },
@@ -241,7 +311,9 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-ou-over-thr-layer": {
-                      "columnOrder": ["col-othr"],
+                      "columnOrder": [
+                        "col-othr"
+                      ],
                       "columns": {
                         "col-othr": {
                           "customLabel": true,
@@ -249,7 +321,9 @@
                           "isBucketed": false,
                           "label": "Over Threshold (%)",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "utilization.over_threshold_pct"
                         }
@@ -261,12 +335,19 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "" },
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
               "visualization": {
                 "layerId": "ece-ou-over-thr-layer",
                 "layerType": "data",
@@ -280,7 +361,13 @@
           "hide_title": true,
           "title": "Over Threshold (%)"
         },
-        "gridData": { "h": 5, "i": "ece-ou-over-thr", "w": 12, "x": 24, "y": 8 },
+        "gridData": {
+          "h": 5,
+          "i": "ece-ou-over-thr",
+          "w": 12,
+          "x": 24,
+          "y": 8
+        },
         "panelIndex": "ece-ou-over-thr",
         "type": "vis"
       },
@@ -301,7 +388,9 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-ou-under-thr-layer": {
-                      "columnOrder": ["col-uthr"],
+                      "columnOrder": [
+                        "col-uthr"
+                      ],
                       "columns": {
                         "col-uthr": {
                           "customLabel": true,
@@ -309,7 +398,9 @@
                           "isBucketed": false,
                           "label": "Under Threshold (%)",
                           "operationType": "min",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "utilization.under_threshold_pct"
                         }
@@ -321,12 +412,19 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "" },
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
               "visualization": {
                 "layerId": "ece-ou-under-thr-layer",
                 "layerType": "data",
@@ -340,7 +438,13 @@
           "hide_title": true,
           "title": "Under Threshold (%)"
         },
-        "gridData": { "h": 5, "i": "ece-ou-under-thr", "w": 12, "x": 36, "y": 8 },
+        "gridData": {
+          "h": 5,
+          "i": "ece-ou-under-thr",
+          "w": 12,
+          "x": 36,
+          "y": 8
+        },
         "panelIndex": "ece-ou-under-thr",
         "type": "vis"
       },
@@ -361,14 +465,36 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
                   "layers": {
                     "ece-ou-trend-layer": {
-                      "columnOrder": ["col-x", "col-over", "col-under", "col-norm", "col-unknown"],
+                      "columnOrder": [
+                        "col-x",
+                        "col-over",
+                        "col-overX0",
+                        "col-overX1",
+                        "col-overX2",
+                        "col-under",
+                        "col-underX0",
+                        "col-underX1",
+                        "col-underX2",
+                        "col-norm",
+                        "col-normX0",
+                        "col-normX1",
+                        "col-normX2",
+                        "col-unknown",
+                        "col-unknownX0",
+                        "col-unknownX1",
+                        "col-unknownX2"
+                      ],
                       "columns": {
                         "col-x": {
                           "dataType": "date",
                           "isBucketed": true,
                           "label": "Collection Date",
                           "operationType": "date_histogram",
-                          "params": { "dropPartials": false, "includeEmptyRows": false, "interval": "auto" },
+                          "params": {
+                            "dropPartials": false,
+                            "includeEmptyRows": false,
+                            "interval": "auto"
+                          },
                           "scale": "interval",
                           "sourceField": "@timestamp"
                         },
@@ -377,40 +503,264 @@
                           "dataType": "number",
                           "isBucketed": false,
                           "label": "Over-Consumed",
-                          "operationType": "max",
-                          "params": { "emptyAsNull": true },
-                          "scale": "ratio",
-                          "sourceField": "ece.platform.utilization.over_consumed_allocators"
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.utilization.over_consumed_allocators) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false
+                          },
+                          "references": [
+                            "col-overX2"
+                          ],
+                          "scale": "ratio"
                         },
                         "col-under": {
                           "customLabel": true,
                           "dataType": "number",
                           "isBucketed": false,
                           "label": "Under-Consumed",
-                          "operationType": "max",
-                          "params": { "emptyAsNull": true },
-                          "scale": "ratio",
-                          "sourceField": "ece.platform.utilization.under_consumed_allocators"
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.utilization.under_consumed_allocators) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false
+                          },
+                          "references": [
+                            "col-underX2"
+                          ],
+                          "scale": "ratio"
                         },
                         "col-norm": {
                           "customLabel": true,
                           "dataType": "number",
                           "isBucketed": false,
                           "label": "Normal",
-                          "operationType": "max",
-                          "params": { "emptyAsNull": true },
-                          "scale": "ratio",
-                          "sourceField": "ece.platform.utilization.normal_allocators"
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.utilization.normal_allocators) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false
+                          },
+                          "references": [
+                            "col-normX2"
+                          ],
+                          "scale": "ratio"
                         },
                         "col-unknown": {
                           "customLabel": true,
                           "dataType": "number",
                           "isBucketed": false,
                           "label": "Unknown Capacity",
-                          "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.utilization.unknown_allocators) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false
+                          },
+                          "references": [
+                            "col-unknownX2"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-overX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Over-Consumed",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.utilization.over_consumed_allocators"
+                        },
+                        "col-overX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Over-Consumed",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-overX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Over-Consumed",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-overX0",
+                                "col-overX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 84
+                              },
+                              "text": "sum(ece.platform.utilization.over_consumed_allocators) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-overX0",
+                            "col-overX1"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-underX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Under-Consumed",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.utilization.under_consumed_allocators"
+                        },
+                        "col-underX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Under-Consumed",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-underX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Under-Consumed",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-underX0",
+                                "col-underX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 85
+                              },
+                              "text": "sum(ece.platform.utilization.under_consumed_allocators) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-underX0",
+                            "col-underX1"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-normX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Normal",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.utilization.normal_allocators"
+                        },
+                        "col-normX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Normal",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-normX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Normal",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-normX0",
+                                "col-normX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 77
+                              },
+                              "text": "sum(ece.platform.utilization.normal_allocators) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-normX0",
+                            "col-normX1"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-unknownX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Unknown Capacity",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
                           "scale": "ratio",
                           "sourceField": "ece.platform.utilization.unknown_allocators"
+                        },
+                        "col-unknownX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Unknown Capacity",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-unknownX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Unknown Capacity",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-unknownX0",
+                                "col-unknownX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 78
+                              },
+                              "text": "sum(ece.platform.utilization.unknown_allocators) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-unknownX0",
+                            "col-unknownX1"
+                          ],
+                          "scale": "ratio"
                         }
                       },
                       "ignoreGlobalFilters": false,
@@ -420,23 +770,38 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "" },
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
               "visualization": {
                 "layers": [
                   {
-                    "accessors": ["col-over", "col-under", "col-norm", "col-unknown"],
+                    "accessors": [
+                      "col-over",
+                      "col-under",
+                      "col-norm",
+                      "col-unknown"
+                    ],
                     "layerId": "ece-ou-trend-layer",
                     "layerType": "data",
                     "seriesType": "bar_stacked",
                     "xAccessor": "col-x"
                   }
                 ],
-                "legend": { "isVisible": true, "position": "right" },
+                "legend": {
+                  "isVisible": true,
+                  "position": "right"
+                },
                 "preferredSeriesType": "bar_stacked"
               }
             },
@@ -446,7 +811,13 @@
           },
           "title": "Over / Normal / Under / Unknown Allocators Over Time"
         },
-        "gridData": { "h": 13, "i": "ece-ou-trend", "w": 48, "x": 0, "y": 13 },
+        "gridData": {
+          "h": 13,
+          "i": "ece-ou-trend",
+          "w": 48,
+          "x": 0,
+          "y": 13
+        },
         "panelIndex": "ece-ou-trend",
         "type": "vis"
       },
@@ -467,7 +838,13 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-ou-over-tbl-layer": {
-                      "columnOrder": ["col-z", "col-a", "col-pct", "col-avail", "col-inst"],
+                      "columnOrder": [
+                        "col-z",
+                        "col-a",
+                        "col-pct",
+                        "col-avail",
+                        "col-inst"
+                      ],
                       "columns": {
                         "col-z": {
                           "customLabel": true,
@@ -475,7 +852,14 @@
                           "isBucketed": true,
                           "label": "Zone",
                           "operationType": "terms",
-                          "params": { "orderBy": { "fallback": true, "type": "alphabetical" }, "orderDirection": "asc", "size": 50 },
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
                           "scale": "ordinal",
                           "sourceField": "ece.zone.id"
                         },
@@ -485,7 +869,14 @@
                           "isBucketed": true,
                           "label": "Allocator",
                           "operationType": "terms",
-                          "params": { "orderBy": { "fallback": true, "type": "alphabetical" }, "orderDirection": "asc", "size": 100 },
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 100
+                          },
                           "scale": "ordinal",
                           "sourceField": "ece.allocator.id"
                         },
@@ -495,7 +886,9 @@
                           "isBucketed": false,
                           "label": "Memory Used (%)",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory_used_pct"
                         },
@@ -505,7 +898,9 @@
                           "isBucketed": false,
                           "label": "Available (MB)",
                           "operationType": "min",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory.available_mb"
                         },
@@ -515,7 +910,9 @@
                           "isBucketed": false,
                           "label": "Instances",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "instances.total"
                         }
@@ -527,19 +924,36 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "utilization.over_consumed : true" },
+              "query": {
+                "language": "kuery",
+                "query": "utilization.over_consumed : true"
+              },
               "visualization": {
                 "columns": [
-                  { "columnId": "col-z" },
-                  { "columnId": "col-a" },
-                  { "columnId": "col-pct" },
-                  { "columnId": "col-avail" },
-                  { "columnId": "col-inst" }
+                  {
+                    "columnId": "col-z"
+                  },
+                  {
+                    "columnId": "col-a"
+                  },
+                  {
+                    "columnId": "col-pct"
+                  },
+                  {
+                    "columnId": "col-avail"
+                  },
+                  {
+                    "columnId": "col-inst"
+                  }
                 ],
                 "layerId": "ece-ou-over-tbl-layer",
                 "layerType": "data"
@@ -551,7 +965,13 @@
           },
           "title": "Flagged Over-Consumed Allocators"
         },
-        "gridData": { "h": 13, "i": "ece-ou-over-tbl", "w": 24, "x": 0, "y": 26 },
+        "gridData": {
+          "h": 13,
+          "i": "ece-ou-over-tbl",
+          "w": 24,
+          "x": 0,
+          "y": 26
+        },
         "panelIndex": "ece-ou-over-tbl",
         "type": "vis"
       },
@@ -572,7 +992,13 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-ou-under-tbl-layer": {
-                      "columnOrder": ["col-z", "col-a", "col-pct", "col-avail", "col-inst"],
+                      "columnOrder": [
+                        "col-z",
+                        "col-a",
+                        "col-pct",
+                        "col-avail",
+                        "col-inst"
+                      ],
                       "columns": {
                         "col-z": {
                           "customLabel": true,
@@ -580,7 +1006,14 @@
                           "isBucketed": true,
                           "label": "Zone",
                           "operationType": "terms",
-                          "params": { "orderBy": { "fallback": true, "type": "alphabetical" }, "orderDirection": "asc", "size": 50 },
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
                           "scale": "ordinal",
                           "sourceField": "ece.zone.id"
                         },
@@ -590,7 +1023,14 @@
                           "isBucketed": true,
                           "label": "Allocator",
                           "operationType": "terms",
-                          "params": { "orderBy": { "fallback": true, "type": "alphabetical" }, "orderDirection": "asc", "size": 100 },
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 100
+                          },
                           "scale": "ordinal",
                           "sourceField": "ece.allocator.id"
                         },
@@ -600,7 +1040,9 @@
                           "isBucketed": false,
                           "label": "Memory Used (%)",
                           "operationType": "min",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory_used_pct"
                         },
@@ -610,7 +1052,9 @@
                           "isBucketed": false,
                           "label": "Available (MB)",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory.available_mb"
                         },
@@ -620,7 +1064,9 @@
                           "isBucketed": false,
                           "label": "Instances",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "instances.total"
                         }
@@ -632,19 +1078,36 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "utilization.under_consumed : true" },
+              "query": {
+                "language": "kuery",
+                "query": "utilization.under_consumed : true"
+              },
               "visualization": {
                 "columns": [
-                  { "columnId": "col-z" },
-                  { "columnId": "col-a" },
-                  { "columnId": "col-pct" },
-                  { "columnId": "col-avail" },
-                  { "columnId": "col-inst" }
+                  {
+                    "columnId": "col-z"
+                  },
+                  {
+                    "columnId": "col-a"
+                  },
+                  {
+                    "columnId": "col-pct"
+                  },
+                  {
+                    "columnId": "col-avail"
+                  },
+                  {
+                    "columnId": "col-inst"
+                  }
                 ],
                 "layerId": "ece-ou-under-tbl-layer",
                 "layerType": "data"
@@ -656,7 +1119,13 @@
           },
           "title": "Flagged Under-Consumed Allocators"
         },
-        "gridData": { "h": 13, "i": "ece-ou-under-tbl", "w": 24, "x": 24, "y": 26 },
+        "gridData": {
+          "h": 13,
+          "i": "ece-ou-under-tbl",
+          "w": 24,
+          "x": 24,
+          "y": 26
+        },
         "panelIndex": "ece-ou-under-tbl",
         "type": "vis"
       }
@@ -669,19 +1138,71 @@
   "coreMigrationVersion": "8.8.0",
   "id": "ece-over-under-utilisation",
   "references": [
-    { "id": "11ffb732-bed1-4aa4-8867-189e74792cdd", "name": "tag-ref-11ffb732-bed1-4aa4-8867-189e74792cdd", "type": "tag" },
-    { "id": "5e05b9ee-3e49-4efd-8a16-94de208ebb83", "name": "tag-ref-5e05b9ee-3e49-4efd-8a16-94de208ebb83", "type": "tag" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-200000000001", "name": "ece-ou-links:savedObjectRef", "type": "links" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-ou-over-cnt:indexpattern-datasource-layer-ece-ou-over-cnt-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-ou-under-cnt:indexpattern-datasource-layer-ece-ou-under-cnt-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-ou-over-thr:indexpattern-datasource-layer-ece-ou-over-thr-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-ou-under-thr:indexpattern-datasource-layer-ece-ou-under-thr-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000001", "name": "ece-ou-trend:indexpattern-datasource-layer-ece-ou-trend-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-ou-over-tbl:indexpattern-datasource-layer-ece-ou-over-tbl-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-ou-under-tbl:indexpattern-datasource-layer-ece-ou-under-tbl-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "c1:optionsListDataView", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "c2:optionsListDataView", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "c3:optionsListDataView", "type": "index-pattern" }
+    {
+      "id": "11ffb732-bed1-4aa4-8867-189e74792cdd",
+      "name": "tag-ref-11ffb732-bed1-4aa4-8867-189e74792cdd",
+      "type": "tag"
+    },
+    {
+      "id": "5e05b9ee-3e49-4efd-8a16-94de208ebb83",
+      "name": "tag-ref-5e05b9ee-3e49-4efd-8a16-94de208ebb83",
+      "type": "tag"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-200000000001",
+      "name": "ece-ou-links:savedObjectRef",
+      "type": "links"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-ou-over-cnt:indexpattern-datasource-layer-ece-ou-over-cnt-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-ou-under-cnt:indexpattern-datasource-layer-ece-ou-under-cnt-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-ou-over-thr:indexpattern-datasource-layer-ece-ou-over-thr-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-ou-under-thr:indexpattern-datasource-layer-ece-ou-under-thr-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+      "name": "ece-ou-trend:indexpattern-datasource-layer-ece-ou-trend-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-ou-over-tbl:indexpattern-datasource-layer-ece-ou-over-tbl-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-ou-under-tbl:indexpattern-datasource-layer-ece-ou-under-tbl-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "c1:optionsListDataView",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "c2:optionsListDataView",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "c3:optionsListDataView",
+      "type": "index-pattern"
+    }
   ],
   "type": "dashboard",
   "typeMigrationVersion": "10.3.0"

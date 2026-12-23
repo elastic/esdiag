@@ -181,7 +181,11 @@ Four dashboards connected by the shared `ECE Overviews` links panel cover
 processed ECE Admin API v1 platform snapshots. Every ECE dashboard has a `diagnostic.id` control, and clicking a
 `diagnostic.id` in the **Diagnostic List** offers an **ECE Hardware Overview**
 drilldown that pins that diagnostic; the `ECE Overviews` links carry the filter
-to the other dashboards. Dashboards store a 7-day time range (90 days for
+to the other dashboards. Platform summaries are stored per region, so platform-wide
+tiles sum the regions of each diagnostic and, when several diagnostics are selected,
+show the per-diagnostic average rather than adding snapshots together. Zone and
+placement tables are split by `diagnostic.id`, so one snapshot is never counted twice.
+Dashboards store a 7-day time range (90 days for
 Consumption Trend), so widen the time picker for older bundles. Filter
 by `ece.platform.id` across a time range to consolidate and compare multiple
 bundles from the same platform over time (`@timestamp` =

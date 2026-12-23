@@ -16,7 +16,10 @@
             "fieldName": "ece.platform.id",
             "searchTechnique": "prefix",
             "selectedOptions": [],
-            "sort": { "by": "_count", "direction": "desc" },
+            "sort": {
+              "by": "_count",
+              "direction": "desc"
+            },
             "title": "ece.platform.id"
           },
           "grow": true,
@@ -31,7 +34,10 @@
             "searchTechnique": "prefix",
             "selectedOptions": [],
             "singleSelect": false,
-            "sort": { "by": "_count", "direction": "desc" },
+            "sort": {
+              "by": "_count",
+              "direction": "desc"
+            },
             "title": "diagnostic.id"
           },
           "grow": true,
@@ -45,7 +51,10 @@
             "fieldName": "ece.zone.id",
             "searchTechnique": "prefix",
             "selectedOptions": [],
-            "sort": { "by": "_count", "direction": "desc" },
+            "sort": {
+              "by": "_count",
+              "direction": "desc"
+            },
             "title": "ece.zone.id"
           },
           "grow": true,
@@ -60,7 +69,10 @@
     "kibanaSavedObjectMeta": {
       "searchSourceJSON": {
         "filter": [],
-        "query": { "language": "kuery", "query": "" }
+        "query": {
+          "language": "kuery",
+          "query": ""
+        }
       }
     },
     "optionsJSON": {
@@ -75,7 +87,13 @@
     "panelsJSON": [
       {
         "embeddableConfig": {},
-        "gridData": { "h": 3, "i": "ece-mp-links", "w": 48, "x": 0, "y": 0 },
+        "gridData": {
+          "h": 3,
+          "i": "ece-mp-links",
+          "w": 48,
+          "x": 0,
+          "y": 0
+        },
         "panelIndex": "ece-mp-links",
         "type": "links"
       },
@@ -84,7 +102,13 @@
           "savedVis": {
             "data": {
               "aggs": [],
-              "searchSource": { "filter": [], "query": { "language": "kuery", "query": "" } }
+              "searchSource": {
+                "filter": [],
+                "query": {
+                  "language": "kuery",
+                  "query": ""
+                }
+              }
             },
             "description": "",
             "id": "",
@@ -98,7 +122,13 @@
             "uiState": {}
           }
         },
-        "gridData": { "h": 4, "i": "ece-mp-intro", "w": 48, "x": 0, "y": 3 },
+        "gridData": {
+          "h": 4,
+          "i": "ece-mp-intro",
+          "w": 48,
+          "x": 0,
+          "y": 3
+        },
         "panelIndex": "ece-mp-intro",
         "type": "legacy_vis"
       },
@@ -119,7 +149,9 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-mp-max-layer": {
-                      "columnOrder": ["col-max"],
+                      "columnOrder": [
+                        "col-max"
+                      ],
                       "columns": {
                         "col-max": {
                           "customLabel": true,
@@ -127,7 +159,9 @@
                           "isBucketed": false,
                           "label": "Peak Allocator Memory (%)",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory_used_pct"
                         }
@@ -139,12 +173,19 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "not utilization.status : \"unknown\"" },
+              "query": {
+                "language": "kuery",
+                "query": "not utilization.status : \"unknown\""
+              },
               "visualization": {
                 "layerId": "ece-mp-max-layer",
                 "layerType": "data",
@@ -158,7 +199,13 @@
           "hide_title": true,
           "title": "Peak Allocator Memory (%)"
         },
-        "gridData": { "h": 5, "i": "ece-mp-max", "w": 12, "x": 0, "y": 7 },
+        "gridData": {
+          "h": 5,
+          "i": "ece-mp-max",
+          "w": 12,
+          "x": 0,
+          "y": 7
+        },
         "panelIndex": "ece-mp-max",
         "type": "vis"
       },
@@ -179,7 +226,9 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-mp-min-layer": {
-                      "columnOrder": ["col-min"],
+                      "columnOrder": [
+                        "col-min"
+                      ],
                       "columns": {
                         "col-min": {
                           "customLabel": true,
@@ -187,7 +236,9 @@
                           "isBucketed": false,
                           "label": "Lowest Allocator Memory (%)",
                           "operationType": "min",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory_used_pct"
                         }
@@ -199,12 +250,19 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "not utilization.status : \"unknown\"" },
+              "query": {
+                "language": "kuery",
+                "query": "not utilization.status : \"unknown\""
+              },
               "visualization": {
                 "layerId": "ece-mp-min-layer",
                 "layerType": "data",
@@ -218,7 +276,13 @@
           "hide_title": true,
           "title": "Lowest Allocator Memory (%)"
         },
-        "gridData": { "h": 5, "i": "ece-mp-min", "w": 12, "x": 12, "y": 7 },
+        "gridData": {
+          "h": 5,
+          "i": "ece-mp-min",
+          "w": 12,
+          "x": 12,
+          "y": 7
+        },
         "panelIndex": "ece-mp-min",
         "type": "vis"
       },
@@ -239,7 +303,9 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-mp-spread-layer": {
-                      "columnOrder": ["col-spread"],
+                      "columnOrder": [
+                        "col-spread"
+                      ],
                       "columns": {
                         "col-spread": {
                           "customLabel": true,
@@ -247,7 +313,9 @@
                           "isBucketed": false,
                           "label": "Platform Imbalance Spread (%)",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "pressure.platform_spread_pct"
                         }
@@ -259,12 +327,19 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "" },
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
               "visualization": {
                 "layerId": "ece-mp-spread-layer",
                 "layerType": "data",
@@ -278,7 +353,13 @@
           "hide_title": true,
           "title": "Platform Imbalance Spread (%)"
         },
-        "gridData": { "h": 5, "i": "ece-mp-spread", "w": 12, "x": 24, "y": 7 },
+        "gridData": {
+          "h": 5,
+          "i": "ece-mp-spread",
+          "w": 12,
+          "x": 24,
+          "y": 7
+        },
         "panelIndex": "ece-mp-spread",
         "type": "vis"
       },
@@ -299,20 +380,84 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
                   "layers": {
                     "ece-mp-avail-layer": {
-                      "columnOrder": ["col-avail"],
+                      "columnOrder": [
+                        "col-avail",
+                        "col-availX0",
+                        "col-availX1",
+                        "col-availX2"
+                      ],
                       "columns": {
                         "col-avail": {
                           "customLabel": true,
                           "dataType": "number",
                           "isBucketed": false,
                           "label": "Available Platform Memory",
-                          "operationType": "last_value",
+                          "operationType": "formula",
                           "params": {
-                            "sortField": "@timestamp",
-                            "format": { "id": "bytes", "params": { "decimals": 1 } }
+                            "formula": "sum(ece.platform.capacity.memory.available_bytes) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false,
+                            "format": {
+                              "id": "bytes",
+                              "params": {
+                                "decimals": 1
+                              }
+                            }
+                          },
+                          "references": [
+                            "col-availX2"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-availX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Available Platform Memory",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
                           },
                           "scale": "ratio",
                           "sourceField": "ece.platform.capacity.memory.available_bytes"
+                        },
+                        "col-availX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Available Platform Memory",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-availX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Available Platform Memory",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-availX0",
+                                "col-availX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 79
+                              },
+                              "text": "sum(ece.platform.capacity.memory.available_bytes) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-availX0",
+                            "col-availX1"
+                          ],
+                          "scale": "ratio"
                         }
                       },
                       "ignoreGlobalFilters": false,
@@ -322,12 +467,19 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "" },
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
               "visualization": {
                 "layerId": "ece-mp-avail-layer",
                 "layerType": "data",
@@ -341,7 +493,13 @@
           "hide_title": true,
           "title": "Available Platform Memory"
         },
-        "gridData": { "h": 5, "i": "ece-mp-avail", "w": 12, "x": 36, "y": 7 },
+        "gridData": {
+          "h": 5,
+          "i": "ece-mp-avail",
+          "w": 12,
+          "x": 36,
+          "y": 7
+        },
         "panelIndex": "ece-mp-avail",
         "type": "vis"
       },
@@ -362,7 +520,11 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-mp-bar-layer": {
-                      "columnOrder": ["col-x", "col-used", "col-avail"],
+                      "columnOrder": [
+                        "col-x",
+                        "col-used",
+                        "col-avail"
+                      ],
                       "columns": {
                         "col-x": {
                           "customLabel": true,
@@ -370,7 +532,14 @@
                           "isBucketed": true,
                           "label": "Allocator",
                           "operationType": "terms",
-                          "params": { "orderBy": { "fallback": true, "type": "alphabetical" }, "orderDirection": "asc", "size": 50 },
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
                           "scale": "ordinal",
                           "sourceField": "ece.allocator.id"
                         },
@@ -380,7 +549,9 @@
                           "isBucketed": false,
                           "label": "Used Memory (MB)",
                           "operationType": "average",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory.used_mb"
                         },
@@ -390,7 +561,9 @@
                           "isBucketed": false,
                           "label": "Available Memory (MB)",
                           "operationType": "average",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory.available_mb"
                         }
@@ -402,23 +575,36 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "" },
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
               "visualization": {
                 "layers": [
                   {
-                    "accessors": ["col-used", "col-avail"],
+                    "accessors": [
+                      "col-used",
+                      "col-avail"
+                    ],
                     "layerId": "ece-mp-bar-layer",
                     "layerType": "data",
                     "seriesType": "bar_stacked",
                     "xAccessor": "col-x"
                   }
                 ],
-                "legend": { "isVisible": true, "position": "right" },
+                "legend": {
+                  "isVisible": true,
+                  "position": "right"
+                },
                 "preferredSeriesType": "bar_stacked"
               }
             },
@@ -428,7 +614,13 @@
           },
           "title": "Used vs Available Memory per Allocator (MB)"
         },
-        "gridData": { "h": 13, "i": "ece-mp-bar", "w": 24, "x": 0, "y": 12 },
+        "gridData": {
+          "h": 13,
+          "i": "ece-mp-bar",
+          "w": 24,
+          "x": 0,
+          "y": 12
+        },
         "panelIndex": "ece-mp-bar",
         "type": "vis"
       },
@@ -449,7 +641,10 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-mp-imb-layer": {
-                      "columnOrder": ["col-x", "col-imb"],
+                      "columnOrder": [
+                        "col-x",
+                        "col-imb"
+                      ],
                       "columns": {
                         "col-x": {
                           "customLabel": true,
@@ -457,7 +652,14 @@
                           "isBucketed": true,
                           "label": "Allocator",
                           "operationType": "terms",
-                          "params": { "orderBy": { "fallback": true, "type": "alphabetical" }, "orderDirection": "asc", "size": 50 },
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
                           "scale": "ordinal",
                           "sourceField": "ece.allocator.id"
                         },
@@ -467,7 +669,9 @@
                           "isBucketed": false,
                           "label": "Imbalance vs Platform (%)",
                           "operationType": "average",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "pressure.imbalance_vs_platform_pct"
                         }
@@ -479,23 +683,35 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "not utilization.status : \"unknown\"" },
+              "query": {
+                "language": "kuery",
+                "query": "not utilization.status : \"unknown\""
+              },
               "visualization": {
                 "layers": [
                   {
-                    "accessors": ["col-imb"],
+                    "accessors": [
+                      "col-imb"
+                    ],
                     "layerId": "ece-mp-imb-layer",
                     "layerType": "data",
                     "seriesType": "bar",
                     "xAccessor": "col-x"
                   }
                 ],
-                "legend": { "isVisible": true, "position": "right" },
+                "legend": {
+                  "isVisible": true,
+                  "position": "right"
+                },
                 "preferredSeriesType": "bar"
               }
             },
@@ -505,7 +721,13 @@
           },
           "title": "Allocator Memory Imbalance vs Platform Mean (pp)"
         },
-        "gridData": { "h": 13, "i": "ece-mp-imb", "w": 24, "x": 24, "y": 12 },
+        "gridData": {
+          "h": 13,
+          "i": "ece-mp-imb",
+          "w": 24,
+          "x": 24,
+          "y": 12
+        },
         "panelIndex": "ece-mp-imb",
         "type": "vis"
       },
@@ -526,7 +748,17 @@
                   "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
                   "layers": {
                     "ece-mp-tbl-layer": {
-                      "columnOrder": ["col-z", "col-a", "col-u", "col-av", "col-t", "col-pct", "col-zpct", "col-imb", "col-unh"],
+                      "columnOrder": [
+                        "col-z",
+                        "col-a",
+                        "col-u",
+                        "col-av",
+                        "col-t",
+                        "col-pct",
+                        "col-zpct",
+                        "col-imb",
+                        "col-unh"
+                      ],
                       "columns": {
                         "col-z": {
                           "customLabel": true,
@@ -534,7 +766,14 @@
                           "isBucketed": true,
                           "label": "Zone",
                           "operationType": "terms",
-                          "params": { "orderBy": { "fallback": true, "type": "alphabetical" }, "orderDirection": "asc", "size": 50 },
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
                           "scale": "ordinal",
                           "sourceField": "ece.zone.id"
                         },
@@ -544,7 +783,14 @@
                           "isBucketed": true,
                           "label": "Allocator",
                           "operationType": "terms",
-                          "params": { "orderBy": { "fallback": true, "type": "alphabetical" }, "orderDirection": "asc", "size": 200 },
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 200
+                          },
                           "scale": "ordinal",
                           "sourceField": "ece.allocator.id"
                         },
@@ -554,7 +800,9 @@
                           "isBucketed": false,
                           "label": "Used (MB)",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory.used_mb"
                         },
@@ -564,7 +812,9 @@
                           "isBucketed": false,
                           "label": "Available (MB)",
                           "operationType": "min",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory.available_mb"
                         },
@@ -574,7 +824,9 @@
                           "isBucketed": false,
                           "label": "Total (MB)",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory.total_mb"
                         },
@@ -584,7 +836,9 @@
                           "isBucketed": false,
                           "label": "Used (%)",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "memory_used_pct"
                         },
@@ -594,7 +848,9 @@
                           "isBucketed": false,
                           "label": "Zone Used (%)",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "pressure.zone_memory_used_pct"
                         },
@@ -604,7 +860,9 @@
                           "isBucketed": false,
                           "label": "Imbalance vs Platform",
                           "operationType": "average",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "pressure.imbalance_vs_platform_pct"
                         },
@@ -614,7 +872,9 @@
                           "isBucketed": false,
                           "label": "Unhealthy Instances",
                           "operationType": "max",
-                          "params": { "emptyAsNull": true },
+                          "params": {
+                            "emptyAsNull": true
+                          },
                           "scale": "ratio",
                           "sourceField": "instances.unhealthy"
                         }
@@ -626,23 +886,48 @@
                     }
                   }
                 },
-                "indexpattern": { "layers": {} },
-                "textBased": { "layers": {} }
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
               },
               "filters": [],
               "internalReferences": [],
-              "query": { "language": "kuery", "query": "" },
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
               "visualization": {
                 "columns": [
-                  { "columnId": "col-z" },
-                  { "columnId": "col-a" },
-                  { "columnId": "col-u" },
-                  { "columnId": "col-av" },
-                  { "columnId": "col-t" },
-                  { "columnId": "col-pct" },
-                  { "columnId": "col-zpct" },
-                  { "columnId": "col-imb" },
-                  { "columnId": "col-unh" }
+                  {
+                    "columnId": "col-z"
+                  },
+                  {
+                    "columnId": "col-a"
+                  },
+                  {
+                    "columnId": "col-u"
+                  },
+                  {
+                    "columnId": "col-av"
+                  },
+                  {
+                    "columnId": "col-t"
+                  },
+                  {
+                    "columnId": "col-pct"
+                  },
+                  {
+                    "columnId": "col-zpct"
+                  },
+                  {
+                    "columnId": "col-imb"
+                  },
+                  {
+                    "columnId": "col-unh"
+                  }
                 ],
                 "layerId": "ece-mp-tbl-layer",
                 "layerType": "data"
@@ -654,7 +939,13 @@
           },
           "title": "Allocator Memory Pressure & Imbalance Detail"
         },
-        "gridData": { "h": 14, "i": "ece-mp-tbl", "w": 48, "x": 0, "y": 25 },
+        "gridData": {
+          "h": 14,
+          "i": "ece-mp-tbl",
+          "w": 48,
+          "x": 0,
+          "y": 25
+        },
         "panelIndex": "ece-mp-tbl",
         "type": "vis"
       }
@@ -667,19 +958,71 @@
   "coreMigrationVersion": "8.8.0",
   "id": "ece-memory-pressure",
   "references": [
-    { "id": "11ffb732-bed1-4aa4-8867-189e74792cdd", "name": "tag-ref-11ffb732-bed1-4aa4-8867-189e74792cdd", "type": "tag" },
-    { "id": "5e05b9ee-3e49-4efd-8a16-94de208ebb83", "name": "tag-ref-5e05b9ee-3e49-4efd-8a16-94de208ebb83", "type": "tag" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-200000000001", "name": "ece-mp-links:savedObjectRef", "type": "links" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-mp-max:indexpattern-datasource-layer-ece-mp-max-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-mp-min:indexpattern-datasource-layer-ece-mp-min-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-mp-spread:indexpattern-datasource-layer-ece-mp-spread-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000001", "name": "ece-mp-avail:indexpattern-datasource-layer-ece-mp-avail-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-mp-bar:indexpattern-datasource-layer-ece-mp-bar-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-mp-imb:indexpattern-datasource-layer-ece-mp-imb-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "ece-mp-tbl:indexpattern-datasource-layer-ece-mp-tbl-layer", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "c1:optionsListDataView", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "c2:optionsListDataView", "type": "index-pattern" },
-    { "id": "a9c4e120-7b1a-5d2e-9f01-100000000003", "name": "c3:optionsListDataView", "type": "index-pattern" }
+    {
+      "id": "11ffb732-bed1-4aa4-8867-189e74792cdd",
+      "name": "tag-ref-11ffb732-bed1-4aa4-8867-189e74792cdd",
+      "type": "tag"
+    },
+    {
+      "id": "5e05b9ee-3e49-4efd-8a16-94de208ebb83",
+      "name": "tag-ref-5e05b9ee-3e49-4efd-8a16-94de208ebb83",
+      "type": "tag"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-200000000001",
+      "name": "ece-mp-links:savedObjectRef",
+      "type": "links"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-mp-max:indexpattern-datasource-layer-ece-mp-max-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-mp-min:indexpattern-datasource-layer-ece-mp-min-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-mp-spread:indexpattern-datasource-layer-ece-mp-spread-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+      "name": "ece-mp-avail:indexpattern-datasource-layer-ece-mp-avail-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-mp-bar:indexpattern-datasource-layer-ece-mp-bar-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-mp-imb:indexpattern-datasource-layer-ece-mp-imb-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-mp-tbl:indexpattern-datasource-layer-ece-mp-tbl-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "c1:optionsListDataView",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "c2:optionsListDataView",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "c3:optionsListDataView",
+      "type": "index-pattern"
+    }
   ],
   "type": "dashboard",
   "typeMigrationVersion": "10.3.0"

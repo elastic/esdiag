@@ -381,7 +381,10 @@ impl From<Manifest> for DiagnosticManifest {
         if platform != Platform::Unknown {
             diagnostic.set_platform(platform);
         }
-        diagnostic
+        match manifest.requested_apis {
+            Some(requested_apis) => diagnostic.with_requested_apis(requested_apis),
+            None => diagnostic,
+        }
     }
 }
 
@@ -897,5 +900,19 @@ mod tests {
         assert_eq!(value["requested_apis"]["nodes"]["status"], 200);
         assert_eq!(value["requested_apis"]["missing_api"]["status"], 404);
         assert_eq!(value["collected_apis"], serde_json::json!(["nodes"]));
+    }
+
+    #[test]
+    fn legacy_manifest_requested_apis_survive_conversion() {
+        let manifest: Manifest = serde_json::from_str(
+            r#"{"diagType":"ece-diagnostics","collectionDate":"2026-12-23T18:47:59Z","runner":"ece",
+                "requested_apis":{"platform":{"status":200,"response_time_ms":1,"response_size_bytes":2},
+                                  "platform_infrastructure_allocators":{"status":null,"response_time_ms":0,"response_size_bytes":0}}}"#,
+        )
+        .expect("manifest");
+        let diagnostic: DiagnosticManifest = manifest.into();
+        let apis = diagnostic.requested_apis.expect("requested apis");
+        assert_eq!(apis["platform"].status, Some(200));
+        assert_eq!(apis["platform_infrastructure_allocators"].status, None);
     }
 }

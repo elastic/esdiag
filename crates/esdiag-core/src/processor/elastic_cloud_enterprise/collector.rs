@@ -328,7 +328,7 @@ fn is_sensitive_key(key: &str) -> bool {
         || lower.contains("token")
 }
 
-fn strip_sensitive_fields(value: &mut Value) {
+pub(crate) fn strip_sensitive_fields(value: &mut Value) {
     match value {
         Value::Object(map) => {
             // `{"key": "registry_password", "value": "..."}` pairs hide the sensitive name in a value.

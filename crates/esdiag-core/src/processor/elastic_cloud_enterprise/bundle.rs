@@ -160,13 +160,6 @@ pub struct SourceStatus {
 }
 
 impl SourceStatus {
-    fn found() -> Self {
-        Self {
-            found: true,
-            errors: Vec::new(),
-        }
-    }
-
     fn record_error(&mut self, path: &str, err: impl std::fmt::Display) {
         self.errors.push(format!("{path}: {err}"));
     }
@@ -204,7 +197,10 @@ async fn read_source<T: DeserializeOwned>(
 ) -> Option<T> {
     let path = path?;
     match receiver.read_bundle_json::<Value>(path).await {
-        Ok(value) => {
+        Ok(mut value) => {
+            // Snapshots may predate the collector sanitizer (or come from elsewhere);
+            // strip secrets at the processing boundary before indexing.
+            super::collector::strip_sensitive_fields(&mut value);
             if is_api_error_envelope(&value) {
                 tracing::debug!("ECE source {path} returned an API error envelope; skipping");
                 return None;
@@ -631,7 +627,8 @@ impl EceLookups {
         // Only fall back to deployments.json count when no allocator instances
         // exist anywhere; assign it to a single region to avoid multi-region
         // double-counting.
-        let fallback_deployments_region: Option<String> = if allocators.is_empty() && !deployments.is_empty() {
+        let no_instances = allocators.iter().all(|a| a.allocator.instances.is_empty());
+        let fallback_deployments_region: Option<String> = if no_instances && !deployments.is_empty() {
             if all_region_ids.len() == 1 {
                 all_region_ids.keys().next().cloned()
             } else {
@@ -640,6 +637,11 @@ impl EceLookups {
         } else {
             None
         };
+
+        if let Some(region_id) = &fallback_deployments_region {
+            // Keep the fallback region in the rollups so its deployments are emitted.
+            all_region_ids.entry(region_id.clone()).or_insert(());
+        }
 
         let mut region_rollups: BTreeMap<String, RegionRollup> = BTreeMap::new();
         for region_id in all_region_ids.into_keys() {
@@ -822,13 +824,18 @@ impl EceBundle<Discovered> {
         .unwrap_or_default();
 
         // Emit platform summary when platform.json or allocators/runners exist
+        // Keep any platform.json parse errors; only mark the derived summary as found.
         if !platform_status.found && (alloc_status.found || runner_status.found) {
-            platform_status = SourceStatus::found();
+            platform_status.found = true;
         }
+        // Enrichment files are optional when missing, but parse errors must surface.
+        platform_status.errors.extend(dep_status.errors);
+        let mut instances_status = alloc_status.clone();
+        instances_status.errors.extend(cfg_status.errors);
         status.insert(KEY_PLATFORM, platform_status);
         status.insert(KEY_ALLOCATOR_HARDWARE, alloc_status.clone());
-        status.insert(KEY_ALLOCATOR_CAPACITY, alloc_status.clone());
-        status.insert(KEY_INSTANCES, alloc_status);
+        status.insert(KEY_ALLOCATOR_CAPACITY, alloc_status);
+        status.insert(KEY_INSTANCES, instances_status);
         status.insert(KEY_RUNNERS, runner_status);
 
         let thresholds = UtilizationThresholds::from_env();
@@ -1117,5 +1124,38 @@ mod tests {
         assert_eq!(ra.memory.over_consumed_allocators, 1);
         assert_eq!(rb.memory.under_consumed_allocators, 1);
         assert_eq!(ru.memory.normal_allocators, 1);
+    }
+
+    #[test]
+    fn deployments_fallback_keeps_the_unknown_region_in_multi_region_rollups() {
+        use crate::processor::elastic_cloud_enterprise::resources::PlatformRegion;
+
+        let region = |id: &str| PlatformRegion {
+            region_id: Some(id.to_string()),
+            ..Default::default()
+        };
+        let platform = PlatformResponse {
+            regions: vec![region("region-a"), region("region-b")],
+            ..Default::default()
+        };
+        let deployments: Vec<DeploymentEntry> = (0..3)
+            .map(|n| DeploymentEntry {
+                id: Some(format!("dep-{n}")),
+                ..Default::default()
+            })
+            .collect();
+
+        let lookups = EceLookups::build(
+            Some(&platform),
+            &[],
+            &[],
+            &deployments,
+            &[],
+            UtilizationThresholds::default(),
+        );
+
+        assert_eq!(lookups.region_rollup(UNKNOWN_REGION_ID).total_deployments, 3);
+        assert_eq!(lookups.region_rollup("region-a").total_deployments, 0);
+        assert!(lookups.has_unknown_region_resources());
     }
 }
