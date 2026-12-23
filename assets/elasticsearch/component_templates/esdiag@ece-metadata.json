@@ -1,0 +1,230 @@
+{
+  "_meta": {
+    "managed": false,
+    "description": "ESDiag ECE platform metadata and join key mappings",
+    "compatibility_debt": "Keep both provenance names writable with reciprocal copy_to until legacy writers and dashboards retire and old indices age out. See ADR-0014."
+  },
+  "template": {
+    "mappings": {
+      "dynamic_date_formats": [
+        "strict_date_optional_time",
+        "yyyy/MM/dd HH:mm:ss Z||yyyy/MM/dd Z"
+      ],
+      "properties": {
+        "diagnostic": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "ignore_above": 1024,
+              "type": "keyword"
+            },
+            "runner": {
+              "ignore_above": 1024,
+              "type": "keyword"
+            },
+            "collection_date": {
+              "format": "strict_date_optional_time||epoch_millis",
+              "index": true,
+              "ignore_malformed": false,
+              "store": false,
+              "type": "date",
+              "doc_values": true
+            },
+            "uuid": {
+              "ignore_above": 1024,
+              "type": "keyword"
+            },
+            "platform": {
+              "type": "keyword",
+              "copy_to": "diagnostic.orchestration"
+            },
+            "orchestration": {
+              "type": "keyword",
+              "copy_to": "diagnostic.platform"
+            },
+            "application": {
+              "type": "keyword",
+              "copy_to": "diagnostic.product"
+            },
+            "product": {
+              "type": "keyword",
+              "copy_to": "diagnostic.application"
+            }
+          }
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "ingested": {
+              "type": "date"
+            }
+          }
+        },
+        "ece": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "phone_home_enabled": {
+              "type": "boolean"
+            },
+            "eula_accepted": {
+              "type": "boolean"
+            },
+            "platform": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
+            },
+            "region": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
+            },
+            "zone": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
+            },
+            "allocator": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "host_ip": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "public_hostname": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "features": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "metadata": {
+                  "type": "flattened"
+                },
+                "build": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    },
+                    "commit_hash": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                }
+              }
+            },
+            "runner": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "name": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "host_ip": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "public_hostname": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "build": {
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    },
+                    "commit_hash": {
+                      "type": "keyword",
+                      "ignore_above": 1024
+                    }
+                  }
+                }
+              }
+            },
+            "deployment": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "name": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "alias": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "healthy": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "cluster": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "name": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "type": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
+            },
+            "instance": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "configuration_id": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": 1
+}

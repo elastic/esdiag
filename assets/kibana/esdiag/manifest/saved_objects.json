@@ -471,6 +471,46 @@
     {
       "type": "dashboard",
       "id": "host-activity-system"
+    },
+    {
+      "type": "dashboard",
+      "id": "ece-hardware-overview"
+    },
+    {
+      "type": "dashboard",
+      "id": "ece-consumption-trend"
+    },
+    {
+      "type": "dashboard",
+      "id": "ece-memory-pressure"
+    },
+    {
+      "type": "dashboard",
+      "id": "ece-over-under-utilisation"
+    },
+    {
+      "type": "index-pattern",
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001"
+    },
+    {
+      "type": "index-pattern",
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000002"
+    },
+    {
+      "type": "index-pattern",
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003"
+    },
+    {
+      "type": "index-pattern",
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000004"
+    },
+    {
+      "type": "index-pattern",
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000005"
+    },
+    {
+      "type": "links",
+      "id": "a9c4e120-7b1a-5d2e-9f01-200000000001"
     }
   ],
   "excludeExportDetails": true,

@@ -1,0 +1,29 @@
+{
+  "deployments": [
+    {
+      "id": "dep-alpha-0001",
+      "name": "Search Production",
+      "alias": "search-prod",
+      "healthy": true,
+      "api_key": "deployment-secret-sentinel"
+    },
+    {
+      "id": "dep-alpha-0002",
+      "name": "Security Production",
+      "alias": "security-prod",
+      "healthy": true
+    },
+    {
+      "id": "dep-alpha-0003",
+      "name": "Logging and Metrics",
+      "alias": "logging-metrics",
+      "healthy": true
+    },
+    {
+      "id": "dep-alpha-0004",
+      "name": "Analytics Staging",
+      "alias": "analytics-stage",
+      "healthy": false
+    }
+  ]
+}

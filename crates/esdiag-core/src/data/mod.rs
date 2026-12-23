@@ -77,14 +77,14 @@ use std::{
 
 pub fn collect_application(app: Option<Application>) -> Result<Application> {
     match app {
-        Some(application @ (Application::Elasticsearch | Application::Kibana | Application::Logstash)) => {
-            Ok(application)
-        }
+        Some(
+            application @ (Application::Elasticsearch | Application::Kibana | Application::Logstash | Application::Ece),
+        ) => Ok(application),
         Some(Application::Agent) => Err(eyre!(
             "Collect is out of scope by design for Elastic Agent. Elastic Agent provides its own diagnostic bundle; acquire it through CLI `process` input or a Web UI submission."
         )),
         None => Err(eyre!(
-            "Collect is out of scope by design for platform targets (ECE, ECK, and KubernetesPlatform). Load the platform-generated bundle through CLI `process` input or a Web UI submission; only Elasticsearch, Kibana, and Logstash support API collection."
+            "Collect is out of scope by design for Kubernetes platform targets (ECK and KubernetesPlatform). Load the platform-generated bundle through CLI `process` input or a Web UI submission; only Elasticsearch, Kibana, Logstash, and ECE support API collection."
         )),
     }
 }
@@ -92,7 +92,7 @@ pub fn collect_application(app: Option<Application>) -> Result<Application> {
 pub fn is_collectable_app(app: Option<Application>) -> bool {
     matches!(
         app,
-        Some(Application::Elasticsearch | Application::Kibana | Application::Logstash)
+        Some(Application::Elasticsearch | Application::Kibana | Application::Logstash | Application::Ece)
     )
 }
 
@@ -409,7 +409,12 @@ mod tests {
 
     #[test]
     fn collect_application_accepts_every_api_collectable_application() {
-        for application in [Application::Elasticsearch, Application::Kibana, Application::Logstash] {
+        for application in [
+            Application::Elasticsearch,
+            Application::Kibana,
+            Application::Logstash,
+            Application::Ece,
+        ] {
             assert_eq!(
                 collect_application(Some(application)).expect("collectable application"),
                 application

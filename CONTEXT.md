@@ -24,7 +24,8 @@ right. Underlying ETL roles: *extract* = Collect | Load; *transform* = Process;
 
 **Collect**:
 Call live product APIs to acquire a *new* diagnostic. Scoped to the API-collectable
-products — Elasticsearch, Kibana, Logstash. Agent and platform diagnostics are
+targets — Elasticsearch, Kibana, Logstash, and ECE Admin API v1 (ADR-0019 Amendment).
+Elastic Agent and Kubernetes platform diagnostics (ECK, KubernetesPlatform) are
 *product-provided* and enter via `Load`, not `Collect`.
 _Avoid_: gather, receive, fetch
 
@@ -32,8 +33,9 @@ _Avoid_: gather, receive, fetch
 Read an *existing* diagnostic from a directory or bundle. Surfaces as a CLI
 `process` input (a file path, directory, or service link), Web UI *submission*
 (a user-supplied file), or an Elastic Upload Service download — and is how
-*product-provided* diagnostics enter (an Agent-generated bundle, or a
-platform-generated ECE/ECK/K8P bundle), since ESDiag does not API-collect those.
+*product-provided* diagnostics enter (an Agent-generated bundle, an ECK/K8P
+bundle, or a pre-collected ECE snapshot), since ESDiag does not API-collect
+Agent or Kubernetes platforms.
 _Avoid_: collect, receive, read (a surface form, not the canonical stage)
 
 **Save**:
@@ -156,17 +158,23 @@ exclusive — every diagnostic has exactly one, and there is no "no platform" ca
 KubernetesPlatform | Unknown`. ESDiag determines the platform best-effort at the
 receiver from indicators (e.g. a `syscalls` folder implies `SelfManaged`, a
 manifest `runner` of `ece` implies `ECE`); when provenance cannot be established —
-notably for legacy `support-diagnostics` bundles — it is `Unknown`. Platform
-diagnostics are *provided by the platform* (loaded, not API-collected). `Platform`
-also replaces the legacy `orchestration` field/identifier throughout.
+notably for legacy `support-diagnostics` bundles — it is `Unknown`. Kubernetes
+platform diagnostics (`ECK`, `KubernetesPlatform`) are *provided by the platform*
+(loaded, not API-collected); `ECE` platform diagnostics can be acquired either via
+live `Collect` against the ECE Admin API v1 (ADR-0019 Amendment) or via `Load`.
+`Platform` also replaces the legacy `orchestration` field/identifier throughout.
 _Avoid_: orchestration (retired — use `platform`), orchestration layer, cloud layer, environment
 
 **Application**:
-An Elastic Stack component that produces application-level diagnostic data. A
-closed set of exactly four: `Elasticsearch | Kibana | Logstash | Agent` — never a
-platform value. Optional: a diagnostic carrying the platform's *own* data (e.g. the
-`ECK`/`ECE` orchestration data, or an `ECE` bundle) has `application: None`. A
+An Elastic Stack component that produces application-level diagnostic data:
+`Elasticsearch | Kibana | Logstash | Agent`. Optional on a diagnostic: a diagnostic
+carrying the platform's *own* data (e.g. an `ECK` or `ECE` platform diagnostic
+snapshot) has `application: None` and is processed into platform data streams
+(`*-eck.*-esdiag`, `*-kubernetes.*-esdiag`, or `metrics-ece.*-esdiag`). A
 diagnostic's display label is its `application` if present, else its `platform`.
+For saved hosts and live `Collect` dispatch, `Application::Ece` additionally
+identifies an ECE Admin API v1 host target (ADR-0019 Amendment) whose collected
+bundle still processes with `platform: ECE` and `application: None`.
 Cloud platforms will soon enrich the application-level bundle with
 orchestration-defined metadata.
 _Avoid_: product (see below), service

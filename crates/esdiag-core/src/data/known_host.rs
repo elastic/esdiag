@@ -838,7 +838,7 @@ impl KnownHost {
         })?;
         if !matches!(
             application,
-            Application::Elasticsearch | Application::Kibana | Application::Logstash
+            Application::Elasticsearch | Application::Kibana | Application::Logstash | Application::Ece
         ) {
             return Err(eyre!(
                 "Collect is out of scope by design for {application}. Use an existing diagnostic bundle with read/Load instead."

@@ -54,6 +54,7 @@ impl ManifestProduct {
             Some(Application::Kibana) => Self::Kibana,
             Some(Application::Logstash) => Self::Logstash,
             Some(Application::Agent) => Self::Agent,
+            Some(Application::Ece) => Self::ECE,
             None => match platform {
                 Platform::ECE => Self::ECE,
                 Platform::ECK => Self::ECK,

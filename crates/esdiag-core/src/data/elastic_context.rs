@@ -302,7 +302,7 @@ fn service_kind(application: Application) -> Result<ServiceKind> {
     match application {
         Application::Elasticsearch => Ok(ServiceKind::Elasticsearch),
         Application::Kibana => Ok(ServiceKind::Kibana),
-        Application::Logstash | Application::Agent => Err(eyre!(
+        Application::Logstash | Application::Agent | Application::Ece => Err(eyre!(
             "Application '{}' is not supported by Elastic CLI context targets",
             application
         )),

@@ -368,6 +368,7 @@ impl TryFrom<Uri> for Client {
                     Application::Kibana => Ok(Client::Kibana(KibanaClient::try_from(host)?)),
                     Application::Elasticsearch => Ok(Client::Elasticsearch(ElasticsearchClient::try_from(host)?)),
                     Application::Logstash => Ok(Client::Logstash(LogstashClient::try_from(host)?)),
+                    Application::Ece => Err(eyre!("ECE hosts connect directly through EceReceiver")),
                     Application::Agent => unreachable!("KnownHost::resolve returned Agent"),
                 }
             }

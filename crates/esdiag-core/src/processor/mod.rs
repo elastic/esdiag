@@ -7,6 +7,8 @@ pub mod api;
 mod collector;
 /// Universal diagnostic processor
 pub mod diagnostic;
+/// Processors for Elastic Cloud Enterprise (ECE) platform diagnostics
+pub(crate) mod elastic_cloud_enterprise;
 /// Processors for Elastic Cloud Kubernetes (ECK) diagnostics
 mod elastic_cloud_kubernetes;
 /// Processors for Elasticsearch diagnostics
@@ -39,6 +41,7 @@ use crate::{
     receiver::Receiver,
 };
 use api::ProcessSelection;
+use elastic_cloud_enterprise::ElasticCloudEnterpriseDiagnostic;
 use elastic_cloud_kubernetes::ElasticCloudKubernetesDiagnostic;
 use elasticsearch::{ElasticsearchDiagnostic, Licenses};
 use eyre::{Result, eyre};
@@ -481,6 +484,7 @@ impl std::fmt::Display for Processor<Failed> {
 
 enum Diagnostic {
     Elasticsearch(Box<ElasticsearchDiagnostic>),
+    ElasticCloudEnterprise(Box<ElasticCloudEnterpriseDiagnostic>),
     ElasticCloudKubernetes(Box<ElasticCloudKubernetesDiagnostic>),
     KubernetesPlatform(Box<KubernetesPlatformDiagnostic>),
     Kibana(Box<KibanaDiagnostic>),
@@ -509,6 +513,14 @@ impl Diagnostic {
             ));
         }
         match manifest.bundle_origin() {
+            BundleOrigin::Platform(Platform::ECE) | BundleOrigin::Application(Application::Ece) => {
+                if !ElasticCloudEnterpriseDiagnostic::has_supported_sources(&receiver).await {
+                    return Err(eyre!(UNSUPPORTED_PRODUCT_OR_DIAGNOSTIC_BUNDLE));
+                }
+                let (diagnostic, report) =
+                    ElasticCloudEnterpriseDiagnostic::try_new(receiver, exporter, manifest, process_selection).await?;
+                Ok((Self::ElasticCloudEnterprise(diagnostic), report))
+            }
             BundleOrigin::Platform(Platform::ECK) => {
                 let (diagnostic, report) =
                     ElasticCloudKubernetesDiagnostic::try_new(receiver, exporter, manifest, process_selection).await?;
@@ -542,6 +554,7 @@ impl Diagnostic {
     async fn process(self, summary_tx: mpsc::Sender<ProcessorSummary>) -> Result<()> {
         match self {
             Diagnostic::Elasticsearch(diagnostic) => diagnostic.process(summary_tx).await,
+            Diagnostic::ElasticCloudEnterprise(diagnostic) => diagnostic.process(summary_tx).await,
             Diagnostic::ElasticCloudKubernetes(diagnostic) => diagnostic.process(summary_tx).await,
             Diagnostic::KubernetesPlatform(diagnostic) => diagnostic.process(summary_tx).await,
             Diagnostic::Kibana(diagnostic) => diagnostic.process(summary_tx).await,
@@ -552,6 +565,7 @@ impl Diagnostic {
     fn origin(&self) -> (String, String, String) {
         match self {
             Diagnostic::Elasticsearch(diagnostic) => diagnostic.origin(),
+            Diagnostic::ElasticCloudEnterprise(diagnostic) => diagnostic.origin(),
             Diagnostic::ElasticCloudKubernetes(diagnostic) => diagnostic.origin(),
             Diagnostic::KubernetesPlatform(diagnostic) => diagnostic.origin(),
             Diagnostic::Kibana(diagnostic) => diagnostic.origin(),

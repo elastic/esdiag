@@ -2,7 +2,10 @@
 // or more contributor license agreements. Licensed under the Elastic License 2.0;
 // you may not use this file except in compliance with the Elastic License 2.0.
 
-use super::{elasticsearch::ElasticsearchCollector, kibana::KibanaCollector, logstash::LogstashCollector};
+use super::{
+    elastic_cloud_enterprise::EceCollector, elasticsearch::ElasticsearchCollector, kibana::KibanaCollector,
+    logstash::LogstashCollector,
+};
 use crate::{
     data::Application,
     exporter::BundleExporter,
@@ -24,6 +27,7 @@ enum Collector {
     Elasticsearch(ElasticsearchCollector),
     Logstash(LogstashCollector),
     Kibana(KibanaCollector),
+    Ece(EceCollector),
 }
 
 pub(crate) async fn collect_bundle(
@@ -79,10 +83,16 @@ impl Collector {
                 let collector = KibanaCollector::new(receiver, collect_exporter, options).await?;
                 Ok(Self::Kibana(collector))
             }
+            (Application::Ece, receiver @ Receiver::Ece(_)) => {
+                let collect_exporter = exporter.into_archive();
+                let collector = EceCollector::new(receiver, collect_exporter, options).await?;
+                Ok(Self::Ece(collector))
+            }
             (Application::Logstash, _) => Err(eyre!("Collect for Logstash requires a standard known-host endpoint")),
             (Application::Kibana, _) => Err(eyre!("Collect for Kibana requires a standard known-host endpoint")),
+            (Application::Ece, _) => Err(eyre!("Collect for ECE requires a standard known-host endpoint")),
             _ => Err(eyre!(
-                "Collect is only implemented for Elasticsearch, Kibana, and Logstash hosts"
+                "Collect is only implemented for Elasticsearch, Kibana, Logstash, and ECE hosts"
             )),
         }
     }
@@ -93,6 +103,7 @@ impl Collector {
             Self::Elasticsearch(collector) => collector.collect().await?,
             Self::Logstash(collector) => collector.collect().await?,
             Self::Kibana(collector) => collector.collect().await?,
+            Self::Ece(collector) => collector.collect().await?,
         };
         result.duration_ms = started.elapsed().as_millis();
 
@@ -112,6 +123,7 @@ pub fn default_collect_archive_name(application: Application, timestamp: &str) -
         Application::Kibana => format!("kibana-api-diagnostics-{timestamp}"),
         Application::Logstash => format!("logstash-api-diagnostics-{timestamp}"),
         Application::Agent => format!("agent-api-diagnostics-{timestamp}"),
+        Application::Ece => format!("ece-api-diagnostics-{timestamp}"),
     }
 }
 

@@ -5,13 +5,13 @@
 use serde::{Deserialize, Deserializer, Serialize};
 use std::str::FromStr;
 
-/// An Elastic Stack component that produces application-level diagnostic data.
+/// An Elastic Stack component or API-collectable host target.
 ///
-/// A closed set of exactly four — never a platform value. Optional on a
-/// diagnostic: a diagnostic carrying the platform's own data (e.g. an ECE
-/// bundle, or the orchestration-level data of an ECK bundle) has no
-/// application. A diagnostic's display label is its application if present,
-/// else its platform.
+/// Diagnostic documents carry an application only for application-level
+/// bundles (`Elasticsearch`, `Kibana`, `Logstash`, `Agent`); ECE platform
+/// diagnostics carry `platform: ECE` and `application: None`, while
+/// `Application::Ece` identifies an ECE Admin API v1 host target for live
+/// `Collect` (ADR-0019 Amendment).
 #[derive(Debug, PartialEq, Hash, Clone, Copy, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Application {
@@ -19,6 +19,7 @@ pub enum Application {
     Kibana,
     Logstash,
     Agent,
+    Ece,
 }
 
 impl Application {
@@ -29,6 +30,7 @@ impl Application {
             Self::Kibana => "kibana",
             Self::Logstash => "logstash",
             Self::Agent => "agent",
+            Self::Ece => "ece",
         }
     }
 }
@@ -40,6 +42,7 @@ impl std::fmt::Display for Application {
             Self::Kibana => write!(fmt, "Kibana"),
             Self::Logstash => write!(fmt, "Logstash"),
             Self::Agent => write!(fmt, "Agent"),
+            Self::Ece => write!(fmt, "ECE"),
         }
     }
 }
@@ -52,6 +55,7 @@ impl FromStr for Application {
             "kb" | "kibana" => Ok(Self::Kibana),
             "ls" | "logstash" => Ok(Self::Logstash),
             "agent" => Ok(Self::Agent),
+            "ece" | "elastic-cloud-enterprise" => Ok(Self::Ece),
             _ => Err("Unknown application".to_string()),
         }
     }
@@ -78,12 +82,13 @@ mod tests {
         assert_eq!(Application::from_str("kb"), Ok(Application::Kibana));
         assert_eq!(Application::from_str("ls"), Ok(Application::Logstash));
         assert_eq!(Application::from_str("Agent"), Ok(Application::Agent));
+        assert_eq!(Application::from_str("ece"), Ok(Application::Ece));
+        assert_eq!(Application::from_str("elastic-cloud-enterprise"), Ok(Application::Ece));
     }
 
     #[test]
-    fn platform_values_are_rejected() {
+    fn non_collectable_platform_values_are_rejected() {
         assert!(Application::from_str("eck").is_err());
-        assert!(Application::from_str("ece").is_err());
         assert!(Application::from_str("kubernetes-platform").is_err());
         assert!(Application::from_str("elastic-cloud-hosted").is_err());
     }
@@ -95,6 +100,7 @@ mod tests {
             Application::Kibana,
             Application::Logstash,
             Application::Agent,
+            Application::Ece,
         ] {
             let json = serde_json::to_string(&application).expect("serialize");
             let parsed: Application = serde_json::from_str(&json).expect("deserialize");

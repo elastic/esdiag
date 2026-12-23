@@ -1,0 +1,88 @@
+{
+  "runners": [
+    {
+      "runner_id": "198.51.100.11",
+      "runner_name": "runner-z1",
+      "zone": "zone-1",
+      "tags": { "env": "synthetic" },
+      "features": { "tinyauth": true },
+      "build_info": { "commit_hash": "1111111", "version": "4.2.2" },
+      "host_ip": "198.51.100.11",
+      "public_hostname": "alloc-z1.example.test",
+      "runner_credentials": "runner-secret-sentinel",
+      "containers": [
+        { "container_name": "allocator", "container_set_name": "allocators" },
+        { "container_name": "proxyv2", "container_set_name": "proxies" },
+        { "container_name": "zookeeper", "container_set_name": "zookeeper-servers" },
+        { "container_name": "director", "container_set_name": "directors" }
+      ],
+      "roles": [
+        { "role_name": "allocator" },
+        { "role_name": "coordinator" },
+        { "role_name": "director" },
+        { "role_name": "proxy" }
+      ],
+      "connected": true,
+      "healthy": true,
+      "health_checks": {
+        "is_docker_healthy": true,
+        "is_connected_to_zk": true,
+        "has_containers": true
+      }
+    },
+    {
+      "runner_id": "198.51.100.12",
+      "runner_name": "runner-z2",
+      "zone": "zone-2",
+      "tags": { "env": "synthetic" },
+      "features": { "tinyauth": true },
+      "build_info": { "commit_hash": "1111111", "version": "4.2.2" },
+      "host_ip": "198.51.100.12",
+      "public_hostname": "alloc-z2.example.test",
+      "containers": [
+        { "container_name": "allocator", "container_set_name": "allocators" },
+        { "container_name": "proxyv2", "container_set_name": "proxies" },
+        { "container_name": "zookeeper", "container_set_name": "zookeeper-servers" }
+      ],
+      "roles": [
+        { "role_name": "allocator" },
+        { "role_name": "coordinator" },
+        { "role_name": "proxy" }
+      ],
+      "connected": true,
+      "healthy": true,
+      "health_checks": {
+        "is_docker_healthy": true,
+        "is_connected_to_zk": true,
+        "has_containers": true
+      }
+    },
+    {
+      "runner_id": "198.51.100.13",
+      "runner_name": "runner-z3",
+      "zone": "zone-3",
+      "tags": {},
+      "features": { "tinyauth": true },
+      "build_info": { "commit_hash": "1111111", "version": "4.2.2" },
+      "host_ip": "198.51.100.13",
+      "public_hostname": "alloc-z3.example.test",
+      "containers": [
+        { "container_name": "allocator", "container_set_name": "allocators" },
+        { "container_name": "proxyv2", "container_set_name": "proxies" },
+        { "container_name": "zookeeper", "container_set_name": "zookeeper-servers" }
+      ],
+      "roles": [
+        { "role_name": "allocator" },
+        { "role_name": "coordinator" },
+        { "role_name": "proxy" }
+      ],
+      "connected": true,
+      "healthy": true,
+      "health_checks": {
+        "is_docker_healthy": true,
+        "is_connected_to_zk": true,
+        "has_containers": true
+      }
+    }
+  ]
+}

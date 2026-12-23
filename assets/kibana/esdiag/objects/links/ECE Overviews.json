@@ -1,0 +1,82 @@
+{
+  "attributes": {
+    "description": "Navigation links for the ECE platform dashboards",
+    "layout": "horizontal",
+    "links": [
+      {
+        "destinationRefName": "link_ece-overview-0_dashboard",
+        "id": "ece-overview-0",
+        "label": "Hardware",
+        "options": {
+          "openInNewTab": false,
+          "useCurrentDateRange": true,
+          "useCurrentFilters": true
+        },
+        "order": 0,
+        "type": "dashboardLink"
+      },
+      {
+        "destinationRefName": "link_ece-overview-1_dashboard",
+        "id": "ece-overview-1",
+        "label": "Consumption Trend",
+        "options": {
+          "openInNewTab": false,
+          "useCurrentDateRange": true,
+          "useCurrentFilters": true
+        },
+        "order": 1,
+        "type": "dashboardLink"
+      },
+      {
+        "destinationRefName": "link_ece-overview-2_dashboard",
+        "id": "ece-overview-2",
+        "label": "Memory Pressure",
+        "options": {
+          "openInNewTab": false,
+          "useCurrentDateRange": true,
+          "useCurrentFilters": true
+        },
+        "order": 2,
+        "type": "dashboardLink"
+      },
+      {
+        "destinationRefName": "link_ece-overview-3_dashboard",
+        "id": "ece-overview-3",
+        "label": "Over/Under Utilisation",
+        "options": {
+          "openInNewTab": false,
+          "useCurrentDateRange": true,
+          "useCurrentFilters": true
+        },
+        "order": 3,
+        "type": "dashboardLink"
+      }
+    ],
+    "title": "ECE Overviews"
+  },
+  "coreMigrationVersion": "8.8.0",
+  "id": "a9c4e120-7b1a-5d2e-9f01-200000000001",
+  "references": [
+    {
+      "id": "ece-hardware-overview",
+      "name": "link_ece-overview-0_dashboard",
+      "type": "dashboard"
+    },
+    {
+      "id": "ece-consumption-trend",
+      "name": "link_ece-overview-1_dashboard",
+      "type": "dashboard"
+    },
+    {
+      "id": "ece-memory-pressure",
+      "name": "link_ece-overview-2_dashboard",
+      "type": "dashboard"
+    },
+    {
+      "id": "ece-over-under-utilisation",
+      "name": "link_ece-overview-3_dashboard",
+      "type": "dashboard"
+    }
+  ],
+  "type": "links"
+}

@@ -1,0 +1,35 @@
+# Collection definition for Elastic Cloud Enterprise (ECE) Admin API v1
+# platform diagnostics.
+# Version ranges are native Rust `semver` ranges (ADR-0006).
+
+deployments:
+  tags: minimal,standard,light,support
+  source_weight: 2
+  versions:
+    ">= 0.0.0": "/api/v1/deployments"
+
+platform:
+  tags: minimal,standard,light,support
+  source_weight: 1
+  versions:
+    ">= 0.0.0": "/api/v1/platform"
+
+platform_configuration_instances:
+  filename: instances.json
+  subdir: platform/configuration
+  tags: minimal,standard,light,support
+  source_weight: 1
+  versions:
+    ">= 0.0.0": "/api/v1/platform/configuration/instances"
+
+platform_infrastructure_allocators:
+  tags: minimal,standard,light,support
+  source_weight: 2
+  versions:
+    ">= 0.0.0": "/api/v1/platform/infrastructure/allocators"
+
+platform_infrastructure_runners:
+  tags: minimal,standard,light,support
+  source_weight: 1
+  versions:
+    ">= 0.0.0": "/api/v1/platform/infrastructure/runners"
