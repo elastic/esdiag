@@ -183,7 +183,7 @@ processed ECE Admin API v1 platform snapshots. Every ECE dashboard has a `diagno
 drilldown that pins that diagnostic; the `ECE Overviews` links carry the filter
 to the other dashboards. Platform summaries are stored per region, so platform-wide
 tiles sum the regions of each diagnostic and, when several diagnostics are selected,
-show the per-diagnostic average rather than adding snapshots together. Zone and
+show the per-diagnostic average rather than adding snapshots together. The dashboards deliberately have no zone, allocator or status controls: Kibana applies a control to every panel, which would blank the platform-summary tiles (they carry no zone). Use the per-allocator tables or Discover to drill into a zone. Zone and
 placement tables are split by `diagnostic.id`, so one snapshot is never counted twice.
 Dashboards store a 7-day time range (90 days for
 Consumption Trend), so widen the time picker for older bundles. Filter

@@ -153,9 +153,12 @@ struct PlatformDetails {
     zookeeper: Option<ZookeeperSummary>,
     instances: TotalSummary,
     deployments: TotalSummary,
-    capacity: PlatformCapacitySummary,
+    /// Omitted when no allocator snapshot backs this region, rather than indexing zeros.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    capacity: Option<PlatformCapacitySummary>,
     memory_imbalance: MemoryImbalanceSummary,
-    utilization: PlatformUtilizationSummary,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    utilization: Option<PlatformUtilizationSummary>,
 }
 
 #[derive(Serialize)]
@@ -181,6 +184,7 @@ fn platform_doc(
     platform: Option<&PlatformResponse>,
     region: Option<&PlatformRegion>,
     lookups: &EceLookups,
+    synthetic_unknown: bool,
 ) -> PlatformDoc {
     let region_id = region
         .map(|r| normalized_region_id(r.region_id.as_deref()))
@@ -239,6 +243,43 @@ fn platform_doc(
         }
     };
 
+    let mut alloc_summary = alloc_summary;
+    let mut runner_summary = runner_summary;
+    if synthetic_unknown {
+        // Allocators whose zone belongs to several regions are attributed to `unknown`, but the
+        // regional API summaries already count them. Only report the surplus so summing the
+        // regional and unknown documents never exceeds the real inventory.
+        let regions = platform.map(|p| p.regions.as_slice()).unwrap_or_default();
+        let api_allocators: u64 = regions
+            .iter()
+            .filter_map(|r| r.allocators.as_ref())
+            .flat_map(|a| a.zone_summaries.iter())
+            .map(|z| z.total_allocators.unwrap_or(0))
+            .sum();
+        let api_runners: u64 = regions
+            .iter()
+            .filter_map(|r| r.runners.as_ref())
+            .map(|r| r.total_runners.unwrap_or(0))
+            .sum();
+        let record_allocators: u64 = lookups.region_rollups.values().map(|r| r.allocator_counts.total).sum();
+        let record_runners: u64 = lookups.region_rollups.values().map(|r| r.runner_counts.total).sum();
+        let allocators_surplus = record_allocators
+            .saturating_sub(api_allocators)
+            .min(alloc_summary.total);
+        let runners_surplus = record_runners.saturating_sub(api_runners).min(runner_summary.total);
+        alloc_summary.total = allocators_surplus;
+        alloc_summary.healthy_count = alloc_summary.healthy_count.min(allocators_surplus);
+        alloc_summary.connected_count = alloc_summary.connected_count.min(allocators_surplus);
+        alloc_summary.disconnected_count = alloc_summary.disconnected_count.min(allocators_surplus);
+        alloc_summary.in_maintenance_count = alloc_summary.in_maintenance_count.min(allocators_surplus);
+        runner_summary.total = runners_surplus;
+        runner_summary.healthy_count = runner_summary.healthy_count.min(runners_surplus);
+        runner_summary.connected_count = runner_summary.connected_count.min(runners_surplus);
+        if runners_surplus == 0 {
+            runner_summary.containers_count = 0;
+        }
+    }
+
     let proxies = region.and_then(|r| r.proxies.as_ref()).map(|p| ProxiesSummary {
         healthy: p.healthy,
         count: p.proxies_count.unwrap_or(0),
@@ -294,6 +335,7 @@ fn platform_doc(
     ];
     let overall_healthy = health_flags.iter().flatten().copied().reduce(|acc, h| acc && h);
 
+    let has_allocator_records = rollup.allocator_counts.total > 0;
     let pm = &rollup.memory;
     let zones_count = region
         .and_then(|r| r.allocators.as_ref())
@@ -321,7 +363,7 @@ fn platform_doc(
                 deployments: TotalSummary {
                     total: rollup.total_deployments,
                 },
-                capacity: PlatformCapacitySummary {
+                capacity: has_allocator_records.then(|| PlatformCapacitySummary {
                     memory: MemoryCapacitySummary {
                         total_mb: pm.total_mb,
                         used_mb: pm.used_mb,
@@ -341,28 +383,28 @@ fn platform_doc(
                     },
                     available_cpus: rollup.total_available_cpus,
                     allocated_cpus: rollup.total_allocated_cpus,
-                },
+                }),
                 memory_imbalance: MemoryImbalanceSummary {
                     min_used_pct: pm.min_allocator_used_pct,
                     max_used_pct: pm.max_allocator_used_pct,
                     spread_pct: pm.spread_pct,
                     zone_spread_pct: pm.zone_spread_pct,
                 },
-                utilization: PlatformUtilizationSummary {
+                utilization: has_allocator_records.then_some(PlatformUtilizationSummary {
                     over_consumed_allocators: pm.over_consumed_allocators,
                     under_consumed_allocators: pm.under_consumed_allocators,
                     normal_allocators: pm.normal_allocators,
                     unknown_allocators: pm.unknown_allocators,
                     over_threshold_pct: lookups.thresholds.over_pct,
                     under_threshold_pct: lookups.thresholds.under_pct,
-                },
+                }),
             },
             region: IdRef { id: region_id },
             version: platform.and_then(|p| p.version.clone()),
             phone_home_enabled: platform.and_then(|p| p.phone_home_enabled),
             eula_accepted: platform.and_then(|p| p.eula_accepted),
         },
-        memory_used_pct: pm.used_pct,
+        memory_used_pct: has_allocator_records.then_some(pm.used_pct).flatten(),
     }
 }
 
@@ -383,15 +425,15 @@ impl DocumentExporter<EceLookups, EceMetadata> for PlatformSummary<'_> {
                         if normalized_region_id(region.region_id.as_deref()) == UNKNOWN_REGION_ID {
                             emitted_unknown = true;
                         }
-                        metadata.document(PLATFORM_STREAM, platform_doc(Some(resp), Some(region), lookups))
+                        metadata.document(PLATFORM_STREAM, platform_doc(Some(resp), Some(region), lookups, false))
                     })
                     .collect();
                 if !emitted_unknown && lookups.has_unknown_region_resources() {
-                    out.push(metadata.document(PLATFORM_STREAM, platform_doc(Some(resp), None, lookups)));
+                    out.push(metadata.document(PLATFORM_STREAM, platform_doc(Some(resp), None, lookups, true)));
                 }
                 out
             }
-            other => vec![metadata.document(PLATFORM_STREAM, platform_doc(other, None, lookups))],
+            other => vec![metadata.document(PLATFORM_STREAM, platform_doc(other, None, lookups, false))],
         };
         send(exporter, PLATFORM_STREAM, docs).await
     }
@@ -511,25 +553,29 @@ mod tests {
         );
         assert!(!lookups.has_unknown_region_resources());
 
-        let doc1 = platform_doc(Some(&platform), Some(&platform.regions[0]), &lookups);
-        let doc2 = platform_doc(Some(&platform), Some(&platform.regions[1]), &lookups);
+        let doc1 = platform_doc(Some(&platform), Some(&platform.regions[0]), &lookups, false);
+        let doc2 = platform_doc(Some(&platform), Some(&platform.regions[1]), &lookups, false);
 
         assert_eq!(doc1.ece.region.id, "region-1");
         assert_eq!(doc2.ece.region.id, "region-2");
         assert_eq!(
-            doc1.ece.platform.capacity.memory.total_mb + doc2.ece.platform.capacity.memory.total_mb,
+            doc1.ece.platform.capacity.as_ref().unwrap().memory.total_mb
+                + doc2.ece.platform.capacity.as_ref().unwrap().memory.total_mb,
             48000
         );
         assert_eq!(
-            doc1.ece.platform.capacity.memory.used_mb + doc2.ece.platform.capacity.memory.used_mb,
+            doc1.ece.platform.capacity.as_ref().unwrap().memory.used_mb
+                + doc2.ece.platform.capacity.as_ref().unwrap().memory.used_mb,
             27600
         );
         assert_eq!(
-            doc1.ece.platform.capacity.storage.total_mb + doc2.ece.platform.capacity.storage.total_mb,
+            doc1.ece.platform.capacity.as_ref().unwrap().storage.total_mb
+                + doc2.ece.platform.capacity.as_ref().unwrap().storage.total_mb,
             300000
         );
         assert_eq!(
-            doc1.ece.platform.capacity.available_cpus + doc2.ece.platform.capacity.available_cpus,
+            doc1.ece.platform.capacity.as_ref().unwrap().available_cpus
+                + doc2.ece.platform.capacity.as_ref().unwrap().available_cpus,
             24.0
         );
         assert_eq!(doc1.ece.platform.instances.total + doc2.ece.platform.instances.total, 3);
@@ -539,9 +585,81 @@ mod tests {
         );
         assert_eq!(doc1.memory_used_pct, Some(80.0));
         assert_eq!(doc2.memory_used_pct, Some(12.5));
-        assert_eq!(doc1.ece.platform.utilization.over_consumed_allocators, 1);
-        assert_eq!(doc1.ece.platform.utilization.under_consumed_allocators, 0);
-        assert_eq!(doc2.ece.platform.utilization.over_consumed_allocators, 0);
-        assert_eq!(doc2.ece.platform.utilization.under_consumed_allocators, 1);
+        assert_eq!(
+            doc1.ece.platform.utilization.as_ref().unwrap().over_consumed_allocators,
+            1
+        );
+        assert_eq!(
+            doc1.ece
+                .platform
+                .utilization
+                .as_ref()
+                .unwrap()
+                .under_consumed_allocators,
+            0
+        );
+        assert_eq!(
+            doc2.ece.platform.utilization.as_ref().unwrap().over_consumed_allocators,
+            0
+        );
+        assert_eq!(
+            doc2.ece
+                .platform
+                .utilization
+                .as_ref()
+                .unwrap()
+                .under_consumed_allocators,
+            1
+        );
+    }
+
+    #[test]
+    fn platform_without_allocator_snapshot_omits_capacity_instead_of_zeros() {
+        let platform = PlatformResponse {
+            platform_id: Some("ece-prod".to_string()),
+            regions: vec![PlatformRegion {
+                region_id: Some("region-1".to_string()),
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        let lookups = EceLookups::build(Some(&platform), &[], &[], &[], &[], UtilizationThresholds::default());
+        let doc = platform_doc(Some(&platform), Some(&platform.regions[0]), &lookups, false);
+        assert!(doc.ece.platform.capacity.is_none());
+        assert!(doc.ece.platform.utilization.is_none());
+        assert_eq!(doc.memory_used_pct, None);
+        let json = serde_json::to_value(&doc).unwrap();
+        assert!(json["ece"]["platform"].get("capacity").is_none());
+    }
+
+    #[test]
+    fn synthesized_unknown_region_doc_does_not_double_count_inventory() {
+        let platform = PlatformResponse {
+            platform_id: Some("ece-prod".to_string()),
+            regions: vec![PlatformRegion {
+                region_id: Some("region-1".to_string()),
+                allocators: Some(RegionAllocators {
+                    healthy: Some(true),
+                    zone_summaries: vec![ZoneSummary {
+                        zone_id: Some("zone-1".to_string()),
+                        total_allocators: Some(2),
+                        ..Default::default()
+                    }],
+                }),
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        let regional = platform_doc(
+            Some(&platform),
+            Some(&platform.regions[0]),
+            &EceLookups::build(Some(&platform), &[], &[], &[], &[], UtilizationThresholds::default()),
+            false,
+        );
+        let lookups = EceLookups::build(Some(&platform), &[], &[], &[], &[], UtilizationThresholds::default());
+        let unknown = platform_doc(Some(&platform), None, &lookups, true);
+        assert_eq!(regional.ece.platform.allocators.total, 2);
+        assert_eq!(unknown.ece.platform.allocators.total, 0);
+        assert_eq!(unknown.ece.platform.runners.total, 0);
     }
 }

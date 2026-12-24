@@ -829,12 +829,17 @@ impl EceBundle<Discovered> {
             platform_status.found = true;
         }
         // Enrichment files are optional when missing, but parse errors must surface.
-        platform_status.errors.extend(dep_status.errors);
+        // Deployment and instance-configuration parse errors affect every stream that consumes them.
+        platform_status.errors.extend(dep_status.errors.iter().cloned());
+        platform_status.errors.extend(cfg_status.errors.iter().cloned());
         let mut instances_status = alloc_status.clone();
-        instances_status.errors.extend(cfg_status.errors);
+        instances_status.errors.extend(dep_status.errors);
+        instances_status.errors.extend(cfg_status.errors.iter().cloned());
+        let mut capacity_status = alloc_status.clone();
+        capacity_status.errors.extend(cfg_status.errors);
         status.insert(KEY_PLATFORM, platform_status);
         status.insert(KEY_ALLOCATOR_HARDWARE, alloc_status.clone());
-        status.insert(KEY_ALLOCATOR_CAPACITY, alloc_status);
+        status.insert(KEY_ALLOCATOR_CAPACITY, capacity_status);
         status.insert(KEY_INSTANCES, instances_status);
         status.insert(KEY_RUNNERS, runner_status);
 

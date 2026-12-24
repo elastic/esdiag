@@ -61,7 +61,7 @@ impl EceCollector {
 
             tracing::debug!("Resolved ECE APIs for collection: {:?}", apis);
             // Probe /api/v1/platform first so authentication (401) or TLS errors fail fast.
-            let _ = self.receiver.source_context().await?;
+            self.probe_with_retry().await?;
 
             let mut result = CollectionResult {
                 path: self.exporter.to_string(),
@@ -148,6 +148,30 @@ impl EceCollector {
             (Ok(_), Err(finalize_err)) => Err(finalize_err),
             (Err(err), Err(finalize_err)) => Err(err).wrap_err(format!("Failed to finalize archive: {}", finalize_err)),
         }
+    }
+
+    /// Probe `/api/v1/platform` with the same transient-error policy as the data APIs.
+    /// Authentication and redirect failures still abort immediately.
+    async fn probe_with_retry(&self) -> Result<()> {
+        let max_attempts = 5;
+        let mut delay = Duration::from_secs(2);
+        for attempt in 1..=max_attempts {
+            match self.receiver.source_context().await {
+                Ok(_) => return Ok(()),
+                Err(e) if attempt < max_attempts && !is_fatal_ece_error(&e) && should_retry_ece_error(&e) => {
+                    tracing::warn!(
+                        "ECE version probe attempt {} failed: {}. Retrying in {:?}...",
+                        attempt,
+                        sanitize_ece_error_body(&e.to_string()),
+                        delay
+                    );
+                    tokio::time::sleep(delay).await;
+                    delay = std::cmp::min(delay * 2, Duration::from_secs(60));
+                }
+                Err(e) => return Err(e),
+            }
+        }
+        unreachable!("probe loop always returns")
     }
 
     async fn save_api_with_retry(&self, api: &str) -> Result<ApiCollectOutcome> {

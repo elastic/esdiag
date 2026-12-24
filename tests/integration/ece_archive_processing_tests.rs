@@ -995,6 +995,13 @@ fn ece_dashboards_store_a_time_range_and_pin_by_diagnostic() {
                 .any(|c| c["explicitInput"]["fieldName"] == "diagnostic.id"),
             "{name} must offer a diagnostic.id control"
         );
+        assert!(
+            controls.values().all(|c| !matches!(
+                c["explicitInput"]["fieldName"].as_str(),
+                Some("ece.zone.id" | "ece.allocator.id" | "utilization.status")
+            )),
+            "{name} must not offer controls that blank platform-summary panels"
+        );
     }
     let list = fs::read_to_string(dir.join("Diagnostic List.json")).expect("diagnostic list");
     assert!(

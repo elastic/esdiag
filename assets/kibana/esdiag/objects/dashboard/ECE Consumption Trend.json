@@ -27,40 +27,6 @@
           "type": "optionsListControl",
           "width": "medium"
         },
-        "c2": {
-          "explicitInput": {
-            "dataViewId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
-            "fieldName": "ece.zone.id",
-            "searchTechnique": "prefix",
-            "selectedOptions": [],
-            "sort": {
-              "by": "_count",
-              "direction": "desc"
-            },
-            "title": "ece.zone.id"
-          },
-          "grow": true,
-          "order": 1,
-          "type": "optionsListControl",
-          "width": "medium"
-        },
-        "c3": {
-          "explicitInput": {
-            "dataViewId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
-            "fieldName": "ece.allocator.id",
-            "searchTechnique": "prefix",
-            "selectedOptions": [],
-            "sort": {
-              "by": "_count",
-              "direction": "desc"
-            },
-            "title": "ece.allocator.id"
-          },
-          "grow": true,
-          "order": 2,
-          "type": "optionsListControl",
-          "width": "medium"
-        },
         "c4": {
           "explicitInput": {
             "dataViewId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
@@ -74,7 +40,7 @@
             "title": "diagnostic.id"
           },
           "grow": true,
-          "order": 3,
+          "order": 1,
           "type": "optionsListControl",
           "width": "medium"
         }
