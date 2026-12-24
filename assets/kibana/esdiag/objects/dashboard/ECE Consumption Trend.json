@@ -1,0 +1,1193 @@
+{
+  "attributes": {
+    "controlGroupInput": {
+      "chainingSystem": "HIERARCHICAL",
+      "controlStyle": "oneLine",
+      "ignoreParentSettingsJSON": {
+        "ignoreFilters": false,
+        "ignoreQuery": false,
+        "ignoreTimerange": false,
+        "ignoreValidations": false
+      },
+      "panelsJSON": {
+        "c1": {
+          "explicitInput": {
+            "dataViewId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+            "fieldName": "ece.platform.id",
+            "searchTechnique": "prefix",
+            "selectedOptions": [],
+            "sort": {
+              "by": "_count",
+              "direction": "desc"
+            },
+            "title": "ece.platform.id"
+          },
+          "grow": true,
+          "order": 0,
+          "type": "optionsListControl",
+          "width": "medium"
+        },
+        "c4": {
+          "explicitInput": {
+            "dataViewId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+            "fieldName": "diagnostic.id",
+            "searchTechnique": "prefix",
+            "selectedOptions": [],
+            "sort": {
+              "by": "_count",
+              "direction": "desc"
+            },
+            "title": "diagnostic.id"
+          },
+          "grow": true,
+          "order": 1,
+          "type": "optionsListControl",
+          "width": "medium"
+        }
+      },
+      "showApplySelections": false
+    },
+    "description": "ECE memory consumption, committed storage quota, and CPU quota-share trends across diagnostic collection dates, plus instance placement.",
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": {
+        "filter": [],
+        "query": {
+          "language": "kuery",
+          "query": ""
+        }
+      }
+    },
+    "optionsJSON": {
+      "autoApplyFilters": true,
+      "hidePanelBorders": false,
+      "hidePanelTitles": false,
+      "syncColors": false,
+      "syncCursor": true,
+      "syncTooltips": false,
+      "useMargins": true
+    },
+    "panelsJSON": [
+      {
+        "embeddableConfig": {},
+        "gridData": {
+          "h": 3,
+          "i": "ece-ct-links",
+          "w": 48,
+          "x": 0,
+          "y": 0
+        },
+        "panelIndex": "ece-ct-links",
+        "type": "links"
+      },
+      {
+        "embeddableConfig": {
+          "savedVis": {
+            "data": {
+              "aggs": [],
+              "searchSource": {
+                "filter": [],
+                "query": {
+                  "language": "kuery",
+                  "query": ""
+                }
+              }
+            },
+            "description": "",
+            "id": "",
+            "params": {
+              "fontSize": 12,
+              "markdown": "### ECE Consumption Trend\nCompare memory consumption, committed storage quota, and CPU quota share over time across multiple bundles from the same `ece.platform.id`. Each point plots `@timestamp` (`diagnostic.collection_date`). CPU allocation (`cpu_used_pct`, `cpu.allocated_cpus`) is a quota-share estimate (`sum(node_memory) / capacity.memory.total`), not measured CPU utilisation; storage quota committed (`storage_quota_committed_pct`, `storage.quota_committed_mb`) is an estimated disk quota from `storage_multiplier * node_memory` (can exceed 100% when disk quotas are overcommitted relative to physical disk) and is not physical disk usage.",
+              "openLinksInNewTab": false
+            },
+            "title": "",
+            "type": "markdown",
+            "uiState": {}
+          }
+        },
+        "gridData": {
+          "h": 4,
+          "i": "ece-ct-intro",
+          "w": 48,
+          "x": 0,
+          "y": 3
+        },
+        "panelIndex": "ece-ct-intro",
+        "type": "legacy_vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                "name": "indexpattern-datasource-layer-ece-ct-pct-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                  "layers": {
+                    "ece-ct-pct-layer": {
+                      "columnOrder": [
+                        "col-pct",
+                        "col-pctX0",
+                        "col-pctX1",
+                        "col-pctX2"
+                      ],
+                      "columns": {
+                        "col-pct": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Platform Memory Used (%)",
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.capacity.memory.used_bytes) / sum(ece.platform.capacity.memory.total_bytes) * 100",
+                            "isFormulaBroken": false
+                          },
+                          "references": [
+                            "col-pctX2"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-pctX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Platform Memory Used (%)",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.capacity.memory.used_bytes"
+                        },
+                        "col-pctX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Platform Memory Used (%)",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.capacity.memory.total_bytes"
+                        },
+                        "col-pctX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Platform Memory Used (%)",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "multiply",
+                              "args": [
+                                {
+                                  "type": "function",
+                                  "name": "divide",
+                                  "args": [
+                                    "col-pctX0",
+                                    "col-pctX1"
+                                  ],
+                                  "location": {
+                                    "min": 0,
+                                    "max": 0
+                                  },
+                                  "text": ""
+                                },
+                                100
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 98
+                              },
+                              "text": "sum(ece.platform.capacity.memory.used_bytes) / sum(ece.platform.capacity.memory.total_bytes) * 100"
+                            }
+                          },
+                          "references": [
+                            "col-pctX0",
+                            "col-pctX1"
+                          ],
+                          "scale": "ratio"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layerId": "ece-ct-pct-layer",
+                "layerType": "data",
+                "metricAccessor": "col-pct"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsMetric"
+          },
+          "hide_title": true,
+          "title": "Platform Memory Used (%)"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "ece-ct-pct",
+          "w": 12,
+          "x": 0,
+          "y": 7
+        },
+        "panelIndex": "ece-ct-pct",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                "name": "indexpattern-datasource-layer-ece-ct-used-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                  "layers": {
+                    "ece-ct-used-layer": {
+                      "columnOrder": [
+                        "col-used",
+                        "col-usedX0",
+                        "col-usedX1",
+                        "col-usedX2"
+                      ],
+                      "columns": {
+                        "col-used": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Latest Used Memory",
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.capacity.memory.used_bytes) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false,
+                            "format": {
+                              "id": "bytes",
+                              "params": {
+                                "decimals": 1
+                              }
+                            }
+                          },
+                          "references": [
+                            "col-usedX2"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-usedX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Latest Used Memory",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.capacity.memory.used_bytes"
+                        },
+                        "col-usedX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Latest Used Memory",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-usedX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Latest Used Memory",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-usedX0",
+                                "col-usedX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 74
+                              },
+                              "text": "sum(ece.platform.capacity.memory.used_bytes) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-usedX0",
+                            "col-usedX1"
+                          ],
+                          "scale": "ratio"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layerId": "ece-ct-used-layer",
+                "layerType": "data",
+                "metricAccessor": "col-used"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsMetric"
+          },
+          "hide_title": true,
+          "title": "Latest Used Memory"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "ece-ct-used",
+          "w": 12,
+          "x": 12,
+          "y": 7
+        },
+        "panelIndex": "ece-ct-used",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                "name": "indexpattern-datasource-layer-ece-ct-inst-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                  "layers": {
+                    "ece-ct-inst-layer": {
+                      "columnOrder": [
+                        "col-inst",
+                        "col-instX0",
+                        "col-instX1",
+                        "col-instX2"
+                      ],
+                      "columns": {
+                        "col-inst": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Total Instances",
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.instances.total) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false
+                          },
+                          "references": [
+                            "col-instX2"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-instX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Instances",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.instances.total"
+                        },
+                        "col-instX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Instances",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-instX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Instances",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-instX0",
+                                "col-instX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 63
+                              },
+                              "text": "sum(ece.platform.instances.total) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-instX0",
+                            "col-instX1"
+                          ],
+                          "scale": "ratio"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layerId": "ece-ct-inst-layer",
+                "layerType": "data",
+                "metricAccessor": "col-inst"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsMetric"
+          },
+          "hide_title": true,
+          "title": "Total Instances"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "ece-ct-inst",
+          "w": 12,
+          "x": 24,
+          "y": 7
+        },
+        "panelIndex": "ece-ct-inst",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                "name": "indexpattern-datasource-layer-ece-ct-dep-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                  "layers": {
+                    "ece-ct-dep-layer": {
+                      "columnOrder": [
+                        "col-dep",
+                        "col-depX0",
+                        "col-depX1",
+                        "col-depX2"
+                      ],
+                      "columns": {
+                        "col-dep": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Total Deployments",
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.deployments.total) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false
+                          },
+                          "references": [
+                            "col-depX2"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-depX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Deployments",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.deployments.total"
+                        },
+                        "col-depX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Deployments",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-depX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Deployments",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-depX0",
+                                "col-depX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 65
+                              },
+                              "text": "sum(ece.platform.deployments.total) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-depX0",
+                            "col-depX1"
+                          ],
+                          "scale": "ratio"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layerId": "ece-ct-dep-layer",
+                "layerType": "data",
+                "metricAccessor": "col-dep"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsMetric"
+          },
+          "hide_title": true,
+          "title": "Total Deployments"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "ece-ct-dep",
+          "w": 12,
+          "x": 36,
+          "y": 7
+        },
+        "panelIndex": "ece-ct-dep",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+                "name": "indexpattern-datasource-layer-ece-ct-mem-trend-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+                  "layers": {
+                    "ece-ct-mem-trend-layer": {
+                      "columnOrder": [
+                        "col-by",
+                        "col-x",
+                        "col-y"
+                      ],
+                      "columns": {
+                        "col-by": {
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Allocator",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 20
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.allocator.id"
+                        },
+                        "col-x": {
+                          "dataType": "date",
+                          "isBucketed": true,
+                          "label": "Collection Date",
+                          "operationType": "date_histogram",
+                          "params": {
+                            "dropPartials": false,
+                            "includeEmptyRows": false,
+                            "interval": "auto"
+                          },
+                          "scale": "interval",
+                          "sourceField": "@timestamp"
+                        },
+                        "col-y": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Memory Used (%)",
+                          "operationType": "average",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "memory_used_pct"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": "not utilization.status : \"unknown\""
+              },
+              "visualization": {
+                "layers": [
+                  {
+                    "accessors": [
+                      "col-y"
+                    ],
+                    "layerId": "ece-ct-mem-trend-layer",
+                    "layerType": "data",
+                    "seriesType": "line",
+                    "splitAccessor": "col-by",
+                    "xAccessor": "col-x"
+                  }
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "position": "right"
+                },
+                "preferredSeriesType": "line"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsXY"
+          },
+          "title": "Memory Used (%) Over Time by Allocator"
+        },
+        "gridData": {
+          "h": 14,
+          "i": "ece-ct-mem-trend",
+          "w": 24,
+          "x": 0,
+          "y": 12
+        },
+        "panelIndex": "ece-ct-mem-trend",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+                "name": "indexpattern-datasource-layer-ece-ct-stor-cpu-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+                  "layers": {
+                    "ece-ct-stor-cpu-layer": {
+                      "columnOrder": [
+                        "col-x",
+                        "col-stor-used",
+                        "col-cpu-alloc"
+                      ],
+                      "columns": {
+                        "col-x": {
+                          "dataType": "date",
+                          "isBucketed": true,
+                          "label": "Collection Date",
+                          "operationType": "date_histogram",
+                          "params": {
+                            "dropPartials": false,
+                            "includeEmptyRows": false,
+                            "interval": "auto"
+                          },
+                          "scale": "interval",
+                          "sourceField": "@timestamp"
+                        },
+                        "col-stor-used": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Storage quota committed (%, est.)",
+                          "operationType": "average",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "storage_quota_committed_pct"
+                        },
+                        "col-cpu-alloc": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "CPU Quota Share (%, est.)",
+                          "operationType": "average",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "cpu_used_pct"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layers": [
+                  {
+                    "accessors": [
+                      "col-stor-used",
+                      "col-cpu-alloc"
+                    ],
+                    "layerId": "ece-ct-stor-cpu-layer",
+                    "layerType": "data",
+                    "seriesType": "line",
+                    "xAccessor": "col-x"
+                  }
+                ],
+                "legend": {
+                  "isVisible": true,
+                  "position": "right"
+                },
+                "preferredSeriesType": "line"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsXY"
+          },
+          "title": "Storage Quota Committed & CPU Quota Share (%, est.) Over Time"
+        },
+        "gridData": {
+          "h": 14,
+          "i": "ece-ct-stor-cpu",
+          "w": 24,
+          "x": 24,
+          "y": 12
+        },
+        "panelIndex": "ece-ct-stor-cpu",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000004",
+                "name": "indexpattern-datasource-layer-ece-ct-inst-tbl-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000004",
+                  "layers": {
+                    "ece-ct-inst-tbl-layer": {
+                      "columnOrder": [
+                        "col-diag",
+                        "col-dep",
+                        "col-cname",
+                        "col-ctype",
+                        "col-z",
+                        "col-a",
+                        "col-mem"
+                      ],
+                      "columns": {
+                        "col-dep": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Deployment ID",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 100
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.deployment.id"
+                        },
+                        "col-cname": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Cluster",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 100
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.cluster.name"
+                        },
+                        "col-ctype": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Type",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 20
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.cluster.type"
+                        },
+                        "col-z": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Zone",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.zone.id"
+                        },
+                        "col-a": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Allocator",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 100
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.allocator.id"
+                        },
+                        "col-mem": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Memory (MB)",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "instance.memory_mb"
+                        },
+                        "col-diag": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "diagnostic.id",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 100
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "diagnostic.id"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000004",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "columns": [
+                  {
+                    "columnId": "col-diag",
+                    "isTransposed": false
+                  },
+                  {
+                    "columnId": "col-dep"
+                  },
+                  {
+                    "columnId": "col-cname"
+                  },
+                  {
+                    "columnId": "col-ctype"
+                  },
+                  {
+                    "columnId": "col-z"
+                  },
+                  {
+                    "columnId": "col-a"
+                  },
+                  {
+                    "columnId": "col-mem"
+                  }
+                ],
+                "layerId": "ece-ct-inst-tbl-layer",
+                "layerType": "data"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsDatatable"
+          },
+          "title": "Instance Placement & Memory Consumption"
+        },
+        "gridData": {
+          "h": 14,
+          "i": "ece-ct-inst-tbl",
+          "w": 48,
+          "x": 0,
+          "y": 26
+        },
+        "panelIndex": "ece-ct-inst-tbl",
+        "type": "vis"
+      }
+    ],
+    "timeFrom": "now-90d/d",
+    "timeRestore": true,
+    "timeTo": "now",
+    "title": "ECE Consumption Trend"
+  },
+  "coreMigrationVersion": "8.8.0",
+  "id": "ece-consumption-trend",
+  "references": [
+    {
+      "id": "11ffb732-bed1-4aa4-8867-189e74792cdd",
+      "name": "tag-ref-11ffb732-bed1-4aa4-8867-189e74792cdd",
+      "type": "tag"
+    },
+    {
+      "id": "5e05b9ee-3e49-4efd-8a16-94de208ebb83",
+      "name": "tag-ref-5e05b9ee-3e49-4efd-8a16-94de208ebb83",
+      "type": "tag"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-200000000001",
+      "name": "ece-ct-links:savedObjectRef",
+      "type": "links"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+      "name": "ece-ct-pct:indexpattern-datasource-layer-ece-ct-pct-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+      "name": "ece-ct-used:indexpattern-datasource-layer-ece-ct-used-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+      "name": "ece-ct-inst:indexpattern-datasource-layer-ece-ct-inst-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+      "name": "ece-ct-dep:indexpattern-datasource-layer-ece-ct-dep-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-ct-mem-trend:indexpattern-datasource-layer-ece-ct-mem-trend-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "ece-ct-stor-cpu:indexpattern-datasource-layer-ece-ct-stor-cpu-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000004",
+      "name": "ece-ct-inst-tbl:indexpattern-datasource-layer-ece-ct-inst-tbl-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "c1:optionsListDataView",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "c2:optionsListDataView",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000003",
+      "name": "c3:optionsListDataView",
+      "type": "index-pattern"
+    }
+  ],
+  "type": "dashboard",
+  "typeMigrationVersion": "10.3.0"
+}

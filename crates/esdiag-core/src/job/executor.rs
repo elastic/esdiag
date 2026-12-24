@@ -699,11 +699,11 @@ fn record_blocked_outputs(context: &ExecutionContext, job: &Job, outcome: &mut E
     }
 }
 
-/// Live Kibana receivers return one response per API; page and space
-/// enumeration only happens in the Kibana collector, so processing must read
-/// a collected bundle.
+/// Live Kibana and ECE receivers collect into a bundle before processing:
+/// Kibana needs page/space enumeration and ECE processes multi-file platform
+/// snapshots from a collected bundle.
 fn requires_staged_collection(application: Option<&Application>) -> bool {
-    matches!(application, Some(Application::Kibana))
+    matches!(application, Some(Application::Kibana | Application::Ece))
 }
 
 fn collect_diagnostic_type(input: &Input) -> &str {
@@ -810,8 +810,9 @@ mod tests {
     impl std::error::Error for SourceError {}
 
     #[test]
-    fn only_kibana_collection_is_staged_before_processing() {
+    fn only_kibana_and_ece_collection_are_staged_before_processing() {
         assert!(requires_staged_collection(Some(&Application::Kibana)));
+        assert!(requires_staged_collection(Some(&Application::Ece)));
         assert!(!requires_staged_collection(Some(&Application::Elasticsearch)));
         assert!(!requires_staged_collection(Some(&Application::Logstash)));
         assert!(!requires_staged_collection(None));

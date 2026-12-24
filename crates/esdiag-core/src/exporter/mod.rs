@@ -510,14 +510,17 @@ fn kibana_base_url_for_output(viewer: &KnownHost) -> Option<String> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum KibanaLinkTarget {
     ClusterReport,
+    EcePlatform,
     EckPlatform,
 }
 
 impl KibanaLinkTarget {
-    /// ECK parent bundles (platform-only) open the ECK dashboard; every
-    /// application diagnostic, including ECK children, opens the Cluster Report.
+    /// Platform-only ECE and ECK bundles open their respective platform
+    /// dashboards; every application diagnostic, including children, opens the
+    /// Cluster Report.
     pub fn for_diagnostic(platform: Platform, application: Option<Application>) -> Self {
         match (platform, application) {
+            (Platform::ECE, None) => Self::EcePlatform,
             (Platform::ECK, None) => Self::EckPlatform,
             _ => Self::ClusterReport,
         }
@@ -526,6 +529,7 @@ impl KibanaLinkTarget {
     fn dashboard_id(self) -> &'static str {
         match self {
             Self::ClusterReport => "elasticsearch-cluster-report",
+            Self::EcePlatform => "ece-hardware-overview",
             Self::EckPlatform => "eck-platform-overview",
         }
     }
@@ -533,6 +537,7 @@ impl KibanaLinkTarget {
     fn data_view_id(self) -> &'static str {
         match self {
             Self::ClusterReport => "4319ebc4-df81-4b18-b8bd-6aaa55a1fd13",
+            Self::EcePlatform => "a9c4e120-7b1a-5d2e-9f01-100000000003",
             Self::EckPlatform => "cab5c85e-e296-56a8-a8db-ae3af0d095f3",
         }
     }
@@ -540,6 +545,7 @@ impl KibanaLinkTarget {
     fn dashboard_name(self) -> &'static str {
         match self {
             Self::ClusterReport => "Cluster Report",
+            Self::EcePlatform => "ECE Hardware Overview",
             Self::EckPlatform => "ECK Platform Overview",
         }
     }
@@ -547,6 +553,7 @@ impl KibanaLinkTarget {
     fn data_view_name(self) -> &'static str {
         match self {
             Self::ClusterReport => "Node Settings",
+            Self::EcePlatform => "ECE Allocator Capacity",
             Self::EckPlatform => "ECK Resources",
         }
     }
@@ -675,6 +682,14 @@ mod tests {
     #[test]
     fn eck_parents_link_to_the_eck_dashboard_and_children_to_the_cluster_report() {
         assert_eq!(
+            KibanaLinkTarget::for_diagnostic(Platform::ECE, None),
+            KibanaLinkTarget::EcePlatform
+        );
+        assert_eq!(
+            KibanaLinkTarget::for_diagnostic(Platform::ECE, Some(Application::Elasticsearch)),
+            KibanaLinkTarget::ClusterReport
+        );
+        assert_eq!(
             KibanaLinkTarget::for_diagnostic(Platform::ECK, None),
             KibanaLinkTarget::EckPlatform
         );
@@ -693,7 +708,11 @@ mod tests {
         let objects = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join(env!("ESDIAG_ASSETS_DIR"))
             .join("kibana/esdiag/objects");
-        for target in [KibanaLinkTarget::ClusterReport, KibanaLinkTarget::EckPlatform] {
+        for target in [
+            KibanaLinkTarget::ClusterReport,
+            KibanaLinkTarget::EcePlatform,
+            KibanaLinkTarget::EckPlatform,
+        ] {
             for (dir, id) in [
                 ("dashboard", target.dashboard_id()),
                 ("index-pattern", target.data_view_id()),

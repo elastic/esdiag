@@ -346,19 +346,27 @@ fn resolve_same_name_host_secret_auth(
 }
 
 fn host_connection_uses_receiver(uri: &Uri) -> bool {
-    matches!(uri, Uri::ElasticCloudAdmin(_) | Uri::ElasticGovCloudAdmin(_))
+    match uri {
+        Uri::ElasticCloudAdmin(_) | Uri::ElasticGovCloudAdmin(_) => true,
+        Uri::KnownHost(host) => host.app() == Some(Application::Ece),
+        _ => false,
+    }
 }
 
 async fn validate_host_connection(name: &str, uri: Uri) -> Result<String> {
     if host_connection_uses_receiver(&uri) {
+        let label = match &uri {
+            Uri::KnownHost(host) if host.app() == Some(Application::Ece) => "ECE Admin API",
+            _ => "Elastic Cloud Admin proxy",
+        };
         let receiver = Receiver::try_from(uri)?;
         if receiver.is_connected().await {
-            let summary = format!("Host {name}: connected to Elastic Cloud Admin proxy");
+            let summary = format!("Host {name}: connected to {label}");
             tracing::info!("{summary}");
             return Ok(summary);
         }
 
-        tracing::error!("Host connection: FAILED ❌ Elastic Cloud Admin proxy connection failed");
+        tracing::error!("Host connection: FAILED ❌ {label} connection failed");
         tracing::warn!("Check your URL, certificates, and secret credentials!");
         return Err(eyre!("Host connection failed"));
     }

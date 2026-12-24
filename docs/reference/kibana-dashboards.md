@@ -168,3 +168,61 @@ node dashboards. `node.match` records how ESDiag found them:
 | `hostname` | The SAR hostname equals a node's host, name, or HTTP publish host, or matches one of them unambiguously by short name. |
 | `manifest_host` | The bundle manifest's collection target equals a node's host, IP, or HTTP publish host. |
 | `none` | No evidence. `node.id` and `node.name` are omitted. |
+
+## ECE Platform
+
+Data views: `ECE Platform Summary` (`metrics-ece.platform-esdiag`),
+`ECE Allocator Hardware` (`metrics-ece.allocator.hardware-esdiag`),
+`ECE Allocator Capacity` (`metrics-ece.allocator.capacity-esdiag`),
+`ECE Instances` (`metrics-ece.instance-esdiag`), and
+`ECE Runners` (`metrics-ece.runner-esdiag`).
+
+Four dashboards connected by the shared `ECE Overviews` links panel cover
+processed ECE Admin API v1 platform snapshots. Every ECE dashboard has a `diagnostic.id` control, and clicking a
+`diagnostic.id` in the **Diagnostic List** offers an **ECE Hardware Overview**
+drilldown that pins that diagnostic; the `ECE Overviews` links carry the filter
+to the other dashboards. Platform summaries are stored per region, so platform-wide
+tiles sum the regions of each diagnostic and, when several diagnostics are selected,
+show the per-diagnostic average rather than adding snapshots together. The dashboards deliberately have no zone, allocator or status controls: Kibana applies a control to every panel, which would blank the platform-summary tiles (they carry no zone). Use the per-allocator tables or Discover to drill into a zone. Zone and
+placement tables are split by `diagnostic.id`, so one snapshot is never counted twice.
+Dashboards store a 7-day time range (90 days for
+Consumption Trend), so widen the time picker for older bundles. Filter
+by `ece.platform.id` across a time range to consolidate and compare multiple
+bundles from the same platform over time (`@timestamp` =
+`diagnostic.collection_date`).
+
+- **ECE Hardware Overview** (`ece-hardware-overview`): ECE version, total
+  allocators, memory, storage, available CPUs, runners, zone hardware totals,
+  per-allocator hardware inventory, and runner inventory.
+- **ECE Consumption Trend** (`ece-consumption-trend`): platform memory usage,
+  total instances and deployments, memory used percentage over time by
+  allocator, committed storage quota (`storage_quota_committed_pct`, estimated
+  from `storage_multiplier * node_memory`; can exceed 100% when disk quotas are
+  overcommitted relative to physical disk and is not physical disk usage) and
+  quota-share CPU allocation trends (`cpu_used_pct` is an estimated quota share
+  derived from instance memory share rather than measured CPU utilisation), and
+  instance placement by deployment, cluster, zone, and allocator.
+- **ECE Memory Pressure** (`ece-memory-pressure`): peak and lowest allocator
+  memory usage, platform imbalance spread (`max - min`), available platform
+  memory, stacked used vs available memory per allocator, allocator imbalance
+  against platform mean (`pressure.imbalance_vs_platform_pct`), and per-allocator
+  pressure detail.
+- **ECE Over-Under Utilisation** (`ece-over-under-utilisation`): over- and
+  under-consumed allocator counts, configured threshold tiles,
+  over/normal/under/unknown allocator counts over time, and flagged
+  over-consumed and under-consumed allocator tables.
+
+### Configurable ECE utilization thresholds
+
+At processing time, `ESDIAG_ECE_MEMORY_OVER_PCT` (default `80`) and
+`ESDIAG_ECE_MEMORY_UNDER_PCT` (default `20`) control `utilization.status`
+(`over` | `normal` | `under` | `unknown`), `utilization.over_consumed`, and
+`utilization.under_consumed`. Allocators with zero or missing memory capacity
+(such as disconnected allocators) receive `utilization.status` = `unknown`,
+omit `memory_used_pct` and allocator imbalance deltas, and are excluded from
+min/max/spread and over/under counters. Each capacity document records the
+thresholds used (`utilization.over_threshold_pct`,
+`utilization.under_threshold_pct`). To evaluate different thresholds
+interactively in Kibana without reprocessing, filter directly on
+`memory_used_pct` in the KQL bar (for example `memory_used_pct >= 75` or
+`memory_used_pct < 25`).

@@ -50,3 +50,38 @@ without a processor must carry its own, never the shared unsupported-bundle mess
   a potential capability, not current scope.
 - The collection definition / registry (ADR-0005) only ever describes API sources for
   the three API-collectable products.
+
+## Amendment (2026-12-23): ECE Admin API v1 is API-collectable via `Collect`
+
+Elastic Cloud Enterprise (ECE) exposes a read-only Admin API v1 (`/api/v1/platform`,
+`/api/v1/platform/infrastructure/allocators`,
+`/api/v1/platform/infrastructure/runners`, `/api/v1/deployments`, and
+`/api/v1/platform/configuration/instances`) that does not require an in-cluster
+collector binary or Kubernetes API access. Requiring operators to script manual `curl`
+snapshots before `Load` creates friction and risks leaking allocator `settings` or
+credentials into ad-hoc bundles.
+
+**Decision:** Reclassify **ECE platform diagnostics only** as API-collectable via
+`Collect` (while remaining loadable via `Load` when supplied as an existing snapshot).
+**ECK (`Platform::ECK`), KubernetesPlatform (`Platform::KubernetesPlatform`), and
+Elastic Agent (`Application::Agent`) remain `Load`-only by design.**
+
+### Consequences
+
+- **`Collect` now applies to four live API targets:** Elasticsearch, Kibana, Logstash,
+  and ECE Admin API v1 (`Application::Ece`, `Receiver::Ece`, `Collector::Ece`).
+- **Collection registry (ADR-0005):** `assets/ece/sources.yml` defines the five ECE
+  Admin API v1 endpoints and their bundle output paths, including
+  `platform/configuration/instances.json`.
+- **Diagnostic classification (ADR-0001) is unchanged:** `Collector::Ece` writes a
+  bundle with `manifest.json` (`runner: "ece"`, `product: "ece"`,
+  `diagType: "ece-diagnostics"`) that round-trips directly into `Process` as
+  `platform: elastic-cloud-enterprise` with `application: None`, indexing into
+  `metrics-ece.*-esdiag`.
+- **Credential and secret hygiene:** `EceReceiver` marks `Authorization` headers
+  sensitive and redacts URL userinfo from logs/display output; `Collector::Ece` strips
+  `settings`, `external_links`, and secret/credential/token fields from JSON responses
+  before writing the bundle.
+- **Scope boundary preserved for Kubernetes and Agent:** ECK, KubernetesPlatform, and
+  Elastic Agent continue to reject live `Collect` as out of scope by design and enter
+  only via `Load`.

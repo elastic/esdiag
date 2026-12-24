@@ -1,0 +1,241 @@
+{
+  "zones": [
+    {
+      "zone_id": "zone-1",
+      "allocators": [
+        {
+          "status": {
+            "connected": true,
+            "healthy": true,
+            "health_checks": {
+              "is_docker_healthy": true,
+              "is_connected_to_zk": true,
+              "has_instances": true
+            },
+            "maintenance_mode": false
+          },
+          "allocator_id": "198.51.100.11",
+          "zone_id": "zone-1",
+          "host_ip": "198.51.100.11",
+          "public_hostname": "alloc-z1.example.test",
+          "capacity": {
+            "memory": {
+              "total": 26000,
+              "used": 22528
+            },
+            "storage": {
+              "total": 142250,
+              "used": 118000
+            },
+            "available_cpus": 8,
+            "additional_master_bonus": 2.0
+          },
+          "settings": {},
+          "instances": [
+            {
+              "cluster_type": "elasticsearch",
+              "cluster_id": "cls-alpha-0001",
+              "cluster_name": "search-prod",
+              "instance_name": "instance-0000000000",
+              "node_memory": 8192,
+              "healthy": true,
+              "cluster_healthy": true,
+              "instance_configuration_id": "data.default",
+              "moving": false,
+              "plans_info": { "pending": false, "version": "9.5.6", "zone_count": 2 },
+              "deployment_id": "dep-alpha-0001"
+            },
+            {
+              "cluster_type": "elasticsearch",
+              "cluster_id": "cls-alpha-0002",
+              "cluster_name": "security-prod",
+              "instance_name": "instance-0000000000",
+              "node_memory": 4096,
+              "healthy": true,
+              "cluster_healthy": true,
+              "instance_configuration_id": "data.default",
+              "moving": false,
+              "plans_info": { "pending": false, "version": "8.19.24", "zone_count": 1 },
+              "deployment_id": "dep-alpha-0002"
+            },
+            {
+              "cluster_type": "kibana",
+              "cluster_id": "cls-alpha-0003-kb",
+              "cluster_name": "logging-metrics",
+              "instance_name": "instance-0000000000",
+              "node_memory": 2048,
+              "healthy": true,
+              "cluster_healthy": true,
+              "instance_configuration_id": "kibana",
+              "moving": false,
+              "plans_info": { "pending": false, "version": "8.19.24", "zone_count": 1 },
+              "deployment_id": "dep-alpha-0003"
+            },
+            {
+              "cluster_type": "elasticsearch",
+              "cluster_id": "cls-alpha-0003-es",
+              "cluster_name": "logging-metrics",
+              "instance_name": "instance-0000000000",
+              "node_memory": 6144,
+              "healthy": true,
+              "cluster_healthy": true,
+              "instance_configuration_id": "data.default",
+              "moving": false,
+              "plans_info": { "pending": false, "version": "8.19.24", "zone_count": 1 },
+              "deployment_id": "dep-alpha-0003"
+            },
+            {
+              "cluster_type": "apm",
+              "cluster_id": "cls-alpha-0005-apm",
+              "cluster_name": "observability-apm",
+              "instance_name": "instance-0000000000",
+              "node_memory": 2048,
+              "healthy": true,
+              "cluster_healthy": true,
+              "instance_configuration_id": "apm",
+              "moving": true,
+              "plans_info": { "pending": true, "version": "9.5.6", "zone_count": 1 },
+              "deployment_id": "dep-alpha-0005"
+            }
+          ],
+          "metadata": [],
+          "build_info": { "commit_hash": "1111111111111111111111111111111111111111", "version": "4.2.2" },
+          "features": ["ssd", "elasticsearch", "kibana", "apm"],
+          "external_links": []
+        }
+      ]
+    },
+    {
+      "zone_id": "zone-2",
+      "allocators": [
+        {
+          "status": {
+            "connected": true,
+            "healthy": true,
+            "health_checks": {
+              "is_docker_healthy": true,
+              "is_connected_to_zk": true,
+              "has_instances": true
+            },
+            "maintenance_mode": false
+          },
+          "allocator_id": "198.51.100.12",
+          "zone_id": "zone-2",
+          "host_ip": "198.51.100.12",
+          "public_hostname": "alloc-z2.example.test",
+          "capacity": {
+            "memory": {
+              "total": 26000,
+              "used": 2048
+            },
+            "storage": {
+              "total": 142250,
+              "used": 16384
+            },
+            "available_cpus": 8,
+            "additional_master_bonus": 2.0
+          },
+          "settings": {},
+          "instances": [
+            {
+              "cluster_type": "elasticsearch",
+              "cluster_id": "cls-alpha-0001",
+              "cluster_name": "search-prod",
+              "instance_name": "instance-0000000001",
+              "node_memory": 2048,
+              "healthy": true,
+              "cluster_healthy": true,
+              "instance_configuration_id": "data.default",
+              "moving": false,
+              "plans_info": { "pending": false, "version": "9.5.6", "zone_count": 2 },
+              "deployment_id": "dep-alpha-0001"
+            }
+          ],
+          "metadata": [],
+          "build_info": { "commit_hash": "1111111111111111111111111111111111111111", "version": "4.2.2" },
+          "features": ["ssd", "elasticsearch", "kibana", "apm"],
+          "external_links": []
+        }
+      ]
+    },
+    {
+      "zone_id": "zone-3",
+      "allocators": [
+        {
+          "status": {
+            "connected": true,
+            "healthy": true,
+            "health_checks": {
+              "is_docker_healthy": true,
+              "is_connected_to_zk": true,
+              "has_instances": true
+            },
+            "maintenance_mode": false
+          },
+          "allocator_id": "198.51.100.13",
+          "zone_id": "zone-3",
+          "host_ip": "198.51.100.13",
+          "public_hostname": "alloc-z3.example.test",
+          "capacity": {
+            "memory": {
+              "total": 26000,
+              "used": 12288
+            },
+            "storage": {
+              "total": 142250,
+              "used": 65536
+            },
+            "available_cpus": 8,
+            "additional_master_bonus": 2.0
+          },
+          "settings": {},
+          "instances": [
+            {
+              "cluster_type": "elasticsearch",
+              "cluster_id": "cls-alpha-0004",
+              "cluster_name": "analytics-stage",
+              "instance_name": "instance-0000000001",
+              "node_memory": 2048,
+              "healthy": true,
+              "cluster_healthy": true,
+              "instance_configuration_id": "ml",
+              "moving": false,
+              "plans_info": { "pending": false, "version": "8.19.24", "zone_count": 1 },
+              "deployment_id": "dep-alpha-0004"
+            },
+            {
+              "cluster_type": "elasticsearch",
+              "cluster_id": "cls-alpha-0004",
+              "cluster_name": "analytics-stage",
+              "instance_name": "instance-0000000000",
+              "node_memory": 8192,
+              "healthy": true,
+              "cluster_healthy": true,
+              "instance_configuration_id": "data.default",
+              "moving": false,
+              "plans_info": { "pending": false, "version": "8.19.24", "zone_count": 1 },
+              "deployment_id": "dep-alpha-0004"
+            },
+            {
+              "cluster_type": "elasticsearch",
+              "cluster_id": "cls-alpha-0001",
+              "cluster_name": "search-prod",
+              "instance_name": "tiebreaker-0000000003",
+              "node_memory": 2048,
+              "healthy": true,
+              "cluster_healthy": true,
+              "instance_configuration_id": "master",
+              "moving": false,
+              "plans_info": { "pending": false, "version": "9.5.6", "zone_count": 1 },
+              "deployment_id": "dep-alpha-0001"
+            }
+          ],
+          "metadata": [],
+          "build_info": { "commit_hash": "1111111111111111111111111111111111111111", "version": "4.2.2" },
+          "features": ["ssd", "elasticsearch", "elasticsearch_master_only", "kibana"],
+          "external_links": []
+        }
+      ]
+    }
+  ]
+}

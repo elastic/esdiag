@@ -1,0 +1,67 @@
+[
+  {
+    "id": "data.default",
+    "name": "Default Data Node",
+    "instance_type": "elasticsearch",
+    "node_types": ["data", "ingest", "master"],
+    "discrete_sizes": {
+      "sizes": [1024, 2048, 4096, 8192, 16384, 32768, 65536],
+      "default_size": 2048,
+      "resource": "memory"
+    },
+    "storage_multiplier": 8.0,
+    "system_owned": true
+  },
+  {
+    "id": "ml",
+    "name": "Machine Learning Node",
+    "instance_type": "elasticsearch",
+    "node_types": ["ml"],
+    "discrete_sizes": {
+      "sizes": [1024, 2048, 4096, 8192, 16384, 32768],
+      "default_size": 2048,
+      "resource": "memory"
+    },
+    "storage_multiplier": 2.0,
+    "system_owned": true
+  },
+  {
+    "id": "master",
+    "name": "Dedicated Master Node",
+    "instance_type": "elasticsearch",
+    "node_types": ["master"],
+    "discrete_sizes": {
+      "sizes": [1024, 2048, 4096],
+      "default_size": 1024,
+      "resource": "memory"
+    },
+    "storage_multiplier": 1.0,
+    "system_owned": true
+  },
+  {
+    "id": "kibana",
+    "name": "Kibana Node",
+    "instance_type": "kibana",
+    "node_types": [],
+    "discrete_sizes": {
+      "sizes": [1024, 2048, 4096, 8192],
+      "default_size": 1024,
+      "resource": "memory"
+    },
+    "storage_multiplier": 0.0,
+    "system_owned": true
+  },
+  {
+    "id": "apm",
+    "name": "APM Server Node",
+    "instance_type": "apm",
+    "node_types": [],
+    "discrete_sizes": {
+      "sizes": [512, 1024, 2048, 4096],
+      "default_size": 1024,
+      "resource": "memory"
+    },
+    "storage_multiplier": 0.0,
+    "system_owned": true
+  }
+]

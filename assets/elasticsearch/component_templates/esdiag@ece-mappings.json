@@ -1,0 +1,345 @@
+{
+  "_meta": {
+    "managed": false,
+    "description": "ESDiag ECE platform hardware, capacity, consumption, pressure/imbalance, instance placement, and runner mappings. cpu.allocated_cpus, cpu_used_pct, and instance.estimated_cpus are memory-based CPU quota-share estimates (cpu.estimated: true), not measured CPU utilisation; storage.quota_committed_mb, storage_quota_committed_pct, and instance.storage_quota_committed_mb are instance-configuration storage_multiplier disk quota commitment estimates (storage.estimated: true, can exceed 100% when overcommitted) rather than physical disk usage. Allocators with zero or missing memory total receive utilization.status = \"unknown\" and are excluded from over/under counts and imbalance spread."
+  },
+  "template": {
+    "mappings": {
+      "_routing": {
+        "required": false
+      },
+      "date_detection": false,
+      "numeric_detection": false,
+      "dynamic_date_formats": [
+        "strict_date_optional_time",
+        "yyyy/MM/dd HH:mm:ss Z||yyyy/MM/dd Z"
+      ],
+      "dynamic": true,
+      "dynamic_templates": [
+        {
+          "strings_as_keywords": {
+            "mapping": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "match_mapping_type": "string"
+          }
+        }
+      ],
+      "properties": {
+        "data_stream": {
+          "type": "object",
+          "properties": {
+            "namespace": {
+              "type": "constant_keyword",
+              "value": "esdiag"
+            }
+          }
+        },
+        "memory_used_pct": {
+          "type": "double"
+        },
+        "storage_quota_committed_pct": {
+          "type": "double"
+        },
+        "cpu_used_pct": {
+          "type": "double"
+        },
+        "memory": {
+          "type": "object",
+          "properties": {
+            "total_mb": { "type": "long" },
+            "used_mb": { "type": "long" },
+            "available_mb": { "type": "long" },
+            "total_bytes": { "type": "long" },
+            "used_bytes": { "type": "long" },
+            "available_bytes": { "type": "long" }
+          }
+        },
+        "storage": {
+          "type": "object",
+          "properties": {
+            "total_mb": { "type": "long" },
+            "total_bytes": { "type": "long" },
+            "quota_committed_mb": { "type": "double" },
+            "quota_committed_bytes": { "type": "double" },
+            "estimated": { "type": "boolean" }
+          }
+        },
+        "cpu": {
+          "type": "object",
+          "properties": {
+            "available_cpus": { "type": "double" },
+            "additional_master_bonus": { "type": "double" },
+            "allocated_cpus": { "type": "double" },
+            "estimated": { "type": "boolean" }
+          }
+        },
+        "hardware": {
+          "type": "object",
+          "properties": {
+            "memory": {
+              "type": "object",
+              "properties": {
+                "total_mb": { "type": "long" },
+                "total_bytes": { "type": "long" }
+              }
+            },
+            "storage": {
+              "type": "object",
+              "properties": {
+                "total_mb": { "type": "long" },
+                "total_bytes": { "type": "long" }
+              }
+            },
+            "cpu": {
+              "type": "object",
+              "properties": {
+                "available_cpus": { "type": "double" },
+                "additional_master_bonus": { "type": "double" }
+              }
+            }
+          }
+        },
+        "instances": {
+          "type": "object",
+          "properties": {
+            "total": { "type": "long" },
+            "healthy": { "type": "long" },
+            "unhealthy": { "type": "long" },
+            "moving": { "type": "long" },
+            "pending_plan": { "type": "long" },
+            "memory_sum_mb": { "type": "long" }
+          }
+        },
+        "deployments": {
+          "type": "object",
+          "properties": {
+            "count": { "type": "long" }
+          }
+        },
+        "pressure": {
+          "type": "object",
+          "properties": {
+            "zone_memory_used_pct": { "type": "double" },
+            "platform_memory_used_pct": { "type": "double" },
+            "imbalance_vs_platform_pct": { "type": "double" },
+            "imbalance_vs_zone_pct": { "type": "double" },
+            "zone_imbalance_vs_platform_pct": { "type": "double" },
+            "platform_spread_pct": { "type": "double" }
+          }
+        },
+        "utilization": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "over_consumed": { "type": "boolean" },
+            "under_consumed": { "type": "boolean" },
+            "over_threshold_pct": { "type": "double" },
+            "under_threshold_pct": { "type": "double" }
+          }
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "connected": { "type": "boolean" },
+            "healthy": { "type": "boolean" },
+            "maintenance_mode": { "type": "boolean" },
+            "health_checks": {
+              "type": "object",
+              "properties": {
+                "is_docker_healthy": { "type": "boolean" },
+                "is_connected_to_zk": { "type": "boolean" },
+                "has_instances": { "type": "boolean" },
+                "has_containers": { "type": "boolean" }
+              }
+            }
+          }
+        },
+        "instance": {
+          "type": "object",
+          "properties": {
+            "memory_mb": { "type": "long" },
+            "memory_bytes": { "type": "long" },
+            "allocator_memory_share_pct": { "type": "double" },
+            "storage_quota_committed_mb": { "type": "double" },
+            "estimated_cpus": { "type": "double" },
+            "healthy": { "type": "boolean" },
+            "cluster_healthy": { "type": "boolean" },
+            "moving": { "type": "boolean" },
+            "plan": {
+              "type": "object",
+              "properties": {
+                "pending": { "type": "boolean" },
+                "version": {
+                  "type": "keyword",
+                  "ignore_above": 1024
+                },
+                "zone_count": { "type": "long" }
+              }
+            }
+          }
+        },
+        "runner": {
+          "type": "object",
+          "properties": {
+            "roles": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "role_count": { "type": "long" },
+            "containers": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "container_sets": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "container_count": { "type": "long" },
+            "features": {
+              "type": "keyword",
+              "ignore_above": 1024
+            },
+            "tags": { "type": "flattened" }
+          }
+        },
+        "ece": {
+          "type": "object",
+          "properties": {
+            "platform": {
+              "type": "object",
+              "properties": {
+                "healthy": { "type": "boolean" },
+                "unreachable_regions_count": { "type": "long" },
+                "zones_count": { "type": "long" },
+                "allocators": {
+                  "type": "object",
+                  "properties": {
+                    "healthy": { "type": "boolean" },
+                    "total": { "type": "long" },
+                    "healthy_count": { "type": "long" },
+                    "connected_count": { "type": "long" },
+                    "disconnected_count": { "type": "long" },
+                    "in_maintenance_count": { "type": "long" }
+                  }
+                },
+                "runners": {
+                  "type": "object",
+                  "properties": {
+                    "healthy": { "type": "boolean" },
+                    "total": { "type": "long" },
+                    "healthy_count": { "type": "long" },
+                    "connected_count": { "type": "long" },
+                    "containers_count": { "type": "long" }
+                  }
+                },
+                "proxies": {
+                  "type": "object",
+                  "properties": {
+                    "healthy": { "type": "boolean" },
+                    "count": { "type": "long" },
+                    "expected_count": { "type": "long" }
+                  }
+                },
+                "container_sets": {
+                  "type": "object",
+                  "properties": {
+                    "healthy": { "type": "boolean" },
+                    "healthy_count": { "type": "long" },
+                    "unhealthy_count": { "type": "long" }
+                  }
+                },
+                "constructors": {
+                  "type": "object",
+                  "properties": {
+                    "total": { "type": "long" },
+                    "connected": { "type": "long" },
+                    "in_maintenance": { "type": "long" }
+                  }
+                },
+                "coordinators": {
+                  "type": "object",
+                  "properties": {
+                    "count": { "type": "long" }
+                  }
+                },
+                "zookeeper": {
+                  "type": "object",
+                  "properties": {
+                    "total": { "type": "long" },
+                    "connected": { "type": "long" }
+                  }
+                },
+                "instances": {
+                  "type": "object",
+                  "properties": {
+                    "total": { "type": "long" }
+                  }
+                },
+                "deployments": {
+                  "type": "object",
+                  "properties": {
+                    "total": { "type": "long" }
+                  }
+                },
+                "capacity": {
+                  "type": "object",
+                  "properties": {
+                    "memory": {
+                      "type": "object",
+                      "properties": {
+                        "total_mb": { "type": "long" },
+                        "used_mb": { "type": "long" },
+                        "available_mb": { "type": "long" },
+                        "total_bytes": { "type": "long" },
+                        "used_bytes": { "type": "long" },
+                        "available_bytes": { "type": "long" }
+                      }
+                    },
+                    "storage": {
+                      "type": "object",
+                      "properties": {
+                        "total_mb": { "type": "long" },
+                        "total_bytes": { "type": "long" },
+                        "quota_committed_mb": { "type": "double" },
+                        "quota_committed_bytes": { "type": "double" },
+                        "estimated": { "type": "boolean" }
+                      }
+                    },
+                    "available_cpus": { "type": "double" },
+                    "allocated_cpus": { "type": "double" }
+                  }
+                },
+                "memory_imbalance": {
+                  "type": "object",
+                  "properties": {
+                    "min_used_pct": { "type": "double" },
+                    "max_used_pct": { "type": "double" },
+                    "spread_pct": { "type": "double" },
+                    "zone_spread_pct": { "type": "double" }
+                  }
+                },
+                "utilization": {
+                  "type": "object",
+                  "properties": {
+                    "over_consumed_allocators": { "type": "long" },
+                    "under_consumed_allocators": { "type": "long" },
+                    "normal_allocators": { "type": "long" },
+                    "unknown_allocators": { "type": "long" },
+                    "over_threshold_pct": { "type": "double" },
+                    "under_threshold_pct": { "type": "double" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": 1
+}

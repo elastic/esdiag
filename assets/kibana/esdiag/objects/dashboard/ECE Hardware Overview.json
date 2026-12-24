@@ -1,0 +1,1386 @@
+{
+  "attributes": {
+    "controlGroupInput": {
+      "chainingSystem": "HIERARCHICAL",
+      "controlStyle": "oneLine",
+      "ignoreParentSettingsJSON": {
+        "ignoreFilters": false,
+        "ignoreQuery": false,
+        "ignoreTimerange": false,
+        "ignoreValidations": false
+      },
+      "panelsJSON": {
+        "c1": {
+          "explicitInput": {
+            "dataViewId": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+            "fieldName": "ece.platform.id",
+            "searchTechnique": "prefix",
+            "selectedOptions": [],
+            "sort": {
+              "by": "_count",
+              "direction": "desc"
+            },
+            "title": "ece.platform.id"
+          },
+          "grow": true,
+          "order": 0,
+          "type": "optionsListControl",
+          "width": "medium"
+        },
+        "c2": {
+          "explicitInput": {
+            "dataViewId": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+            "fieldName": "diagnostic.id",
+            "searchTechnique": "prefix",
+            "selectedOptions": [],
+            "singleSelect": false,
+            "sort": {
+              "by": "_count",
+              "direction": "desc"
+            },
+            "title": "diagnostic.id"
+          },
+          "grow": true,
+          "order": 1,
+          "type": "optionsListControl",
+          "width": "medium"
+        }
+      },
+      "showApplySelections": false
+    },
+    "description": "Consolidated ECE allocator hardware, zone totals, and runner inventory across bundles for an ECE platform.",
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": {
+        "filter": [],
+        "query": {
+          "language": "kuery",
+          "query": ""
+        }
+      }
+    },
+    "optionsJSON": {
+      "autoApplyFilters": true,
+      "hidePanelBorders": false,
+      "hidePanelTitles": false,
+      "syncColors": false,
+      "syncCursor": true,
+      "syncTooltips": false,
+      "useMargins": true
+    },
+    "panelsJSON": [
+      {
+        "embeddableConfig": {},
+        "gridData": {
+          "h": 3,
+          "i": "ece-hw-links",
+          "w": 48,
+          "x": 0,
+          "y": 0
+        },
+        "panelIndex": "ece-hw-links",
+        "type": "links"
+      },
+      {
+        "embeddableConfig": {
+          "savedVis": {
+            "data": {
+              "aggs": [],
+              "searchSource": {
+                "filter": [],
+                "query": {
+                  "language": "kuery",
+                  "query": ""
+                }
+              }
+            },
+            "description": "",
+            "id": "",
+            "params": {
+              "fontSize": 12,
+              "markdown": "### ECE Hardware Overview\nConsolidated allocator hardware (memory, storage, available CPUs) and runner inventory per zone. Filter by `ece.platform.id` to consolidate multiple bundles from the same platform, or narrow to a single `diagnostic.id` snapshot.",
+              "openLinksInNewTab": false
+            },
+            "title": "",
+            "type": "markdown",
+            "uiState": {}
+          }
+        },
+        "gridData": {
+          "h": 4,
+          "i": "ece-hw-intro",
+          "w": 48,
+          "x": 0,
+          "y": 3
+        },
+        "panelIndex": "ece-hw-intro",
+        "type": "legacy_vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                "name": "indexpattern-datasource-layer-ece-hw-ver-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                  "layers": {
+                    "ece-hw-ver-layer": {
+                      "columnOrder": [
+                        "col-ver"
+                      ],
+                      "columns": {
+                        "col-ver": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": false,
+                          "label": "ECE Version",
+                          "operationType": "last_value",
+                          "params": {
+                            "showArrayValues": true,
+                            "sortField": "@timestamp"
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.version"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layerId": "ece-hw-ver-layer",
+                "layerType": "data",
+                "metricAccessor": "col-ver"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsMetric"
+          },
+          "hide_title": true,
+          "title": "ECE Version"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "ece-hw-ver",
+          "w": 8,
+          "x": 0,
+          "y": 7
+        },
+        "panelIndex": "ece-hw-ver",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+                "name": "indexpattern-datasource-layer-ece-hw-alloc-cnt-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+                  "layers": {
+                    "ece-hw-alloc-cnt-layer": {
+                      "columnOrder": [
+                        "col-alloc-cnt"
+                      ],
+                      "columns": {
+                        "col-alloc-cnt": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Allocators",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.allocator.id"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layerId": "ece-hw-alloc-cnt-layer",
+                "layerType": "data",
+                "metricAccessor": "col-alloc-cnt"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsMetric"
+          },
+          "hide_title": true,
+          "title": "Allocators"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "ece-hw-alloc-cnt",
+          "w": 8,
+          "x": 8,
+          "y": 7
+        },
+        "panelIndex": "ece-hw-alloc-cnt",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                "name": "indexpattern-datasource-layer-ece-hw-mem-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                  "layers": {
+                    "ece-hw-mem-layer": {
+                      "columnOrder": [
+                        "col-mem",
+                        "col-memX0",
+                        "col-memX1",
+                        "col-memX2"
+                      ],
+                      "columns": {
+                        "col-mem": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Total Memory",
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.capacity.memory.total_bytes) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false,
+                            "format": {
+                              "id": "bytes",
+                              "params": {
+                                "decimals": 1
+                              }
+                            }
+                          },
+                          "references": [
+                            "col-memX2"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-memX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Memory",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.capacity.memory.total_bytes"
+                        },
+                        "col-memX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Memory",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-memX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Memory",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-memX0",
+                                "col-memX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 75
+                              },
+                              "text": "sum(ece.platform.capacity.memory.total_bytes) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-memX0",
+                            "col-memX1"
+                          ],
+                          "scale": "ratio"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layerId": "ece-hw-mem-layer",
+                "layerType": "data",
+                "metricAccessor": "col-mem"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsMetric"
+          },
+          "hide_title": true,
+          "title": "Total Memory"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "ece-hw-mem",
+          "w": 8,
+          "x": 16,
+          "y": 7
+        },
+        "panelIndex": "ece-hw-mem",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                "name": "indexpattern-datasource-layer-ece-hw-stor-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                  "layers": {
+                    "ece-hw-stor-layer": {
+                      "columnOrder": [
+                        "col-stor",
+                        "col-storX0",
+                        "col-storX1",
+                        "col-storX2"
+                      ],
+                      "columns": {
+                        "col-stor": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Total Storage",
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.capacity.storage.total_bytes) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false,
+                            "format": {
+                              "id": "bytes",
+                              "params": {
+                                "decimals": 1
+                              }
+                            }
+                          },
+                          "references": [
+                            "col-storX2"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-storX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Storage",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.capacity.storage.total_bytes"
+                        },
+                        "col-storX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Storage",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-storX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total Storage",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-storX0",
+                                "col-storX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 76
+                              },
+                              "text": "sum(ece.platform.capacity.storage.total_bytes) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-storX0",
+                            "col-storX1"
+                          ],
+                          "scale": "ratio"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layerId": "ece-hw-stor-layer",
+                "layerType": "data",
+                "metricAccessor": "col-stor"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsMetric"
+          },
+          "hide_title": true,
+          "title": "Total Storage"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "ece-hw-stor",
+          "w": 8,
+          "x": 24,
+          "y": 7
+        },
+        "panelIndex": "ece-hw-stor",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                "name": "indexpattern-datasource-layer-ece-hw-cpu-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                  "layers": {
+                    "ece-hw-cpu-layer": {
+                      "columnOrder": [
+                        "col-cpu",
+                        "col-cpuX0",
+                        "col-cpuX1",
+                        "col-cpuX2"
+                      ],
+                      "columns": {
+                        "col-cpu": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Total CPUs",
+                          "operationType": "formula",
+                          "params": {
+                            "formula": "sum(ece.platform.capacity.available_cpus) / unique_count(diagnostic.id)",
+                            "isFormulaBroken": false
+                          },
+                          "references": [
+                            "col-cpuX2"
+                          ],
+                          "scale": "ratio"
+                        },
+                        "col-cpuX0": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total CPUs",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.platform.capacity.available_cpus"
+                        },
+                        "col-cpuX1": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total CPUs",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": false
+                          },
+                          "scale": "ratio",
+                          "sourceField": "diagnostic.id"
+                        },
+                        "col-cpuX2": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Part of Total CPUs",
+                          "operationType": "math",
+                          "params": {
+                            "tinymathAst": {
+                              "type": "function",
+                              "name": "divide",
+                              "args": [
+                                "col-cpuX0",
+                                "col-cpuX1"
+                              ],
+                              "location": {
+                                "min": 0,
+                                "max": 71
+                              },
+                              "text": "sum(ece.platform.capacity.available_cpus) / unique_count(diagnostic.id)"
+                            }
+                          },
+                          "references": [
+                            "col-cpuX0",
+                            "col-cpuX1"
+                          ],
+                          "scale": "ratio"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layerId": "ece-hw-cpu-layer",
+                "layerType": "data",
+                "metricAccessor": "col-cpu"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsMetric"
+          },
+          "hide_title": true,
+          "title": "Total CPUs"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "ece-hw-cpu",
+          "w": 8,
+          "x": 32,
+          "y": 7
+        },
+        "panelIndex": "ece-hw-cpu",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000005",
+                "name": "indexpattern-datasource-layer-ece-hw-run-cnt-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000005",
+                  "layers": {
+                    "ece-hw-run-cnt-layer": {
+                      "columnOrder": [
+                        "col-run-cnt"
+                      ],
+                      "columns": {
+                        "col-run-cnt": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Runners",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.runner.id"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000005",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "layerId": "ece-hw-run-cnt-layer",
+                "layerType": "data",
+                "metricAccessor": "col-run-cnt"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsMetric"
+          },
+          "hide_title": true,
+          "title": "Runners"
+        },
+        "gridData": {
+          "h": 5,
+          "i": "ece-hw-run-cnt",
+          "w": 8,
+          "x": 40,
+          "y": 7
+        },
+        "panelIndex": "ece-hw-run-cnt",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+                "name": "indexpattern-datasource-layer-ece-hw-zone-tbl-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+                  "layers": {
+                    "ece-hw-zone-tbl-layer": {
+                      "columnOrder": [
+                        "col-diag",
+                        "col-zone",
+                        "col-z-allocs",
+                        "col-z-mem",
+                        "col-z-stor",
+                        "col-z-cpu"
+                      ],
+                      "columns": {
+                        "col-zone": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Zone",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.zone.id"
+                        },
+                        "col-z-allocs": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Allocators",
+                          "operationType": "unique_count",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "ece.allocator.id"
+                        },
+                        "col-z-mem": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Memory (MB)",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "hardware.memory.total_mb"
+                        },
+                        "col-z-stor": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Storage (MB)",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "hardware.storage.total_mb"
+                        },
+                        "col-z-cpu": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Available CPUs",
+                          "operationType": "sum",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "hardware.cpu.available_cpus"
+                        },
+                        "col-diag": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "diagnostic.id",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "diagnostic.id"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "columns": [
+                  {
+                    "columnId": "col-diag",
+                    "isTransposed": false
+                  },
+                  {
+                    "columnId": "col-zone"
+                  },
+                  {
+                    "columnId": "col-z-allocs"
+                  },
+                  {
+                    "columnId": "col-z-mem"
+                  },
+                  {
+                    "columnId": "col-z-stor"
+                  },
+                  {
+                    "columnId": "col-z-cpu"
+                  }
+                ],
+                "layerId": "ece-hw-zone-tbl-layer",
+                "layerType": "data"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsDatatable"
+          },
+          "title": "Hardware by Zone"
+        },
+        "gridData": {
+          "h": 11,
+          "i": "ece-hw-zone-tbl",
+          "w": 48,
+          "x": 0,
+          "y": 12
+        },
+        "panelIndex": "ece-hw-zone-tbl",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+                "name": "indexpattern-datasource-layer-ece-hw-alloc-tbl-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+                  "layers": {
+                    "ece-hw-alloc-tbl-layer": {
+                      "columnOrder": [
+                        "col-p",
+                        "col-z",
+                        "col-a",
+                        "col-ip",
+                        "col-v",
+                        "col-m",
+                        "col-s",
+                        "col-c"
+                      ],
+                      "columns": {
+                        "col-p": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Platform",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.platform.id"
+                        },
+                        "col-z": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Zone",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.zone.id"
+                        },
+                        "col-a": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Allocator",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 200
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.allocator.id"
+                        },
+                        "col-ip": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": false,
+                          "label": "Host IP",
+                          "operationType": "last_value",
+                          "params": {
+                            "showArrayValues": true,
+                            "sortField": "@timestamp"
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.allocator.host_ip"
+                        },
+                        "col-v": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": false,
+                          "label": "Build Version",
+                          "operationType": "last_value",
+                          "params": {
+                            "showArrayValues": true,
+                            "sortField": "@timestamp"
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.allocator.build.version"
+                        },
+                        "col-m": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Memory (MB)",
+                          "operationType": "max",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "hardware.memory.total_mb"
+                        },
+                        "col-s": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Storage (MB)",
+                          "operationType": "max",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "hardware.storage.total_mb"
+                        },
+                        "col-c": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "CPUs",
+                          "operationType": "max",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "hardware.cpu.available_cpus"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "columns": [
+                  {
+                    "columnId": "col-p"
+                  },
+                  {
+                    "columnId": "col-z"
+                  },
+                  {
+                    "columnId": "col-a"
+                  },
+                  {
+                    "columnId": "col-ip"
+                  },
+                  {
+                    "columnId": "col-v"
+                  },
+                  {
+                    "columnId": "col-m"
+                  },
+                  {
+                    "columnId": "col-s"
+                  },
+                  {
+                    "columnId": "col-c"
+                  }
+                ],
+                "layerId": "ece-hw-alloc-tbl-layer",
+                "layerType": "data"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsDatatable"
+          },
+          "title": "Allocator Hardware Inventory"
+        },
+        "gridData": {
+          "h": 14,
+          "i": "ece-hw-alloc-tbl",
+          "w": 48,
+          "x": 0,
+          "y": 23
+        },
+        "panelIndex": "ece-hw-alloc-tbl",
+        "type": "vis"
+      },
+      {
+        "embeddableConfig": {
+          "attributes": {
+            "references": [
+              {
+                "id": "a9c4e120-7b1a-5d2e-9f01-100000000005",
+                "name": "indexpattern-datasource-layer-ece-hw-runner-tbl-layer",
+                "type": "index-pattern"
+              }
+            ],
+            "state": {
+              "adHocDataViews": {},
+              "datasourceStates": {
+                "formBased": {
+                  "currentIndexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000005",
+                  "layers": {
+                    "ece-hw-runner-tbl-layer": {
+                      "columnOrder": [
+                        "col-rz",
+                        "col-rid",
+                        "col-rname",
+                        "col-rroles",
+                        "col-rcnt"
+                      ],
+                      "columns": {
+                        "col-rz": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Zone",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 50
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.zone.id"
+                        },
+                        "col-rid": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": true,
+                          "label": "Runner ID",
+                          "operationType": "terms",
+                          "params": {
+                            "orderBy": {
+                              "fallback": true,
+                              "type": "alphabetical"
+                            },
+                            "orderDirection": "asc",
+                            "size": 200
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.runner.id"
+                        },
+                        "col-rname": {
+                          "customLabel": true,
+                          "dataType": "string",
+                          "isBucketed": false,
+                          "label": "Runner Name",
+                          "operationType": "last_value",
+                          "params": {
+                            "showArrayValues": true,
+                            "sortField": "@timestamp"
+                          },
+                          "scale": "ordinal",
+                          "sourceField": "ece.runner.name"
+                        },
+                        "col-rroles": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Roles",
+                          "operationType": "max",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "runner.role_count"
+                        },
+                        "col-rcnt": {
+                          "customLabel": true,
+                          "dataType": "number",
+                          "isBucketed": false,
+                          "label": "Containers",
+                          "operationType": "max",
+                          "params": {
+                            "emptyAsNull": true
+                          },
+                          "scale": "ratio",
+                          "sourceField": "runner.container_count"
+                        }
+                      },
+                      "ignoreGlobalFilters": false,
+                      "incompleteColumns": {},
+                      "indexPatternId": "a9c4e120-7b1a-5d2e-9f01-100000000005",
+                      "sampling": 1
+                    }
+                  }
+                },
+                "indexpattern": {
+                  "layers": {}
+                },
+                "textBased": {
+                  "layers": {}
+                }
+              },
+              "filters": [],
+              "internalReferences": [],
+              "query": {
+                "language": "kuery",
+                "query": ""
+              },
+              "visualization": {
+                "columns": [
+                  {
+                    "columnId": "col-rz"
+                  },
+                  {
+                    "columnId": "col-rid"
+                  },
+                  {
+                    "columnId": "col-rname"
+                  },
+                  {
+                    "columnId": "col-rroles"
+                  },
+                  {
+                    "columnId": "col-rcnt"
+                  }
+                ],
+                "layerId": "ece-hw-runner-tbl-layer",
+                "layerType": "data"
+              }
+            },
+            "title": "",
+            "version": 2,
+            "visualizationType": "lnsDatatable"
+          },
+          "title": "Runner Inventory"
+        },
+        "gridData": {
+          "h": 12,
+          "i": "ece-hw-runner-tbl",
+          "w": 48,
+          "x": 0,
+          "y": 37
+        },
+        "panelIndex": "ece-hw-runner-tbl",
+        "type": "vis"
+      }
+    ],
+    "timeFrom": "now-7d/d",
+    "timeRestore": true,
+    "timeTo": "now",
+    "title": "ECE Hardware Overview"
+  },
+  "coreMigrationVersion": "8.8.0",
+  "id": "ece-hardware-overview",
+  "references": [
+    {
+      "id": "11ffb732-bed1-4aa4-8867-189e74792cdd",
+      "name": "tag-ref-11ffb732-bed1-4aa4-8867-189e74792cdd",
+      "type": "tag"
+    },
+    {
+      "id": "5e05b9ee-3e49-4efd-8a16-94de208ebb83",
+      "name": "tag-ref-5e05b9ee-3e49-4efd-8a16-94de208ebb83",
+      "type": "tag"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-200000000001",
+      "name": "ece-hw-links:savedObjectRef",
+      "type": "links"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+      "name": "ece-hw-ver:indexpattern-datasource-layer-ece-hw-ver-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+      "name": "ece-hw-alloc-cnt:indexpattern-datasource-layer-ece-hw-alloc-cnt-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+      "name": "ece-hw-mem:indexpattern-datasource-layer-ece-hw-mem-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+      "name": "ece-hw-stor:indexpattern-datasource-layer-ece-hw-stor-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000001",
+      "name": "ece-hw-cpu:indexpattern-datasource-layer-ece-hw-cpu-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000005",
+      "name": "ece-hw-run-cnt:indexpattern-datasource-layer-ece-hw-run-cnt-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+      "name": "ece-hw-zone-tbl:indexpattern-datasource-layer-ece-hw-zone-tbl-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+      "name": "ece-hw-alloc-tbl:indexpattern-datasource-layer-ece-hw-alloc-tbl-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000005",
+      "name": "ece-hw-runner-tbl:indexpattern-datasource-layer-ece-hw-runner-tbl-layer",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+      "name": "c1:optionsListDataView",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+      "name": "c2:optionsListDataView",
+      "type": "index-pattern"
+    },
+    {
+      "id": "a9c4e120-7b1a-5d2e-9f01-100000000002",
+      "name": "c3:optionsListDataView",
+      "type": "index-pattern"
+    }
+  ],
+  "type": "dashboard",
+  "typeMigrationVersion": "10.3.0"
+}

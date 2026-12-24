@@ -6,6 +6,8 @@
 mod archive;
 /// Read from a direcotry in the local file system
 mod directory;
+/// Request API calls from Elastic Cloud Enterprise (ECE) Admin API v1
+mod ece;
 /// Request API calls from the Elastic Cloud API proxy
 mod elastic_cloud_admin;
 /// Request API calls from Elasticsearch
@@ -19,6 +21,8 @@ mod resolver;
 /// Get file from https://upload.elastic.co/
 mod upload_service;
 
+pub(crate) use ece::sanitize_ece_error_body;
+pub use ece::{ECE_MAX_ERROR_BODY_BYTES, ECE_MAX_RESPONSE_BYTES, EceReceiver, EceRequestError};
 pub use elastic_cloud_admin::{ElasticCloudAdminReceiver, ElasticCloudAdminRequestError};
 pub use elasticsearch::{ElasticsearchReceiver, ElasticsearchRequestError};
 pub use kibana::{KibanaReceiver, KibanaRequestError};
@@ -244,6 +248,8 @@ pub enum Receiver {
     Logstash(LogstashReceiver),
     /// Request API calls from Kibana
     Kibana(KibanaReceiver),
+    /// Request API calls from Elastic Cloud Enterprise (ECE) Admin API v1
+    Ece(EceReceiver),
     /// Request API calls from Elastic Cloud admin
     ElasticCloudAdmin(ElasticCloudAdminReceiver),
 }
@@ -266,6 +272,7 @@ impl Receiver {
                 "kibana",
                 Some(receiver.get_version().await?.clone()),
             )),
+            Receiver::Ece(receiver) => Ok(SourceContext::new("ece", Some(receiver.get_version().await?.clone()))),
             Receiver::ElasticCloudAdmin(receiver) => Ok(SourceContext::new(
                 "elasticsearch",
                 Some(receiver.get_version().await?.clone()),
@@ -285,6 +292,7 @@ impl Receiver {
             Receiver::Elasticsearch(receiver) => receiver.get::<T>().await,
             Receiver::Kibana(receiver) => receiver.get::<T>().await,
             Receiver::Logstash(receiver) => receiver.get::<T>().await,
+            Receiver::Ece(receiver) => receiver.get::<T>().await,
             Receiver::ElasticCloudAdmin(receiver) => receiver.get::<T>().await,
         }
     }
@@ -321,6 +329,7 @@ impl Receiver {
             Receiver::Elasticsearch(receiver) => receiver.get_stream::<T>().await,
             Receiver::Kibana(receiver) => receiver.get_stream::<T>().await,
             Receiver::Logstash(receiver) => receiver.get_stream::<T>().await,
+            Receiver::Ece(receiver) => receiver.get_stream::<T>().await,
             Receiver::ElasticCloudAdmin(receiver) => receiver.get_stream::<T>().await,
         }
     }
@@ -343,6 +352,7 @@ impl Receiver {
             Receiver::Elasticsearch(receiver) => receiver.get_raw_response::<T>().await,
             Receiver::Kibana(receiver) => receiver.get_raw_response::<T>().await,
             Receiver::Logstash(receiver) => receiver.get_raw_response::<T>().await,
+            Receiver::Ece(receiver) => receiver.get_raw_response::<T>().await,
             Receiver::ElasticCloudAdmin(receiver) => receiver.get_raw_response::<T>().await,
         }
     }
@@ -358,9 +368,10 @@ impl Receiver {
             Receiver::Elasticsearch(receiver) => receiver.get_raw_response_by_path(path, extension).await,
             Receiver::Kibana(receiver) => receiver.get_raw_response_by_path(path, extension).await,
             Receiver::Logstash(receiver) => receiver.get_raw_response_by_path(path, extension).await,
+            Receiver::Ece(receiver) => receiver.get_raw_response_by_path(path, extension).await,
             Receiver::ElasticCloudAdmin(receiver) => receiver.get_raw_response_by_path(path, extension).await,
             _ => Err(eyre!(
-                "Raw data by path is only supported for Elasticsearch, Elastic Cloud Admin, Kibana, or Logstash receivers"
+                "Raw data by path is only supported for Elasticsearch, Elastic Cloud Admin, Kibana, Logstash, or ECE receivers"
             )),
         }
     }
@@ -373,6 +384,7 @@ impl Receiver {
             Receiver::Elasticsearch(receiver) => receiver.is_connected().await,
             Receiver::Kibana(receiver) => receiver.is_connected().await,
             Receiver::Logstash(receiver) => receiver.is_connected().await,
+            Receiver::Ece(receiver) => receiver.is_connected().await,
             Receiver::ElasticCloudAdmin(receiver) => receiver.is_connected().await,
         }
     }
@@ -408,6 +420,7 @@ impl Receiver {
             Receiver::Elasticsearch(receiver) => receiver.collection_date().await,
             Receiver::Kibana(receiver) => receiver.collection_date().await,
             Receiver::Logstash(receiver) => receiver.collection_date().await,
+            Receiver::Ece(receiver) => receiver.collection_date().await,
             Receiver::ElasticCloudAdmin(receiver) => receiver.collection_date().await,
         }
     }
@@ -420,6 +433,7 @@ impl Receiver {
             Receiver::Elasticsearch(receiver) => receiver.filename(),
             Receiver::Kibana(receiver) => receiver.filename(),
             Receiver::Logstash(receiver) => receiver.filename(),
+            Receiver::Ece(receiver) => receiver.filename(),
             Receiver::ElasticCloudAdmin(receiver) => receiver.filename(),
         }
     }
@@ -427,10 +441,11 @@ impl Receiver {
     /// A platform the receiver itself can vouch for, independent of manifest
     /// indicators (ADR-0001: platform is determined best-effort at the
     /// receiver). Collecting through the Elastic Cloud admin API implies
-    /// Elastic Cloud Hosted.
+    /// Elastic Cloud Hosted; collecting from the ECE Admin API implies ECE.
     pub fn platform_hint(&self) -> Option<crate::data::Platform> {
         match self {
             Receiver::ElasticCloudAdmin(_) => Some(crate::data::Platform::ElasticCloudHosted),
+            Receiver::Ece(_) => Some(crate::data::Platform::ECE),
             _ => None,
         }
     }
@@ -464,6 +479,7 @@ impl Receiver {
             Receiver::Elasticsearch(receiver) => receiver.try_get_manifest().await,
             Receiver::Kibana(receiver) => receiver.try_get_manifest().await,
             Receiver::Logstash(receiver) => receiver.try_get_manifest().await,
+            Receiver::Ece(receiver) => receiver.try_get_manifest().await,
             Receiver::ElasticCloudAdmin(receiver) => receiver.try_get_manifest().await,
         }?;
         self.set_source_application_from_manifest(manifest.application())?;
@@ -757,6 +773,7 @@ impl Receiver {
                     Application::Elasticsearch => Receiver::Elasticsearch(ElasticsearchReceiver::try_from(host)?),
                     Application::Logstash => Receiver::Logstash(LogstashReceiver::try_from(host)?),
                     Application::Kibana => Receiver::Kibana(KibanaReceiver::try_from(host)?),
+                    Application::Ece => Receiver::Ece(EceReceiver::try_from(host)?),
                     application => {
                         unreachable!("KnownHost::resolve returned non-collectable application {application}")
                     }
@@ -809,6 +826,7 @@ impl std::fmt::Display for Receiver {
             Receiver::Elasticsearch(receiver) => write!(f, "Elasticsearch {receiver}"),
             Receiver::Kibana(receiver) => write!(f, "Kibana {receiver}"),
             Receiver::Logstash(receiver) => write!(f, "Logstash {receiver}"),
+            Receiver::Ece(receiver) => write!(f, "{receiver}"),
             Receiver::ElasticCloudAdmin(receiver) => {
                 write!(f, "ElasticCloudAdmin {receiver}")
             }

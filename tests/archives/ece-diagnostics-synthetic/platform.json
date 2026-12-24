@@ -1,0 +1,130 @@
+{
+  "version": "4.2.2",
+  "platform_secret": "platform-secret-sentinel",
+  "services": [
+    {
+      "type": "admin-console",
+      "image": [
+        {
+          "id": "198.51.100.11",
+          "tag": "docker.elastic.co/cloud-enterprise/elastic-cloud-enterprise:4.2.2",
+          "version": "4.2.2",
+          "hash": "sha256:0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "id": "198.51.100.12",
+          "tag": "docker.elastic.co/cloud-enterprise/elastic-cloud-enterprise:4.2.2",
+          "version": "4.2.2",
+          "hash": "sha256:0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "id": "198.51.100.13",
+          "tag": "docker.elastic.co/cloud-enterprise/elastic-cloud-enterprise:4.2.2",
+          "version": "4.2.2",
+          "hash": "sha256:0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      ]
+    }
+  ],
+  "phone_home_enabled": true,
+  "eula_accepted": true,
+  "regions": [
+    {
+      "region_id": "ece-region-alpha",
+      "zookeeper_states": {
+        "states": [
+          { "id": "root", "state": "connected" },
+          { "id": "zk-host:22191/v1", "state": "connected" },
+          { "id": "zk-host:22192/v1", "state": "connected" },
+          { "id": "zk-host:22193/v1", "state": "connected" }
+        ]
+      },
+      "allocators": {
+        "healthy": true,
+        "zone_summaries": [
+          {
+            "zone_id": "zone-1",
+            "total_allocators": 1,
+            "healthy_allocators": 1,
+            "connected_allocators": 1,
+            "disconnected_allocators": 0,
+            "in_maintenance_allocators": 0,
+            "connected_capacity": 26000,
+            "max_available_capacity": 12688,
+            "instances": 4
+          },
+          {
+            "zone_id": "zone-2",
+            "total_allocators": 1,
+            "healthy_allocators": 1,
+            "connected_allocators": 1,
+            "disconnected_allocators": 0,
+            "in_maintenance_allocators": 0,
+            "connected_capacity": 26000,
+            "max_available_capacity": 23952,
+            "instances": 2
+          },
+          {
+            "zone_id": "zone-3",
+            "total_allocators": 1,
+            "healthy_allocators": 1,
+            "connected_allocators": 1,
+            "disconnected_allocators": 0,
+            "in_maintenance_allocators": 0,
+            "connected_capacity": 26000,
+            "max_available_capacity": 19856,
+            "instances": 3
+          }
+        ]
+      },
+      "runners": {
+        "healthy": true,
+        "total_runners": 3,
+        "healthy_runners": 3,
+        "connected_runners": 3,
+        "connected_capacity": 78000,
+        "max_available_capacity": 26000,
+        "containers_count": 45
+      },
+      "proxies": {
+        "healthy": true,
+        "expected_proxies_count": 3,
+        "proxies_count": 3,
+        "proxies": [
+          { "proxy_id": "198.51.100.11", "healthy": true },
+          { "proxy_id": "198.51.100.12", "healthy": true },
+          { "proxy_id": "198.51.100.13", "healthy": true }
+        ]
+      },
+      "container_sets_status": {
+        "healthy": true,
+        "healthy_container_sets_count": 15,
+        "unhealthy_container_sets_count": 0,
+        "unhealthy_container_sets": []
+      },
+      "constructors": {
+        "constructors": [
+          { "status": { "connected": true, "maintenance_mode": false }, "constructor_id": "198.51.100.11" },
+          { "status": { "connected": true, "maintenance_mode": false }, "constructor_id": "198.51.100.12" },
+          { "status": { "connected": true, "maintenance_mode": false }, "constructor_id": "198.51.100.13" }
+        ]
+      },
+      "coordinators": {
+        "coordinators": [
+          { "name": "198.51.100.11", "public_hostname": "alloc-z1.example.test", "leader_port": 2898, "election_port": 3898, "client_port": 2191, "attributes": {} },
+          { "name": "198.51.100.12", "public_hostname": "alloc-z2.example.test", "leader_port": 2899, "election_port": 3899, "client_port": 2192, "attributes": {} },
+          { "name": "198.51.100.13", "public_hostname": "alloc-z3.example.test", "leader_port": 2900, "election_port": 3900, "client_port": 2193, "attributes": {} }
+        ]
+      },
+      "resources": {
+        "healthy": true,
+        "available_count": 0,
+        "used_count": 0,
+        "missing_count": 0,
+        "minimum_available_count": 0,
+        "account_count": 0
+      }
+    }
+  ],
+  "unreachable_regions": []
+}

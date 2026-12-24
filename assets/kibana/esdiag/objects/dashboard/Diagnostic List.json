@@ -376,6 +376,21 @@
                   "triggers": [
                     "FILTER_TRIGGER"
                   ]
+                },
+                {
+                  "action": {
+                    "config": {
+                      "openInNewTab": false,
+                      "useCurrentDateRange": false,
+                      "useCurrentFilters": true
+                    },
+                    "factoryId": "DASHBOARD_TO_DASHBOARD_DRILLDOWN",
+                    "name": "ECE Hardware Overview"
+                  },
+                  "eventId": "e0ce0117-1a2b-4c3d-8e4f-5a6b7c8d9e01",
+                  "triggers": [
+                    "FILTER_TRIGGER"
+                  ]
                 }
               ]
             }
@@ -441,6 +456,11 @@
     {
       "id": "support-performance-triage",
       "name": "6dc50974-d309-4609-95a5-2ed72d239be4:drilldown:DASHBOARD_TO_DASHBOARD_DRILLDOWN:f76cb059-7e1b-4eed-a647-3450bdbd6f24:dashboardId",
+      "type": "dashboard"
+    },
+    {
+      "id": "ece-hardware-overview",
+      "name": "6dc50974-d309-4609-95a5-2ed72d239be4:drilldown:DASHBOARD_TO_DASHBOARD_DRILLDOWN:e0ce0117-1a2b-4c3d-8e4f-5a6b7c8d9e01:dashboardId",
       "type": "dashboard"
     },
     {

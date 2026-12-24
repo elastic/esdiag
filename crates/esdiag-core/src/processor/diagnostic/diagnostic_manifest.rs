@@ -95,10 +95,12 @@ pub enum BundleOrigin {
     Unknown,
 }
 
-/// Diagnostic types written by platform collectors (eck-diagnostics and the
-/// Kubernetes Platform collector). These bundles never describe an application.
+/// Diagnostic types written by platform collectors (ece-diagnostics,
+/// eck-diagnostics, and the Kubernetes Platform collector). These bundles never
+/// describe an application.
 fn platform_collector_type(diag_type: Option<&str>) -> Option<Platform> {
     match diag_type {
+        Some("ece-diagnostics") => Some(Platform::ECE),
         Some("eck-diagnostics") => Some(Platform::ECK),
         Some("k8s-platform-diagnostics") => Some(Platform::KubernetesPlatform),
         _ => None,
@@ -379,7 +381,10 @@ impl From<Manifest> for DiagnosticManifest {
         if platform != Platform::Unknown {
             diagnostic.set_platform(platform);
         }
-        diagnostic
+        match manifest.requested_apis {
+            Some(requested_apis) => diagnostic.with_requested_apis(requested_apis),
+            None => diagnostic,
+        }
     }
 }
 
@@ -434,6 +439,18 @@ mod tests {
         let manifest = DiagnosticManifest::from(manifest);
         assert_eq!(manifest.platform(), Platform::ECK);
         assert_eq!(manifest.application(), None);
+    }
+
+    #[test]
+    fn ece_manifest_json_without_product_is_platform_only() {
+        let manifest: Manifest = serde_json::from_str(
+            r#"{"diagType": "ece-diagnostics", "runner": "ece", "collectionDate": "2026-02-01T10:00:00.000Z"}"#,
+        )
+        .expect("ece manifest.json");
+        let manifest = DiagnosticManifest::from(manifest);
+        assert_eq!(manifest.platform(), Platform::ECE);
+        assert_eq!(manifest.application(), None);
+        assert_eq!(manifest.bundle_origin(), BundleOrigin::Platform(Platform::ECE));
     }
 
     #[test]
@@ -883,5 +900,19 @@ mod tests {
         assert_eq!(value["requested_apis"]["nodes"]["status"], 200);
         assert_eq!(value["requested_apis"]["missing_api"]["status"], 404);
         assert_eq!(value["collected_apis"], serde_json::json!(["nodes"]));
+    }
+
+    #[test]
+    fn legacy_manifest_requested_apis_survive_conversion() {
+        let manifest: Manifest = serde_json::from_str(
+            r#"{"diagType":"ece-diagnostics","collectionDate":"2026-12-23T18:47:59Z","runner":"ece",
+                "requested_apis":{"platform":{"status":200,"response_time_ms":1,"response_size_bytes":2},
+                                  "platform_infrastructure_allocators":{"status":null,"response_time_ms":0,"response_size_bytes":0}}}"#,
+        )
+        .expect("manifest");
+        let diagnostic: DiagnosticManifest = manifest.into();
+        let apis = diagnostic.requested_apis.expect("requested apis");
+        assert_eq!(apis["platform"].status, Some(200));
+        assert_eq!(apis["platform_infrastructure_allocators"].status, None);
     }
 }

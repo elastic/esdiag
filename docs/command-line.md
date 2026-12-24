@@ -530,6 +530,25 @@ Common options:
 
 `--send` does not delete the local archive.
 
+### Collecting from an ECE platform host
+
+`esdiag collect` supports live Elastic Cloud Enterprise (ECE) Admin API v1 hosts
+registered with `--app ece` (Basic or API key auth, honoring
+`--accept-invalid-certs`):
+
+```sh
+esdiag keystore add ece-admin --user admin --password '<password>'
+esdiag host add my-ece https://ece-coordinator.example.com:12443 --app ece --secret ece-admin --accept-invalid-certs true
+esdiag collect my-ece ~/diag-output
+```
+
+Collection queries `/api/v1/platform`, `/api/v1/platform/infrastructure/allocators`,
+`/api/v1/platform/infrastructure/runners`, `/api/v1/deployments`, and
+`/api/v1/platform/configuration/instances`, strips `settings`, `external_links`, and
+secret/credential fields before writing the archive, and writes `manifest.json`
+(`runner: "ece"`) so the resulting `ece-api-diagnostics-*.zip` round-trips directly
+into `esdiag process`.
+
 ## `process`
 
 ```sh
@@ -578,6 +597,45 @@ The report records each syscall source as follows:
 - A file that exists but cannot be parsed, or parses to no documents, is a
   warning in either mode. Documents parsed before a failure are kept.
 - Unrecognized `sar` sections are skipped and reported as warnings.
+
+### ECE platform snapshots
+
+`esdiag process` also processes Elastic Cloud Enterprise (ECE) Admin API v1
+platform snapshots (`manifest.json` with `runner: "ece"` /
+`"elastic-cloud-enterprise"`, `product: "ece"`, or `diagType: "ece-diagnostics"`,
+plus one or more of `platform.json`, `platform_infrastructure_allocators.json`,
+`platform_infrastructure_runners.json`, and optional `deployments.json` /
+`platform/configuration/instances.json`) into five `metrics-ece.*-esdiag` data
+streams. An ECE bundle containing none of those snapshot files remains skipped
+as an unsupported bundle.
+
+CPU allocation fields (`cpu.allocated_cpus`, `cpu_used_pct`, and
+`instance.estimated_cpus`) are quota-share estimates derived from each
+allocator's instance memory share (`sum(node_memory) / capacity.memory.total`,
+with `cpu.estimated: true`), not measured CPU utilisation. Committed storage
+quota (`storage.quota_committed_mb`, `storage_quota_committed_pct`, and
+`instance.storage_quota_committed_mb`, with `storage.estimated: true`) is
+estimated as `sum(node_memory * storage_multiplier)` from
+`platform/configuration/instances.json` (accepting both the live bare JSON array
+and legacy `{"instance_configurations":[...]}` wrapper). Because ECE disk quotas
+can be overcommitted relative to physical allocator disk,
+`storage_quota_committed_pct` can exceed `100%`; it represents committed quota
+rather than physical disk usage and never drives over/under utilization flags.
+
+Allocator memory utilization flags are driven solely by `memory_used_pct`
+(defaulting to over-consumed at `>= 80%` and under-consumed at `< 20%`), and can
+be overridden at processing time with:
+
+- `ESDIAG_ECE_MEMORY_OVER_PCT` (default `80`)
+- `ESDIAG_ECE_MEMORY_UNDER_PCT` (default `20`)
+
+Both thresholds are recorded on emitted documents (`utilization.over_threshold_pct`,
+`utilization.under_threshold_pct`), and raw `memory_used_pct` is indexed whenever
+total memory is positive so Kibana filters can also evaluate ad-hoc thresholds
+without reprocessing. Allocators with zero or missing total memory (for example
+disconnected allocators) are classified with `utilization.status: "unknown"`,
+omit `memory_used_pct`, and are excluded from min/max/spread and over/under
+counters.
 
 ## `serve`
 

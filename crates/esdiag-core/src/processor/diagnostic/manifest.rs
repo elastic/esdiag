@@ -54,6 +54,7 @@ impl ManifestProduct {
             Some(Application::Kibana) => Self::Kibana,
             Some(Application::Logstash) => Self::Logstash,
             Some(Application::Agent) => Self::Agent,
+            Some(Application::Ece) => Self::ECE,
             None => match platform {
                 Platform::ECE => Self::ECE,
                 Platform::ECK => Self::ECK,
@@ -126,6 +127,9 @@ pub struct Manifest {
     pub collection_date: String,
     /// Kubernetes diagnostic bundles can contain multiple stack diagnostics
     pub included_diagnostics: Option<Vec<DiagPath>>,
+    /// Per-API collection results written by the ECE collector, so failures survive processing.
+    #[serde(default, rename = "requested_apis", skip_serializing_if = "Option::is_none")]
+    pub requested_apis: Option<std::collections::BTreeMap<String, super::diagnostic_manifest::RequestedApi>>,
 }
 
 pub struct ManifestBuilder {
@@ -169,6 +173,7 @@ impl ManifestBuilder {
             runner: self.runner,
             collection_date: self.collection_date,
             included_diagnostics: self.included_diagnostics,
+            requested_apis: None,
         }
     }
 
@@ -243,6 +248,7 @@ impl TryFrom<elasticsearch::Cluster> for Manifest {
             runner: None,
             collection_date: chrono::Utc::now().to_rfc3339(),
             included_diagnostics: None,
+            requested_apis: None,
         })
     }
 }

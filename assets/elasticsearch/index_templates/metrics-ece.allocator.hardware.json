@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "description": "ESDiag ECE allocator hardware inventory, health checks, and joined runner roles"
+  },
+  "index_patterns": ["metrics-ece.allocator.hardware-esdiag*"],
+  "composed_of": [
+    "esdiag@ece-mappings",
+    "esdiag@ece-metadata",
+    "esdiag@settings"
+  ],
+  "allow_auto_create": true,
+  "data_stream": {
+    "hidden": false,
+    "allow_custom_routing": false
+  },
+  "priority": 300,
+  "template": {
+    "mappings": {
+      "properties": {
+        "data_stream": {
+          "type": "object",
+          "properties": {
+            "dataset": {
+              "type": "constant_keyword",
+              "value": "ece.allocator.hardware"
+            },
+            "type": {
+              "type": "constant_keyword",
+              "value": "metrics"
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": 1
+}

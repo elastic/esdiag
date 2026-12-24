@@ -110,6 +110,7 @@ pub fn source_application_key(application: Application) -> Result<&'static str> 
         Application::Elasticsearch => Ok("elasticsearch"),
         Application::Kibana => Ok("kibana"),
         Application::Logstash => Ok("logstash"),
+        Application::Ece => Ok("ece"),
         Application::Agent => Err(eyre!(
             "sources.yml overrides are not supported for application {application}"
         )),
@@ -261,6 +262,12 @@ fn embedded_sources_str(product: &str) -> Result<&'static str> {
             env!("ESDIAG_ASSETS_DIR"),
             "/logstash/sources.yml"
         ))),
+        "ece" => Ok(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/",
+            env!("ESDIAG_ASSETS_DIR"),
+            "/ece/sources.yml"
+        ))),
         other => Err(eyre!("Unsupported sources product: {}", other)),
     }
 }
@@ -270,6 +277,7 @@ fn required_source_keys(product: &str) -> &'static [&'static str] {
         "elasticsearch" => &["version"],
         "kibana" => &["kibana_status", "kibana_spaces"],
         "logstash" => &["logstash_node", "logstash_version"],
+        "ece" => &["platform", "platform_infrastructure_allocators"],
         _ => &[],
     }
 }
@@ -303,7 +311,7 @@ fn load_embedded_sources(
 ) -> Result<HashMap<&'static str, HashMap<String, Source>>> {
     let mut products = HashMap::new();
 
-    for product in ["elasticsearch", "kibana", "logstash"] {
+    for product in ["elasticsearch", "kibana", "logstash", "ece"] {
         let (label, content) = if override_product == Some(product) {
             let path = override_path.ok_or_else(|| eyre!("Override path missing for {}", product))?;
             (
@@ -742,5 +750,38 @@ version:
         let status = kibana_sources.get("kibana_status").unwrap();
 
         assert_eq!(status.get_file_path("kibana_status"), "kibana_status.json");
+    }
+
+    #[test]
+    fn test_ece_sources_are_loaded_with_expected_paths_and_urls() {
+        let sources = get_sources();
+        let ece_sources = sources.get("ece").expect("ece sources loaded");
+        let version = Version::parse("4.2.2").unwrap();
+
+        for (key, expected_url, expected_path) in [
+            ("platform", "/api/v1/platform", "platform.json"),
+            (
+                "platform_infrastructure_allocators",
+                "/api/v1/platform/infrastructure/allocators",
+                "platform_infrastructure_allocators.json",
+            ),
+            (
+                "platform_infrastructure_runners",
+                "/api/v1/platform/infrastructure/runners",
+                "platform_infrastructure_runners.json",
+            ),
+            ("deployments", "/api/v1/deployments", "deployments.json"),
+            (
+                "platform_configuration_instances",
+                "/api/v1/platform/configuration/instances",
+                "platform/configuration/instances.json",
+            ),
+        ] {
+            let source = ece_sources
+                .get(key)
+                .unwrap_or_else(|| panic!("missing ece source {key}"));
+            assert_eq!(source.get_url(&version).unwrap(), expected_url, "{key} url");
+            assert_eq!(source.get_file_path(key), expected_path, "{key} path");
+        }
     }
 }

@@ -255,6 +255,10 @@ impl ApiResolver {
         vec!["logstash_node"]
     }
 
+    pub fn ece_minimum_required() -> Vec<&'static str> {
+        vec!["platform"]
+    }
+
     /// Collect-stage dependency graph derived from the registry's
     /// `collect_dependencies` fields.
     fn collect_dependencies(product: &str) -> HashMap<String, Vec<String>> {
@@ -285,7 +289,21 @@ impl ApiResolver {
 
     /// Processing options derived from the registry (ADR-0005): every entry
     /// carrying a `required` marker, ordered required-first then by key.
+    /// Platform-only ECE snapshots expose their fixed source keys without a
+    /// REST `sources.yml` registry (ADR-0019).
     fn processing_defs(product: &str) -> Result<Vec<ProcessingOptionDef>> {
+        if matches!(product, "ece" | "elastic-cloud-enterprise") {
+            let mut defs: Vec<ProcessingOptionDef> = super::elastic_cloud_enterprise::PROCESSING_KEYS
+                .iter()
+                .map(|key| ProcessingOptionDef {
+                    key: (*key).to_string(),
+                    required: false,
+                    dependencies: Vec::new(),
+                })
+                .collect();
+            defs.sort_by(|a, b| a.key.cmp(&b.key));
+            return Ok(defs);
+        }
         let sources =
             get_product_sources(product).ok_or_else(|| eyre!("Unsupported processing product: {}", product))?;
         let mut defs: Vec<ProcessingOptionDef> = sources
@@ -385,8 +403,14 @@ impl ApiResolver {
             .map(|key| legacy_key_map(product, key.trim()).to_string())
             .filter(|key| !key.is_empty())
             .collect();
+        // `ece` is an accepted alias; bundles report `elastic-cloud-enterprise` as their type key.
+        let canonical_product = if product == "ece" {
+            "elastic-cloud-enterprise"
+        } else {
+            product
+        };
         Ok(ProcessSelection {
-            product: product.to_string(),
+            product: canonical_product.to_string(),
             diagnostic_type: diagnostic_type.to_string(),
             selected,
             requested: requested.into_iter().collect(),
@@ -483,6 +507,7 @@ impl ApiResolver {
             "elasticsearch" => Self::resolve_es(&diag_type, include, exclude),
             "kibana" => Self::resolve_kb(&diag_type, include, exclude),
             "logstash" => Self::resolve_ls(&diag_type, include, exclude),
+            "ece" | "elastic-cloud-enterprise" => Self::resolve_ece(&diag_type, include, exclude),
             _ => Err(eyre!("Unsupported processing product: {}", product)),
         }
     }
@@ -503,6 +528,12 @@ impl ApiResolver {
     }
 
     fn default_processing_selection(product: &str, diag_type: &DiagnosticType) -> Result<Vec<String>> {
+        if matches!(product, "ece" | "elastic-cloud-enterprise") {
+            return Ok(super::elastic_cloud_enterprise::PROCESSING_KEYS
+                .iter()
+                .map(|key| (*key).to_string())
+                .collect());
+        }
         let resolved = match product {
             "elasticsearch" => Self::resolve_es(diag_type, None, None)?,
             "kibana" => Self::resolve_kb(diag_type, None, None)?,
@@ -570,6 +601,10 @@ impl ApiResolver {
             DiagnosticType::Standard | DiagnosticType::Light => Self::base_keys("logstash", diag_type),
             DiagnosticType::Support => Self::base_keys("logstash", diag_type),
         }
+    }
+
+    fn ece_base_apis(diag_type: &DiagnosticType) -> Vec<String> {
+        Self::base_keys("ece", diag_type)
     }
 
     fn base_keys(product: &str, diag_type: &DiagnosticType) -> Vec<String> {
@@ -659,6 +694,21 @@ impl ApiResolver {
             exclude,
             &Self::ls_minimum_required(),
             &Self::collect_dependencies("logstash"),
+        )
+    }
+
+    pub fn resolve_ece(
+        diag_type: &DiagnosticType,
+        include: Option<&Vec<String>>,
+        exclude: Option<&Vec<String>>,
+    ) -> Result<Vec<String>> {
+        Self::resolve_keys(
+            "ece",
+            Self::ece_base_apis(diag_type),
+            include,
+            exclude,
+            &Self::ece_minimum_required(),
+            &Self::collect_dependencies("ece"),
         )
     }
 }
@@ -1099,5 +1149,11 @@ mod tests {
                 .iter()
                 .any(|option| option.key == "kibana_alerts")
         );
+    }
+
+    #[test]
+    fn process_selection_canonicalizes_the_ece_alias_to_the_bundle_type_key() {
+        let selection = ApiResolver::process_selection("ece", "standard", &[]).expect("ece selection");
+        assert_eq!(selection.product, "elastic-cloud-enterprise");
     }
 }

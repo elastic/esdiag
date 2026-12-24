@@ -187,6 +187,7 @@ fn metadata_templates_accept_both_writer_generations() {
     let templates = [
         diagnostic_properties(&component_template("esdiag@metadata.json")).clone(),
         diagnostic_properties(&component_template("esdiag@ls-metadata.json")).clone(),
+        diagnostic_properties(&component_template("esdiag@ece-metadata.json")).clone(),
         diagnostic_properties(&component_template("esdiag@eck-metadata.json")).clone(),
         diagnostic_properties(&index_template("metrics-diagnostic.json")).clone(),
     ];
@@ -559,6 +560,90 @@ fn host_sar_template_is_host_scoped_and_owns_its_stream() {
                 assert!(
                     ["long", "float", "double"].contains(&kind),
                     "{name}: {field} is charted as a number but mapped as {kind}"
+                );
+            }
+        }
+        for control in attributes["controlGroupInput"]["panelsJSON"]
+            .as_object()
+            .expect("controls")
+            .values()
+        {
+            let field = control["explicitInput"]["fieldName"].as_str().expect("control field");
+            assert_eq!(mapped_as(field), "keyword", "{name}: control {field}");
+        }
+    }
+}
+
+#[test]
+fn ece_templates_and_dashboards_share_explicit_field_mappings() {
+    let ece_templates = [
+        ("metrics-ece.platform.json", "ece.platform"),
+        ("metrics-ece.allocator.hardware.json", "ece.allocator.hardware"),
+        ("metrics-ece.allocator.capacity.json", "ece.allocator.capacity"),
+        ("metrics-ece.instance.json", "ece.instance"),
+        ("metrics-ece.runner.json", "ece.runner"),
+    ];
+    for (file_name, expected_dataset) in ece_templates {
+        assert_eq!(template_dataset(file_name), expected_dataset);
+    }
+
+    let mut fields = HashMap::new();
+    mapped_fields(
+        &component_template("esdiag@ece-metadata.json")["template"]["mappings"]["properties"],
+        "",
+        &mut fields,
+    );
+    mapped_fields(
+        &component_template("esdiag@ece-mappings.json")["template"]["mappings"]["properties"],
+        "",
+        &mut fields,
+    );
+    let mapped_as = |field: &str| {
+        fields
+            .get(field)
+            .map(String::as_str)
+            .unwrap_or_else(|| panic!("ECE dashboard field {field} has no explicit mapping"))
+    };
+
+    let dashboards = [
+        "ECE Hardware Overview.json",
+        "ECE Consumption Trend.json",
+        "ECE Memory Pressure.json",
+        "ECE Over-Under Utilisation.json",
+    ];
+    for name in dashboards {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("assets/kibana/esdiag/objects/dashboard")
+            .join(name);
+        let dashboard: Value = serde_json::from_str(&fs::read_to_string(&path).expect("read ece dashboard"))
+            .unwrap_or_else(|e| panic!("parse {name}: {e}"));
+        let attributes = &dashboard["attributes"];
+        let columns = attributes["panelsJSON"]
+            .as_array()
+            .expect("panels")
+            .iter()
+            .filter(|panel| panel["type"] == "lens" || panel["type"] == "vis")
+            .flat_map(|panel| {
+                panel["embeddableConfig"]["attributes"]["state"]["datasourceStates"]["formBased"]["layers"]
+                    .as_object()
+                    .expect("layers")
+                    .values()
+            })
+            .flat_map(|layer| layer["columns"].as_object().expect("columns").values());
+        for column in columns {
+            let Some(field) = column["sourceField"].as_str().filter(|field| *field != "@timestamp") else {
+                continue;
+            };
+            let kind = mapped_as(field);
+            if column["operationType"] == "terms"
+                || column["operationType"] == "unique_count"
+                || column["dataType"] == "string"
+            {
+                assert_eq!(kind, "keyword", "{name}: {field}");
+            } else {
+                assert!(
+                    ["long", "float", "double"].contains(&kind),
+                    "{name}: {field} is charted as number but mapped as {kind}"
                 );
             }
         }

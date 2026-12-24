@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "description": "ESDiag ECE runner inventory, roles, containers, features, and health checks"
+  },
+  "index_patterns": ["metrics-ece.runner-esdiag*"],
+  "composed_of": [
+    "esdiag@ece-mappings",
+    "esdiag@ece-metadata",
+    "esdiag@settings"
+  ],
+  "allow_auto_create": true,
+  "data_stream": {
+    "hidden": false,
+    "allow_custom_routing": false
+  },
+  "priority": 300,
+  "template": {
+    "mappings": {
+      "properties": {
+        "data_stream": {
+          "type": "object",
+          "properties": {
+            "dataset": {
+              "type": "constant_keyword",
+              "value": "ece.runner"
+            },
+            "type": {
+              "type": "constant_keyword",
+              "value": "metrics"
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": 1
+}
